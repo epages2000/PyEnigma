@@ -1,0 +1,602 @@
+[gd_scene format=4]
+
+[sub_resource type="GDScript" id="GDScript_46jml"]
+script/source = "extends Node2D
+## Coordina la recogida, la colocación y los 60 segundos de práctica.
+
+signal tutorial_terminado(colocadas: int, total: int)
+
+# @export hace que estos campos aparezcan en el Inspector.
+@export var jugador: CharacterBody2D
+@export_range(1.0, 600.0, 1.0) var duracion: float = 60.0
+@export var desplazamiento_carga: Vector2 = Vector2(10, -8)
+@export var mostrar_burlas: bool = true
+
+@export_storage var atlas: Texture2D
+const ACCION: StringName = &\"construir\"
+const BURLAS: Array[String] = [
+	\"Español: ¿Una piedra a la vez? ¡Así te alcanzará el amanecer!\",
+	\"Vecino: Todavía queda casi todo el atrio...\",
+	\"Español: El tiempo pasa, Cantuña.\",
+	\"Cantuña: Primero esta hilera. Después la escalera. Una cosa a la vez.\",
+]
+
+var tiene_piedra: bool = false
+var en_curso: bool = false
+var puntos: Array[Area2D] = []
+var piedra_cargada: Sprite2D
+var siguiente_burla: int = 0
+var aviso: String = \"\"
+var tiempo_aviso: float = 0.0
+
+@onready var materiales: Area2D = $Materiales
+@onready var temporizador: Timer = $Temporizador
+@onready var reloj_burlas: Timer = $Burlas
+@onready var titulo: Label = $HUD/Caja/Margen/Columna/Titulo
+@onready var tiempo: Label = $HUD/Caja/Margen/Columna/Tiempo
+@onready var progreso: Label = $HUD/Caja/Margen/Columna/Progreso
+@onready var carga: Label = $HUD/Caja/Margen/Columna/Carga
+@onready var ayuda: Label = $HUD/Caja/Margen/Columna/Ayuda
+@onready var burla: Label = $HUD/Caja/Margen/Columna/Burla
+
+
+func _ready() -> void:
+	_asegurar_tecla_e()
+	# Puedes asignar Jugador en el Inspector. Si no está asignado,
+	# buscamos tu Cantuña existente dentro del mismo nivel.
+	if not is_instance_valid(jugador):
+		var nivel: Node = owner if owner != null else get_parent()
+		if nivel != null:
+			for cuerpo in nivel.find_children(\"*\", \"CharacterBody2D\", true, false):
+				if cuerpo.name in [&\"Cantuna\", &\"Cantuña\"]:
+					jugador = cuerpo as CharacterBody2D
+					break
+	for hijo in $Puntos.get_children():
+		if hijo is Area2D and hijo.has_signal(\"pieza_colocada\"):
+			puntos.append(hijo)
+			hijo.connect(\"pieza_colocada\", _actualizar_progreso)
+	_actualizar_progreso()
+	temporizador.timeout.connect(_terminar)
+	reloj_burlas.timeout.connect(_mostrar_burla)
+	if not is_instance_valid(jugador):
+		ayuda.text = \"Falta asignar Jugador: selecciona Construccion y arrastra Cantuña al campo Jugador del Inspector.\"
+		tiempo.text = \"Tiempo: pendiente\"
+		set_process(false)
+		set_physics_process(false)
+		return
+	if puntos.is_empty():
+		ayuda.text = \"Añade al menos un punto_construccion.tscn dentro de Puntos.\"
+		set_process(false)
+		set_physics_process(false)
+		return
+	_crear_piedra_en_manos()
+	en_curso = true
+	temporizador.start(duracion)
+	if mostrar_burlas:
+		reloj_burlas.start()
+	burla.text = \"Cantuña: Primero esta hilera. Después la escalera. Una cosa a la vez.\"
+	if not mostrar_burlas:
+		burla.hide()
+	_actualizar_ayuda()
+
+
+func _physics_process(_delta: float) -> void:
+	if not en_curso or not is_instance_valid(jugador):
+		return
+	# Se cumple una sola vez por pulsación, aunque mantengas E presionada.
+	if Input.is_action_just_pressed(ACCION):
+		interactuar()
+
+
+func _process(delta: float) -> void:
+	if not en_curso or not is_instance_valid(jugador):
+		return
+	tiempo.text = \"Tiempo: %d s\" % ceili(temporizador.time_left)
+	tiempo_aviso = maxf(0.0, tiempo_aviso - delta)
+	_actualizar_ayuda()
+
+
+func interactuar() -> void:
+	if not en_curso or not is_instance_valid(jugador):
+		return
+	if tiene_piedra:
+		var punto := _punto_cercano()
+		if punto == null:
+			return
+		if bool(punto.call(\"jugador_ocupa_el_hueco\", jugador)):
+			aviso = \"Da un paso atrás: estás ocupando el lugar donde irá el muro.\"
+			tiempo_aviso = 2.0
+			return
+		if bool(punto.call(\"construir\")):
+			_cambiar_carga(false)
+		return
+	if materiales.overlaps_body(jugador) and contar_colocadas() < puntos.size():
+		_cambiar_carga(true)
+
+
+func contar_colocadas() -> int:
+	var cantidad: int = 0
+	for punto in puntos:
+		if bool(punto.get(\"construido\")):
+			cantidad += 1
+	return cantidad
+
+
+func _punto_cercano() -> Area2D:
+	var elegido: Area2D = null
+	var menor_distancia: float = INF
+	for punto in puntos:
+		if bool(punto.call(\"esta_cerca\", jugador)):
+			var distancia := jugador.global_position.distance_squared_to(punto.global_position)
+			if distancia < menor_distancia:
+				menor_distancia = distancia
+				elegido = punto
+	return elegido
+
+
+func _cambiar_carga(nuevo_estado: bool) -> void:
+	tiene_piedra = nuevo_estado
+	if is_instance_valid(piedra_cargada):
+		piedra_cargada.visible = tiene_piedra
+	carga.text = \"Carga: 1 piedra\" if tiene_piedra else \"Carga: manos libres\"
+
+
+func _actualizar_progreso() -> void:
+	progreso.text = \"Piedras colocadas: %d / %d\" % [contar_colocadas(), puntos.size()]
+
+
+func _actualizar_ayuda() -> void:
+	var cercano := _punto_cercano()
+	for punto in puntos:
+		punto.call(\"resaltar\", punto == cercano)
+	if tiempo_aviso > 0.0:
+		ayuda.text = aviso
+	elif contar_colocadas() == puntos.size():
+		ayuda.text = \"Terminaste esta tanda. Puedes explorar hasta que acabe la práctica; el atrio aún necesita mucho trabajo.\"
+	elif tiene_piedra:
+		ayuda.text = \"E: colocar la piedra\" if cercano != null else \"Lleva la piedra a uno de los huecos amarillos.\"
+	elif materiales.overlaps_body(jugador):
+		ayuda.text = \"E: recoger una piedra\"
+	else:
+		ayuda.text = \"Acércate a la pila de materiales para recoger una piedra.\"
+
+
+func _crear_piedra_en_manos() -> void:
+	var imagen := AtlasTexture.new()
+	imagen.atlas = atlas
+	imagen.region = Rect2(320, 224, 32, 32)
+	piedra_cargada = Sprite2D.new()
+	piedra_cargada.name = \"PiedraDeConstruccionEnManos\"
+	piedra_cargada.texture = imagen
+	piedra_cargada.position = desplazamiento_carga
+	piedra_cargada.z_index = 5
+	piedra_cargada.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	jugador.add_child(piedra_cargada)
+	piedra_cargada.hide()
+
+
+func _asegurar_tecla_e() -> void:
+	# La configuración manual del Input Map también sirve. Este respaldo
+	# permite probar la escena aunque todavía no hayas creado la acción.
+	if not InputMap.has_action(ACCION):
+		InputMap.add_action(ACCION)
+	var tecla := InputEventKey.new()
+	tecla.physical_keycode = KEY_E
+	if not InputMap.action_has_event(ACCION, tecla):
+		InputMap.action_add_event(ACCION, tecla)
+
+
+func _mostrar_burla() -> void:
+	if not en_curso or not mostrar_burlas:
+		return
+	burla.text = BURLAS[siguiente_burla % BURLAS.size()]
+	siguiente_burla += 1
+
+
+func _terminar() -> void:
+	if not en_curso:
+		return
+	en_curso = false
+	temporizador.stop()
+	reloj_burlas.stop()
+	_cambiar_carga(false)
+	for punto in puntos:
+		punto.call(\"resaltar\", false)
+	titulo.text = \"Práctica terminada\"
+	tiempo.text = \"Tiempo: 0 s\"
+	ayuda.text = \"Colocaste %d piedra(s). El atrio aún necesita mucho trabajo. Puedes seguir explorando.\" % contar_colocadas()
+	# Las piedras colocadas permanecen. El jugador conserva su movimiento.
+	tutorial_terminado.emit(contar_colocadas(), puntos.size())
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(piedra_cargada):
+		piedra_cargada.queue_free()
+"
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_0e7ta"]
+_data = PackedByteArray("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")
+size_override = Vector2(512, 288)
+keep_compressed_buffer = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g12eg"]
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+region = Rect2(352, 224, 32, 32)
+
+[sub_resource type="CircleShape2D" id="AlcanceMateriales"]
+radius = 44.0
+
+[sub_resource type="GDScript" id="GDScript_dghtk"]
+script/source = "extends Area2D
+## Un lugar donde se puede colocar exactamente una piedra.
+
+signal pieza_colocada
+
+@export_enum(\"Muro horizontal\", \"Muro vertical\", \"Escalón\") var tipo_pieza: int = 0
+
+@export_storage var atlas: Texture2D
+
+var construido: bool = false
+
+@onready var marca: Sprite2D = $Marca
+@onready var piedra: Sprite2D = $Piedra
+@onready var solido: StaticBody2D = $Solido
+@onready var forma_solida: CollisionShape2D = $Solido/CollisionShape2D
+
+
+func _ready() -> void:
+	# Cada punto obtiene su propia forma: cambiar uno no cambia los demás.
+	var rectangulo := RectangleShape2D.new()
+	var imagen := AtlasTexture.new()
+	imagen.atlas = atlas
+	match tipo_pieza:
+		1:
+			imagen.region = Rect2(224, 192, 32, 32)
+			rectangulo.size = Vector2(16, 32)
+			forma_solida.position = Vector2.ZERO
+		2:
+			imagen.region = Rect2(192, 224, 32, 32)
+			rectangulo.size = Vector2(32, 12)
+			# Los escalones son caminables: su dibujo no bloquea al personaje.
+			solido.collision_layer = 0
+		_:
+			imagen.region = Rect2(192, 192, 32, 32)
+			rectangulo.size = Vector2(32, 23)
+			forma_solida.position = Vector2(0, 3.5)
+	piedra.texture = imagen
+	forma_solida.shape = rectangulo
+	forma_solida.disabled = true
+	piedra.hide()
+	marca.show()
+
+
+func esta_cerca(jugador: PhysicsBody2D) -> bool:
+	return not construido and overlaps_body(jugador)
+
+
+func jugador_ocupa_el_hueco(jugador: PhysicsBody2D) -> bool:
+	# Evita crear un muro encima del personaje y dejarlo atrapado.
+	if tipo_pieza == 2:
+		return false
+	var consulta := PhysicsShapeQueryParameters2D.new()
+	consulta.shape = forma_solida.shape
+	consulta.transform = forma_solida.global_transform
+	consulta.collision_mask = jugador.collision_layer
+	consulta.exclude = [solido.get_rid()]
+	var resultados := get_world_2d().direct_space_state.intersect_shape(consulta)
+	for resultado in resultados:
+		if resultado.get(\"collider\") == jugador:
+			return true
+	return false
+
+
+func resaltar(activar: bool) -> void:
+	marca.modulate = Color(1, 1, 1, 1) if activar else Color(1, 1, 1, 0.55)
+
+
+func construir() -> bool:
+	if construido:
+		return false
+	construido = true
+	marca.hide()
+	piedra.show()
+	if tipo_pieza != 2:
+		forma_solida.set_deferred(\"disabled\", false)
+	pieza_colocada.emit()
+	return true
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84r35"]
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+region = Rect2(448, 256, 32, 32)
+
+[sub_resource type="CircleShape2D" id="Alcance"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="FormaMuro"]
+size = Vector2(32, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lpdc"]
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+region = Rect2(448, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlcmb"]
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+region = Rect2(448, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6clag"]
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+region = Rect2(448, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x14pj"]
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+region = Rect2(448, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3cy4"]
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+region = Rect2(448, 256, 32, 32)
+
+[node name="Construccion" type="Node2D" unique_id=520191684]
+texture_filter = 1
+script = SubResource("GDScript_46jml")
+duracion = 60.0
+desplazamiento_carga = Vector2(10, -8)
+mostrar_burlas = true
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+
+[node name="Materiales" type="Area2D" parent="." unique_id=1130463620]
+position = Vector2(80, 304)
+collision_layer = 0
+collision_mask = 1048575
+
+[node name="Sprite2D" type="Sprite2D" parent="Materiales" unique_id=1160073033]
+texture = SubResource("AtlasTexture_g12eg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Materiales" unique_id=1482166885]
+shape = SubResource("AlcanceMateriales")
+
+[node name="Nombre" type="Label" parent="Materiales" unique_id=632711500]
+offset_left = -28.0
+offset_top = 18.0
+offset_right = 32.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "PIEDRAS"
+horizontal_alignment = 1
+
+[node name="Puntos" type="Node2D" parent="." unique_id=690221410]
+
+[node name="Hueco01" type="Area2D" parent="Puntos" unique_id=2140977676]
+texture_filter = 1
+position = Vector2(112, 80)
+collision_layer = 0
+collision_mask = 1048575
+script = SubResource("GDScript_dghtk")
+tipo_pieza = 0
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+
+[node name="Marca" type="Sprite2D" parent="Puntos/Hueco01" unique_id=1533953252]
+modulate = Color(1, 1, 1, 0.55)
+texture = SubResource("AtlasTexture_84r35")
+
+[node name="Piedra" type="Sprite2D" parent="Puntos/Hueco01" unique_id=1322213801]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco01" unique_id=1941617325]
+shape = SubResource("Alcance")
+
+[node name="Solido" type="StaticBody2D" parent="Puntos/Hueco01" unique_id=209691006]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco01/Solido" unique_id=1295422519]
+position = Vector2(0, 3.5)
+shape = SubResource("FormaMuro")
+disabled = true
+
+[node name="Hueco02" type="Area2D" parent="Puntos" unique_id=852845290]
+texture_filter = 1
+position = Vector2(208, 80)
+collision_layer = 0
+collision_mask = 1048575
+script = SubResource("GDScript_dghtk")
+tipo_pieza = 0
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+
+[node name="Marca" type="Sprite2D" parent="Puntos/Hueco02" unique_id=2004160361]
+modulate = Color(1, 1, 1, 0.55)
+texture = SubResource("AtlasTexture_0lpdc")
+
+[node name="Piedra" type="Sprite2D" parent="Puntos/Hueco02" unique_id=495917025]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco02" unique_id=402096899]
+shape = SubResource("Alcance")
+
+[node name="Solido" type="StaticBody2D" parent="Puntos/Hueco02" unique_id=1003205974]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco02/Solido" unique_id=223720449]
+position = Vector2(0, 3.5)
+shape = SubResource("FormaMuro")
+disabled = true
+
+[node name="Hueco03" type="Area2D" parent="Puntos" unique_id=1987342493]
+texture_filter = 1
+position = Vector2(304, 80)
+collision_layer = 0
+collision_mask = 1048575
+script = SubResource("GDScript_dghtk")
+tipo_pieza = 0
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+
+[node name="Marca" type="Sprite2D" parent="Puntos/Hueco03" unique_id=940986486]
+modulate = Color(1, 1, 1, 0.55)
+texture = SubResource("AtlasTexture_mlcmb")
+
+[node name="Piedra" type="Sprite2D" parent="Puntos/Hueco03" unique_id=529461049]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco03" unique_id=891376998]
+shape = SubResource("Alcance")
+
+[node name="Solido" type="StaticBody2D" parent="Puntos/Hueco03" unique_id=1449201601]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco03/Solido" unique_id=1181567566]
+position = Vector2(0, 3.5)
+shape = SubResource("FormaMuro")
+disabled = true
+
+[node name="Hueco04" type="Area2D" parent="Puntos" unique_id=919477280]
+texture_filter = 1
+position = Vector2(80, 144)
+collision_layer = 0
+collision_mask = 1048575
+script = SubResource("GDScript_dghtk")
+tipo_pieza = 1
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+
+[node name="Marca" type="Sprite2D" parent="Puntos/Hueco04" unique_id=1860385010]
+modulate = Color(1, 1, 1, 0.55)
+texture = SubResource("AtlasTexture_6clag")
+
+[node name="Piedra" type="Sprite2D" parent="Puntos/Hueco04" unique_id=1043184850]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco04" unique_id=1493409838]
+shape = SubResource("Alcance")
+
+[node name="Solido" type="StaticBody2D" parent="Puntos/Hueco04" unique_id=331705563]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco04/Solido" unique_id=1863188059]
+position = Vector2(0, 3.5)
+shape = SubResource("FormaMuro")
+disabled = true
+
+[node name="Hueco05" type="Area2D" parent="Puntos" unique_id=1479392594]
+texture_filter = 1
+position = Vector2(368, 144)
+collision_layer = 0
+collision_mask = 1048575
+script = SubResource("GDScript_dghtk")
+tipo_pieza = 1
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+
+[node name="Marca" type="Sprite2D" parent="Puntos/Hueco05" unique_id=2037467015]
+modulate = Color(1, 1, 1, 0.55)
+texture = SubResource("AtlasTexture_x14pj")
+
+[node name="Piedra" type="Sprite2D" parent="Puntos/Hueco05" unique_id=1262108430]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco05" unique_id=1958444682]
+shape = SubResource("Alcance")
+
+[node name="Solido" type="StaticBody2D" parent="Puntos/Hueco05" unique_id=307228600]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco05/Solido" unique_id=1822451078]
+position = Vector2(0, 3.5)
+shape = SubResource("FormaMuro")
+disabled = true
+
+[node name="Hueco06" type="Area2D" parent="Puntos" unique_id=1276780541]
+texture_filter = 1
+position = Vector2(208, 240)
+collision_layer = 0
+collision_mask = 1048575
+script = SubResource("GDScript_dghtk")
+tipo_pieza = 2
+atlas = SubResource("PortableCompressedTexture2D_0e7ta")
+
+[node name="Marca" type="Sprite2D" parent="Puntos/Hueco06" unique_id=1718145924]
+modulate = Color(1, 1, 1, 0.55)
+texture = SubResource("AtlasTexture_g3cy4")
+
+[node name="Piedra" type="Sprite2D" parent="Puntos/Hueco06" unique_id=154928898]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco06" unique_id=659607931]
+shape = SubResource("Alcance")
+
+[node name="Solido" type="StaticBody2D" parent="Puntos/Hueco06" unique_id=1649553224]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puntos/Hueco06/Solido" unique_id=1087377988]
+position = Vector2(0, 3.5)
+shape = SubResource("FormaMuro")
+disabled = true
+
+[node name="Temporizador" type="Timer" parent="." unique_id=979359957]
+wait_time = 60.0
+one_shot = true
+
+[node name="Burlas" type="Timer" parent="." unique_id=146495881]
+wait_time = 12.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=719878914]
+layer = 20
+
+[node name="Caja" type="PanelContainer" parent="HUD" unique_id=1875260668]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Margen" type="MarginContainer" parent="HUD/Caja" unique_id=18193472]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Columna" type="VBoxContainer" parent="HUD/Caja/Margen" unique_id=1149039908]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Titulo" type="Label" parent="HUD/Caja/Margen/Columna" unique_id=1258297743]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Piedra sobre piedra"
+autowrap_mode = 3
+
+[node name="Tiempo" type="Label" parent="HUD/Caja/Margen/Columna" unique_id=1594567764]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Tiempo: 60 s"
+autowrap_mode = 3
+
+[node name="Progreso" type="Label" parent="HUD/Caja/Margen/Columna" unique_id=1700588848]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Piedras colocadas: 0 / 6"
+autowrap_mode = 3
+
+[node name="Carga" type="Label" parent="HUD/Caja/Margen/Columna" unique_id=313893410]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Carga: manos libres"
+autowrap_mode = 3
+
+[node name="Ayuda" type="Label" parent="HUD/Caja/Margen/Columna" unique_id=1300624454]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Acércate a la pila de materiales."
+autowrap_mode = 3
+
+[node name="Burla" type="Label" parent="HUD/Caja/Margen/Columna" unique_id=617096067]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Cantuña: Una cosa a la vez."
+autowrap_mode = 3
