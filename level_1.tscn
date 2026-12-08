@@ -3,19 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://cxiiu01d2p1vs" path="res://assets/Taller.png" id="1_5hph3"]
 [ext_resource type="Script" uid="uid://e1decai5g6ca" path="res://Scripts/level_1.gd" id="1_kb5eu"]
 [ext_resource type="PackedScene" uid="uid://cbcxo28eh3t06" path="res://Char/cant.tscn" id="2_hn12h"]
+[ext_resource type="Script" uid="uid://ci05xtg7fbllq" path="res://Scripts/Puertas y Alfombras/Casa y Exterior/puerta_scene.gd" id="4_kb5eu"]
 [ext_resource type="Texture2D" uid="uid://bx5mxug0qymhx" path="res://assets/Muebles extra/estante_libros_a_con_libros.png" id="6_5hph3"]
 [ext_resource type="Texture2D" uid="uid://cb3ntledvo632" path="res://assets/Muebles extra/estante_libros_b_con_libros.png" id="7_j7kpp"]
 [ext_resource type="Texture2D" uid="uid://clae4tdie7o7e" path="res://assets/Muebles extra/ventana.png" id="8_bjebc"]
 [ext_resource type="Texture2D" uid="uid://b8g4hoyta8o7b" path="res://assets/Muebles extra/estante_bajo.png" id="9_5rr72"]
 [ext_resource type="Script" uid="uid://bm7vo4am12dej" path="res://Scripts/Puertas y Alfombras/Casa y Exterior/alfombra_scene.gd" id="9_kb5eu"]
-[ext_resource type="Script" uid="uid://7qfdkif0hpfj" path="res://Scripts/Puertas y Alfombras/puerta.gd" id="10_gjkv5"]
 [ext_resource type="Texture2D" uid="uid://lxyenngf58xb" path="res://assets/Muebles extra/puerta_cerrada.png" id="10_gyffv"]
 [ext_resource type="Texture2D" uid="uid://crflo56y0cfso" path="res://assets/Muebles extra/puerta_abierta.png" id="11_00ld1"]
 [ext_resource type="Texture2D" uid="uid://bn8e4eqlwplb6" path="res://assets/Muebles extra/mesa_larga_con_pergamino.png" id="11_1pe0h"]
 [ext_resource type="Texture2D" uid="uid://caflapy0yx07g" path="res://assets/Muebles extra/alfombra_chakana_pequena.png" id="12_27bay"]
 [ext_resource type="Texture2D" uid="uid://cmh08ibk0e4cv" path="res://assets/furnitures/cama_blanca.png" id="13_sof0w"]
 [ext_resource type="Texture2D" uid="uid://dlmonjnd3dl67" path="res://assets/Muebles extra/cajonera.png" id="14_ggavl"]
-[ext_resource type="Script" uid="uid://drvl3wqqq7k3u" path="res://Scripts/Puertas y Alfombras/alfombra.gd" id="15_3qmij"]
 [ext_resource type="Texture2D" uid="uid://oelnib00di18" path="res://assets/Muebles extra/libreria.png" id="15_ubhxj"]
 [ext_resource type="Texture2D" uid="uid://cjrsdp8e52cb3" path="res://assets/furnitures/mesita_noche.png" id="16_65or1"]
 [ext_resource type="Texture2D" uid="uid://de0x0ccvfpd10" path="res://assets/Muebles extra/silla_frente.png" id="17_gjkv5"]
@@ -127,7 +126,7 @@ tile_set = SubResource("TileSet_epypp")
 
 [node name="Cantuna" parent="." unique_id=778103780 instance=ExtResource("2_hn12h")]
 z_index = 1
-position = Vector2(529, 9)
+position = Vector2(495, 36)
 
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1872878780]
 position = Vector2(0, -10)
@@ -142,13 +141,12 @@ position_smoothing_speed = 8.0
 
 [node name="Puertas Y Alfombras" type="Node2D" parent="." unique_id=1415942325]
 
-[node name="Puerta" type="StaticBody2D" parent="Puertas Y Alfombras" unique_id=895353093 node_paths=PackedStringArray("limites_destino", "destino", "fade")]
+[node name="Puerta" type="StaticBody2D" parent="Puertas Y Alfombras" unique_id=895353093]
 position = Vector2(191, -13)
-script = ExtResource("10_gjkv5")
-limites_destino = NodePath("../../LimitesSala2")
+script = ExtResource("4_kb5eu")
 textura_abierta = ExtResource("11_00ld1")
-destino = NodePath("../../Destino 1 Puerta")
-fade = NodePath("../CanvasLayer/Fade")
+escena_destino = "uid://cickwmnc6ob3d"
+marker_destino = "Destino 1 Puerta"
 
 [node name="Sprite2D" type="Sprite2D" parent="Puertas Y Alfombras/Puerta" unique_id=215412541]
 texture = ExtResource("10_gyffv")
@@ -164,21 +162,21 @@ position = Vector2(0, -1)
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_mkfuo")
 
-[node name="Alfombra2" type="Sprite2D" parent="Puertas Y Alfombras" unique_id=1917512923 node_paths=PackedStringArray("limites_destino", "destino", "fade")]
+[node name="Alfombra2" type="Sprite2D" parent="Puertas Y Alfombras" unique_id=1917512923]
 position = Vector2(541, 95)
 texture = ExtResource("12_27bay")
-script = ExtResource("15_3qmij")
-limites_destino = NodePath("../../LimitesSala1")
-destino = NodePath("../../Destino 1 Alfombra")
-fade = NodePath("../CanvasLayer/Fade")
+script = ExtResource("9_kb5eu")
+escena_destino = "uid://cickwmnc6ob3d"
+marker_destino = "Destino 1 Alfombra"
 
-[node name="Alfombra" type="Sprite2D" parent="Puertas Y Alfombras" unique_id=1448241860 node_paths=PackedStringArray("fade")]
+[node name="Alfombra" type="Sprite2D" parent="Puertas Y Alfombras" unique_id=1448241860]
 position = Vector2(185, 128)
 texture = ExtResource("12_27bay")
 script = ExtResource("9_kb5eu")
-fade = NodePath("../CanvasLayer/Fade")
+escena_destino = "uid://cs6t812eb7t7p"
+marker_destino = "AfueraCantuna"
 
-[node name="spawn_marker_name" type="Marker2D" parent="Puertas Y Alfombras/Alfombra" unique_id=806047862]
+[node name="casa_cantuna" type="Marker2D" parent="Puertas Y Alfombras/Alfombra" unique_id=806047862]
 position = Vector2(0, -5)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Puertas Y Alfombras" unique_id=967160668]
