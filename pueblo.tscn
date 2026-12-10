@@ -13,11 +13,11 @@
 [ext_resource type="Script" uid="uid://ci05xtg7fbllq" path="res://Scripts/Puertas y Alfombras/Casa y Exterior/puerta_scene.gd" id="11_rt3ku"]
 [ext_resource type="Texture2D" uid="uid://crflo56y0cfso" path="res://assets/Muebles extra/puerta_abierta.png" id="12_mlwbi"]
 [ext_resource type="Texture2D" uid="uid://lxyenngf58xb" path="res://assets/Muebles extra/puerta_cerrada.png" id="13_x68d4"]
-[ext_resource type="Texture2D" uid="uid://btro03564uyag" path="res://NPCS/aldeanos/aldeanos_quitenos_animaciones_32x32/01_vestido_burdeos/01_vestido_burdeos_baile_32x32.png" id="14_qw27b"]
+[ext_resource type="Texture2D" uid="uid://btro03564uyag" path="res://aldeanos_quitenos_animaciones_32x32/01_vestido_burdeos/01_vestido_burdeos_baile_32x32.png" id="14_qw27b"]
 [ext_resource type="Texture2D" uid="uid://bhs6pkk1sxwfv" path="res://NPCS/aldeanos/01_vestido_burdeos_caminar_32x32.png" id="15_4jm1m"]
-[ext_resource type="Texture2D" uid="uid://t7ju0l5ia3do" path="res://NPCS/aldeanos/aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_baile_32x32.png" id="17_xcx2o"]
-[ext_resource type="Texture2D" uid="uid://d3x4d5lqbdqnc" path="res://NPCS/aldeanos/aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_idle_32x32.png" id="18_gvxoi"]
-[ext_resource type="Texture2D" uid="uid://k8vqdi5ys8sv" path="res://NPCS/aldeanos/aldeanos_quitenos_animaciones_32x32/03_chalina_verde/03_chalina_verde_idle_32x32.png" id="19_jptq0"]
+[ext_resource type="Texture2D" uid="uid://t7ju0l5ia3do" path="res://aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_baile_32x32.png" id="17_xcx2o"]
+[ext_resource type="Texture2D" uid="uid://d3x4d5lqbdqnc" path="res://aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_idle_32x32.png" id="18_gvxoi"]
+[ext_resource type="Texture2D" uid="uid://k8vqdi5ys8sv" path="res://aldeanos_quitenos_animaciones_32x32/03_chalina_verde/03_chalina_verde_idle_32x32.png" id="19_jptq0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7prut"]
 texture = ExtResource("1_aa1rv")
