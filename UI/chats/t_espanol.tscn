@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b08hqeiwl8o4k"]
+
+[ext_resource type="Theme" uid="uid://bl2w72hfb6kkg" path="res://UI/asset_ui/pokeui_theme.tres" id="1_52ojc"]
+[ext_resource type="Script" uid="uid://cgs6wfhjlhd61" path="res://UI/UI Scripts/ui.gd" id="2_q3ym6"]
+
+[node name="Screen" type="Control" unique_id=475599993]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_52ojc")
+script = ExtResource("2_q3ym6")
+
+[node name="TextBubble" type="PanelContainer" parent="." unique_id=856107755]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031000001
+anchor_top = 0.721
+anchor_right = 0.97300005
+anchor_bottom = 0.96900004
+offset_left = 0.2879982
+offset_top = -19.208008
+offset_right = 0.104003906
+offset_bottom = -0.91204834
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TextBubble" unique_id=115172667]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VCont" type="VBoxContainer" parent="TextBubble/MarginContainer" unique_id=549974217]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Dialog" type="Label" parent="TextBubble/MarginContainer/VCont" unique_id=1960409133]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Necesito un constructor para la Iglesia de San Francisco! El más hábil de los trabajadores!
+Sólo por recomendación del dueño del taller te permitiré intentarlo..."
+
+[node name="Option1" type="Button" parent="TextBubble/MarginContainer/VCont" unique_id=1049507861]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "Acepto el trabajo!"
+
+[node name="Option2" type="Button" parent="TextBubble/MarginContainer/VCont" unique_id=1924892151]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "..."
+
+[connection signal="pressed" from="TextBubble/MarginContainer/VCont/Option1" to="." method="_on_option_1_pressed"]
+[connection signal="pressed" from="TextBubble/MarginContainer/VCont/Option2" to="." method="_on_option_2_pressed"]

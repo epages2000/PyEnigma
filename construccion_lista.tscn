@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://dhiawemivohc5"]
 
 [sub_resource type="GDScript" id="GDScript_46jml"]
 script/source = "extends Node2D
@@ -339,9 +339,6 @@ region = Rect2(448, 256, 32, 32)
 [node name="Construccion" type="Node2D" unique_id=520191684]
 texture_filter = 1
 script = SubResource("GDScript_46jml")
-duracion = 60.0
-desplazamiento_carga = Vector2(10, -8)
-mostrar_burlas = true
 atlas = SubResource("PortableCompressedTexture2D_0e7ta")
 
 [node name="Materiales" type="Area2D" parent="." unique_id=1130463620]
@@ -360,11 +357,11 @@ offset_left = -28.0
 offset_top = 18.0
 offset_right = 32.0
 offset_bottom = 34.0
-theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
 text = "PIEDRAS"
 horizontal_alignment = 1
 
@@ -376,7 +373,6 @@ position = Vector2(112, 80)
 collision_layer = 0
 collision_mask = 1048575
 script = SubResource("GDScript_dghtk")
-tipo_pieza = 0
 atlas = SubResource("PortableCompressedTexture2D_0e7ta")
 
 [node name="Marca" type="Sprite2D" parent="Puntos/Hueco01" unique_id=1533953252]
@@ -403,7 +399,6 @@ position = Vector2(208, 80)
 collision_layer = 0
 collision_mask = 1048575
 script = SubResource("GDScript_dghtk")
-tipo_pieza = 0
 atlas = SubResource("PortableCompressedTexture2D_0e7ta")
 
 [node name="Marca" type="Sprite2D" parent="Puntos/Hueco02" unique_id=2004160361]
@@ -430,7 +425,6 @@ position = Vector2(304, 80)
 collision_layer = 0
 collision_mask = 1048575
 script = SubResource("GDScript_dghtk")
-tipo_pieza = 0
 atlas = SubResource("PortableCompressedTexture2D_0e7ta")
 
 [node name="Marca" type="Sprite2D" parent="Puntos/Hueco03" unique_id=940986486]

@@ -2,8 +2,8 @@
   "animation": "baile",
   "frames": 16,
   "frame_size": [
-    32,
-    32
+	32,
+	32
   ],
   "columns": 4,
   "rows": 4,
@@ -15,11 +15,11 @@
   "transparent_background": true,
   "texture_filter": "nearest",
   "motions": [
-    "paso lateral alternado",
-    "rodillas flexionadas",
-    "brazos al ritmo",
-    "balanceo de la máscara",
-    "borlas con desfase",
+	"paso lateral alternado",
+	"rodillas flexionadas",
+	"brazos al ritmo",
+	"balanceo de la máscara",
+	"borlas con desfase",
     "ondulación del poncho"
   ]
 }

@@ -8,14 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://7rn6lqv4wmjb" path="res://assets/caminos_tierra_32.png" id="4_co5u2"]
 [ext_resource type="Script" uid="uid://ci05xtg7fbllq" path="res://Scripts/Puertas y Alfombras/Casa y Exterior/puerta_scene.gd" id="4_ysbw2"]
 [ext_resource type="Texture2D" uid="uid://lxyenngf58xb" path="res://assets/Muebles extra/puerta_cerrada.png" id="6_co5u2"]
-[ext_resource type="Texture2D" uid="uid://dbu1mrq3cd4gm" path="res://cantuna_aparte/tileset_32x32.png" id="6_rdygb"]
+[ext_resource type="Texture2D" uid="uid://dbu1mrq3cd4gm" path="res://assets/atrio/tileset_32x32.png" id="6_rapd5"]
 [ext_resource type="Texture2D" uid="uid://cbceliyic7vif" path="res://assets/mercado_rojo.png" id="7_yp01c"]
 [ext_resource type="Texture2D" uid="uid://f4tanl2x2ha1" path="res://assets/arboles_bosque_32.png" id="9_qcca6"]
 [ext_resource type="Texture2D" uid="uid://crflo56y0cfso" path="res://assets/Muebles extra/puerta_abierta.png" id="10_udjuc"]
+[ext_resource type="Script" uid="uid://chs27vmtuaopb" path="res://Scripts/zona_transicion.gd" id="10_umj0a"]
 [ext_resource type="Texture2D" uid="uid://btro03564uyag" path="res://NPCS/aldeanos/aldeanos_quitenos_animaciones_32x32/01_vestido_burdeos/01_vestido_burdeos_baile_32x32.png" id="14_3jhrl"]
-[ext_resource type="Script" uid="uid://chs27vmtuaopb" path="res://zona_transicion.gd" id="14_7prut"]
 [ext_resource type="Texture2D" uid="uid://bhs6pkk1sxwfv" path="res://NPCS/aldeanos/01_vestido_burdeos_caminar_32x32.png" id="15_rapd5"]
-[ext_resource type="Texture2D" path="res://NPCS/aldeanos_quitenos_animaciones_32x32_assets/aldeanos_quitenos_animaciones_32x32/01_vestido_burdeos/01_vestido_burdeos_idle_32x32.png" id="16_umj0a"]
 [ext_resource type="Texture2D" uid="uid://t7ju0l5ia3do" path="res://NPCS/aldeanos/aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_baile_32x32.png" id="17_vr8y6"]
 [ext_resource type="Texture2D" uid="uid://d3x4d5lqbdqnc" path="res://NPCS/aldeanos/aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_idle_32x32.png" id="18_2b3y5"]
 [ext_resource type="Texture2D" uid="uid://bi66pnqrwt07q" path="res://NPCS/aldeanos/02_caballero_traje_caminar_32x32.png" id="18_umj0a"]
@@ -928,7 +927,7 @@ texture_region_size = Vector2i(32, 32)
 3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rapd5"]
-texture = ExtResource("6_rdygb")
+texture = ExtResource("6_rapd5")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -1531,35 +1530,27 @@ atlas = ExtResource("15_rapd5")
 region = Rect2(96, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_thbhq"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3w56o"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x08ak"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ygy6s"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d7j2u"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(0, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hvti0"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(32, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mo0iy"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(64, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gka3t"]
-atlas = ExtResource("16_umj0a")
 region = Rect2(96, 32, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gcjag"]
@@ -2034,7 +2025,7 @@ position = Vector2(250, 15)
 [node name="EntrarAtrio" type="Area2D" parent="Puertas Y Alfombras" unique_id=1288054969]
 z_index = -1
 position = Vector2(484, 132)
-script = ExtResource("14_7prut")
+script = ExtResource("10_umj0a")
 escena_destino = "uid://iymcvin3eh6x"
 marker_destino = "InteriorAtrio"
 

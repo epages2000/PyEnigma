@@ -1,0 +1,138 @@
+[gd_resource type="Theme" format=3 uid="uid://bl2w72hfb6kkg"]
+
+[ext_resource type="FontFile" uid="uid://cqmv0tkbd80jd" path="res://UI/fonts/retro_pixel.fnt" id="9_font"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rqen5"]
+load_path = "res://.godot/imported/button_disabled.png-86cc716acfaf88d622621da0952f0618.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_disabled"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_rqen5")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iqqlv"]
+load_path = "res://.godot/imported/button_hover.png-71f547e05aeab6b101ae4b880c212e90.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_hover"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_iqqlv")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bsbwb"]
+load_path = "res://.godot/imported/button_normal.png-d5849273d2afa88d1da89ebf46fbb836.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_normal"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_bsbwb")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0rv5r"]
+load_path = "res://.godot/imported/button_pressed.png-acfd49b055bdc3b0df8299d414547264.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_pressed"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = SubResource("CompressedTexture2D_0rv5r")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b1ehi"]
+load_path = "res://.godot/imported/panel_dark.png-e3a1ca8435a577d19f269f081e0e9995.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_dark"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_b1ehi")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qn0rs"]
+load_path = "res://.godot/imported/panel_info.png-cd2f4a6573edd9f2fc9e413efae7e6f8.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_info"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_qn0rs")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_neihq"]
+load_path = "res://.godot/imported/panel_menu.png-13441966a0b96c2546b41bfa4059b677.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_menu"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_neihq")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uxv1y"]
+load_path = "res://.godot/imported/panel_dialog.png-ba932f502481c68568ad551c0531c319.ctex"
+
+[sub_resource type="StyleBoxTexture" id="sb_dialog"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_uxv1y")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[resource]
+default_font = ExtResource("9_font")
+default_font_size = 10
+Button/colors/font_color = Color(0.125, 0.125, 0.125, 1)
+Button/colors/font_disabled_color = Color(0.47, 0.5, 0.56, 1)
+Button/colors/font_focus_color = Color(0.125, 0.125, 0.125, 1)
+Button/colors/font_hover_color = Color(0.125, 0.125, 0.125, 1)
+Button/colors/font_pressed_color = Color(0.125, 0.125, 0.125, 1)
+Button/styles/disabled = SubResource("sb_btn_disabled")
+Button/styles/focus = SubResource("sb_btn_hover")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn_normal")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+DarkPanel/base_type = &"PanelContainer"
+DarkPanel/styles/panel = SubResource("sb_dark")
+InfoPanel/base_type = &"PanelContainer"
+InfoPanel/styles/panel = SubResource("sb_info")
+Label/colors/font_color = Color(0.125, 0.125, 0.125, 1)
+MenuPanel/base_type = &"PanelContainer"
+MenuPanel/styles/panel = SubResource("sb_menu")
+Panel/styles/panel = SubResource("sb_dialog")
+PanelContainer/styles/panel = SubResource("sb_dialog")

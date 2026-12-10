@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dkeusrb2syku2"]
+
+[ext_resource type="Script" uid="uid://laagh00qknqv" path="res://NPCS/Espanol/espanol.gd" id="1_2l4d8"]
+[ext_resource type="Texture2D" uid="uid://dwgxxerfrwpgr" path="res://NPCS/Espanol/idle_sheet.png" id="1_dyube"]
+[ext_resource type="PackedScene" uid="uid://b08hqeiwl8o4k" path="res://UI/chats/t_espanol.tscn" id="2_7capn"]
+[ext_resource type="PackedScene" uid="uid://10tsoyry6s86" path="res://UI/chats/quest.tscn" id="3_g0fha"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifee4"]
+atlas = ExtResource("1_dyube")
+region = Rect2(0, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l4d8"]
+atlas = ExtResource("1_dyube")
+region = Rect2(27, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7capn"]
+atlas = ExtResource("1_dyube")
+region = Rect2(54, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0fha"]
+atlas = ExtResource("1_dyube")
+region = Rect2(81, 0, 27, 27)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e5r06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ifee4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2l4d8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7capn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0fha")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4514"]
+size = Vector2(9, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
+radius = 17.029387
+
+[node name="Espanol" type="CharacterBody2D" unique_id=2091062183]
+script = ExtResource("1_2l4d8")
+text = ExtResource("2_7capn")
+quest = ExtResource("3_g0fha")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=719878497]
+scale = Vector2(0.9552115, 0.9552115)
+sprite_frames = SubResource("SpriteFrames_e5r06")
+animation = &"idle"
+frame = 3
+frame_progress = 0.9449492
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1514694653]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_s4514")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=333721016]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=13481174]
+shape = SubResource("CircleShape2D_e5r06")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

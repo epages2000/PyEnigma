@@ -1,0 +1,57 @@
+TEXTURAS UI ESTILO POKÉMON (GBA) - PIXEL ART
+=============================================
+Copia la carpeta "ui" dentro de tu proyecto (res://ui/).
+
+AJUSTES DE GODOT (importante para pixel art nítido)
+- Project Settings > Rendering > Textures > Default Texture Filter = Nearest
+- Project Settings > Display > Window > Stretch > Mode = canvas_items (o viewport)
+  y Scale Mode = integer.
+
+NINE-PATCH (los paneles y botones se estiran sin deformar el borde)
+- panel_dialog / panel_menu / panel_info / panel_dark : 24x24, margen 8 px
+- button_normal / hover / pressed / disabled          : 16x16, margen 5 px
+- slot_normal / slot_selected                         : 16x16, margen 3 px
+Úsalos en NinePatchRect (Patch Margin) o como StyleBoxTexture.
+Ya hay un tema listo: pokeui_theme.tres (asígnalo a tu Control raíz > Theme).
+  - Panel / PanelContainer  -> cuadro de diálogo
+  - Variaciones de tipo: InfoPanel, MenuPanel, DarkPanel (Theme Type Variation)
+  - Button con los 4 estados
+
+BARRAS (TextureProgressBar)
+- HP:  Under = hp_bar_under.png (64x9)
+       Progress = hp_fill_green / yellow / red.png (48x4)
+       Texture Progress Offset = (14, 2)   -> cambia la textura según el % de vida
+- EXP: Under = exp_bar_under.png (64x6)
+       Progress = exp_fill.png (60x2)
+       Texture Progress Offset = (2, 2)
+
+CURSORES
+- cursor_arrow.png   : flecha de selección de menú (▶), 8x11
+- cursor_advance.png : marca de "continuar" del diálogo (▼), 7x4 (haz que parpadee/rebote)
+
+OTROS
+- divider.png : línea separadora 16x3
+
+Tipografía: usa una fuente pixel con licencia libre (p. ej. Pixelify Sans,
+Silkscreen o Press Start 2P de Google Fonts) y desactiva el suavizado
+(Antialiasing = None, Hinting = None) al importarla.
+
+Todo es arte original inspirado en el estilo de los juegos clásicos 2D;
+no usa assets de Nintendo/Game Freak.
+
+
+FUENTE (carpeta ui/fonts/)
+==========================
+Fuente pixel original "Retro Pixel UI", tamaño base 10 px. Soporta A-Z, a-z, 0-9,
+español completo (á é í ó ú ñ ü, mayúsculas acentuadas, ¿ ¡) y símbolos: . , : ; ! ? ' " - _ + = / \ ( ) [ ] < > % & # * @ ~ $ ° × · … ▶ ▼ ♥
+
+Dos formatos (usa UNO):
+- retro_pixel.fnt + retro_pixel.png  (BMFont, RECOMENDADO): 100% pixel-perfect, sin ajustes.
+  Godot lo importa solo. Úsalo a tamaño 10 (no escala bien a otros tamaños).
+- retro_pixel.ttf: escalable. Úsalo solo en múltiplos de 10 (10, 20, 30...) y, al importarlo,
+  pon: Antialiasing = None, Hinting = None, Subpixel Positioning = Disabled.
+
+El tema pokeui_theme.tres ya usa retro_pixel.fnt como fuente por defecto (tamaño 10).
+Si prefieres el TTF, cambia Default Font del tema por res://ui/fonts/retro_pixel.ttf.
+Interlineado: la fuente mide 11 px de alto de línea; sube/baja con Label > Line Spacing.
+Es arte original y libre de usar en cualquier proyecto.

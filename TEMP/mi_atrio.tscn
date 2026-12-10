@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bpikouxosfu72"]
+
+[ext_resource type="TileSet" uid="uid://d1lxej154vp1h" path="res://assets/atrio/tileset.tres" id="1_xm6bp"]
+
+[node name="MiAtrio" type="Node2D" unique_id=484244321]
+texture_filter = 1
+
+[node name="Cesped" type="TileMapLayer" parent="." unique_id=80199447]
+tile_set = ExtResource("1_xm6bp")
+
+[node name="Tierra" type="TileMapLayer" parent="." unique_id=19388514]
+tile_set = ExtResource("1_xm6bp")
+
+[node name="Pavimento" type="TileMapLayer" parent="." unique_id=1354375645]
+tile_set = ExtResource("1_xm6bp")
+
+[node name="Muros" type="TileMapLayer" parent="." unique_id=739570770]
+tile_set = ExtResource("1_xm6bp")
+
+[node name="Escalera" type="TileMapLayer" parent="." unique_id=1871490443]
+tile_set = ExtResource("1_xm6bp")
+
+[node name="Objetos" type="TileMapLayer" parent="." unique_id=1991238986]
+tile_set = ExtResource("1_xm6bp")
