@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://laagh00qknqv" path="res://NPCS/Espanol/espanol.gd" id="1_2l4d8"]
 [ext_resource type="Texture2D" uid="uid://dwgxxerfrwpgr" path="res://NPCS/Espanol/idle_sheet.png" id="1_dyube"]
-[ext_resource type="PackedScene" uid="uid://b08hqeiwl8o4k" path="res://UI/chats/t_espanol.tscn" id="2_7capn"]
+[ext_resource type="PackedScene" uid="uid://bvjgq0lnwkbbi" path="res://UI/chats/text.tscn" id="2_g0fha"]
 [ext_resource type="PackedScene" uid="uid://10tsoyry6s86" path="res://UI/chats/quest.tscn" id="3_g0fha"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifee4"]
@@ -49,7 +49,7 @@ radius = 17.029387
 
 [node name="Espanol" type="CharacterBody2D" unique_id=2091062183]
 script = ExtResource("1_2l4d8")
-text = ExtResource("2_7capn")
+text = ExtResource("2_g0fha")
 quest = ExtResource("3_g0fha")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=719878497]
