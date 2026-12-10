@@ -2860,7 +2860,7 @@ z_index = -1
 position = Vector2(484, 132)
 script = ExtResource("10_ebxd8")
 escena_destino = "uid://iymcvin3eh6x"
-marker_destino = "InteriorAtrio"
+marker_destino = "Terreno vacio"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Puertas Y Alfombras/EntrarAtrio" unique_id=1380586424]
 position = Vector2(18, 26)

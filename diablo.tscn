@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://ct2lyeou746du" path="res://NPCS/Diablo/diablo_idle_left_down_160x160.png" id="2_hhena"]
 [ext_resource type="Texture2D" uid="uid://ceutbmupqefas" path="res://NPCS/Diablo/diablo_idle_right_down_160x160.png" id="3_k84if"]
 [ext_resource type="Texture2D" uid="uid://l6h6x2yyhfxy" path="res://NPCS/Diablo/diablo_idle_left_up_160x160.png" id="4_duyd4"]
-[ext_resource type="Texture2D" uid="uid://dqhl5e757h82a" path="res://diablo_idle_up_160x160.png" id="5_b06p4"]
 [ext_resource type="Texture2D" uid="uid://bpplww48bea2t" path="res://NPCS/Diablo/diablo_walk_right_down_160x160.png" id="6_gjd4o"]
 [ext_resource type="Texture2D" uid="uid://b4w48oqw0ckva" path="res://NPCS/Diablo/diablo_frente_cabeza_corregida_160x160.png" id="7_0syx6"]
 [ext_resource type="Texture2D" uid="uid://cnhrmy5w2o44g" path="res://NPCS/Diablo/diablo_walk_left_down_160x160.png" id="8_iikim"]
@@ -138,38 +137,6 @@ region = Rect2(960, 0, 160, 160)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d00k8"]
 atlas = ExtResource("4_duyd4")
-region = Rect2(1120, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bdk5p"]
-atlas = ExtResource("5_b06p4")
-region = Rect2(0, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xwsme"]
-atlas = ExtResource("5_b06p4")
-region = Rect2(160, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nr03c"]
-atlas = ExtResource("5_b06p4")
-region = Rect2(320, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ivg1s"]
-atlas = ExtResource("5_b06p4")
-region = Rect2(480, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sq5bs"]
-atlas = ExtResource("5_b06p4")
-region = Rect2(640, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_figq2"]
-atlas = ExtResource("5_b06p4")
-region = Rect2(800, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pghw3"]
-atlas = ExtResource("5_b06p4")
-region = Rect2(960, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_50f3g"]
-atlas = ExtResource("5_b06p4")
 region = Rect2(1120, 0, 160, 160)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5l56d"]
@@ -482,31 +449,7 @@ animations = [{
 "name": &"idle_right_up",
 "speed": 6.0
 }, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bdk5p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xwsme")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nr03c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ivg1s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sq5bs")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_figq2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pghw3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_50f3g")
-}],
+"frames": [],
 "loop": 1,
 "name": &"idle_up",
 "speed": 6.0
@@ -693,9 +636,10 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2011614125]
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_gcjag")
-animation = &"walk_down"
+animation = &"idle_up"
 autoplay = "idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=271096242]
+visible = false
 position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_gcjag")
