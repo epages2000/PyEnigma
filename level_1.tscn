@@ -173,7 +173,7 @@ marker_destino = "Destino 1 Alfombra"
 position = Vector2(185, 128)
 texture = ExtResource("12_27bay")
 script = ExtResource("9_kb5eu")
-escena_destino = "uid://cs6t812eb7t7p"
+escena_destino = "uid://bhxw5rv34chqa"
 marker_destino = "AfueraCantuna"
 
 [node name="casa_cantuna" type="Marker2D" parent="Puertas Y Alfombras/Alfombra" unique_id=806047862]
@@ -343,10 +343,10 @@ position = Vector2(541, 80)
 position = Vector2(191, 6)
 
 [node name="LimitesSala1" type="ReferenceRect" parent="." unique_id=557828038]
-offset_left = 55.0
-offset_top = -32.0
-offset_right = 231.0
-offset_bottom = 136.0
+offset_left = 59.0
+offset_top = -30.0
+offset_right = 235.0
+offset_bottom = 138.0
 
 [node name="LimitesSala2" type="ReferenceRect" parent="." unique_id=1497910122]
 offset_left = 409.0

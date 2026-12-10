@@ -1,0 +1,13 @@
+DIABLO — MUERTE
+
+El fuego consume al diablo y revela su esqueleto.
+Los huesos se desploman y queda un cráneo con cuernos junto a los huesos.
+
+16 cuadros reales de 32×32 píxeles.
+Hoja de 4 columnas y 4 filas; orden de izquierda a derecha y de arriba abajo.
+PNG con transparencia; filtro nearest en Godot.
+Los tiempos por cuadro están en sprite.json.
+frames/ incluye los cuadros individuales.
+El GIF es una ampliación 8× para revisión, sin suavizado.
+La muerte se reproduce UNA VEZ y mantiene el último cuadro.
+El GIF de revisión se repite con una pausa al final.

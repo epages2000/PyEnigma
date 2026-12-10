@@ -1,0 +1,15 @@
+PERSONAJE DE MÁSCARA — BAILE
+
+16 cuadros nativos de 32×32 px, con fondo transparente.
+La máscara, corona, colores y poncho conservan el diseño del idle.
+Pasos a los lados, alternando pies y flexionando las rodillas.
+Los brazos marcan el ritmo; la máscara, las borlas y el poncho acompañan.
+
+La hoja mascara_baile_32x32.png tiene 4 columnas y 4 filas.
+Cada cuadro dura 90 ms, aproximadamente 11.11 FPS.
+Bucle de 1.44 segundos. El GIF y la hoja de vista están ampliados por 8.
+En Godot: SpriteFrames, agregar desde hoja 4×4 por filas, activar Loop
+y usar 11.11 FPS. Texture Filter: Nearest; escalar por enteros.
+
+crear_baile.py reproduce el baile con Pillow y NumPy.
+crear_idle.py contiene el diseño aprobado usado como base del baile.

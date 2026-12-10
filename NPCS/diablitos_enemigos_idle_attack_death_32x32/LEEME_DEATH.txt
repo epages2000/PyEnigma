@@ -1,0 +1,23 @@
+DIABLITOS — MUERTES CÓMICAS
+
+Seis muertes distintas, 16 cuadros de 32×32 por enemigo.
+Hojas de 4 columnas y 4 filas; orden de izquierda a derecha y de arriba abajo.
+PNG con transparencia binaria; filtro Nearest; sin suavizado.
+Loop DESACTIVADO. Conservar el último cuadro hasta retirar al enemigo.
+Los tiempos de cada cuadro están en sprite.json y death.json.
+
+La hoja death_fx va sincronizada, en posición (16,0) respecto al personaje.
+Contiene solamente la parte que sobrepasa el lienzo del personaje hacia la derecha.
+Ambas AnimatedSprite2D centradas. El personaje conserva siempre sus 32×32.
+La lanza abandona intencionalmente el cuadro por arriba, como un cohete.
+Los GIF individuales y la vista conjunta se repiten para revisar.
+
+Navajero: Explota y se le escapa el machete
+Lancero: Explota: la lanza sale como cohete
+Escudero: Cae de espaldas; le cae el escudo
+Bruto: Se vuelve esqueleto y se desarma
+Hechicero: Su propia magia le explota
+Alado: Da una voltereta y cae de cara
+
+Este paquete incluye los idle y attack existentes, sin cambiar sus PNG.
+Para reconstruir las muertes: fuentes/create_enemy_deaths.py (Pillow y NumPy).

@@ -1,0 +1,18 @@
+DIABLITOS — PAQUETE COMPLETO: IDLE, ATTACK Y DEATH
+
+Seis enemigos, tres animaciones por enemigo. Cuadros reales de 32×32.
+Las hojas usan 4 columnas; orden de izquierda a derecha y de arriba abajo.
+
+IDLE: 8 cuadros, 2 filas, en bucle.
+ATTACK: 12 cuadros, 3 filas, reproducir una vez.
+DEATH: 16 cuadros, 4 filas, reproducir una vez y conservar el último cuadro.
+Cada sprite.json contiene los tiempos por cuadro y las hojas correspondientes.
+
+Las capas FX usan cuadros de 32×32, sincronizados con el personaje.
+Colocarlas en (16,0) respecto al personaje; ambas AnimatedSprite2D centradas.
+Filtro Nearest, transparencia binaria y colores sólidos.
+Los PNG individuales y las vistas GIF están dentro de cada carpeta.
+Los GIF de revisión se repiten; Attack y Death del juego van sin bucle.
+
+Detalles de las muertes en LEEME_DEATH.txt.
+Detalles de las animaciones anteriores en LEEME_IDLE_ATTACK.txt.

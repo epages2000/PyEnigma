@@ -1,0 +1,25 @@
+{
+  "animation": "baile",
+  "frames": 16,
+  "frame_size": [
+    32,
+    32
+  ],
+  "columns": 4,
+  "rows": 4,
+  "frame_duration_ms": 90,
+  "fps": 11.11111111111111,
+  "loop": true,
+  "file": "mascara_baile_32x32.png",
+  "ground_y": 30,
+  "transparent_background": true,
+  "texture_filter": "nearest",
+  "motions": [
+    "paso lateral alternado",
+    "rodillas flexionadas",
+    "brazos al ritmo",
+    "balanceo de la máscara",
+    "borlas con desfase",
+    "ondulación del poncho"
+  ]
+}

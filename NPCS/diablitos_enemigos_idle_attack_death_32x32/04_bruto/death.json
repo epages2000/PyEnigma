@@ -1,0 +1,33 @@
+{
+  "sheet": "04_bruto_death_32x32.png",
+  "frames": 16,
+  "columns": 4,
+  "rows": 4,
+  "loop": false,
+  "frame_durations_ms": [
+    120,
+    100,
+    100,
+    80,
+    90,
+    100,
+    120,
+    180,
+    180,
+    120,
+    100,
+    120,
+    120,
+    100,
+    150,
+    500
+  ],
+  "effects_sheet": "04_bruto_death_fx_32x32.png",
+  "effects_offset": [
+    16,
+    0
+  ],
+  "finish": "hold_last_frame",
+  "description": "Se vuelve esqueleto y se desarma",
+  "effects_layer_contains": "only_overflow_beyond_character_canvas"
+}

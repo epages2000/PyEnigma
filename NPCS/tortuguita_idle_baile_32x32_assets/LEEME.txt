@@ -1,0 +1,12 @@
+TORTUGUITA CON LENTES
+
+Idle: 8 cuadros de 32x32 px, 150 ms por cuadro, bucle de 1.2 segundos.
+Baile: 16 cuadros de 32x32 px, 90 ms por cuadro, bucle de 1.44 segundos.
+Fondo transparente y píxeles sólidos. La vista se amplía con Nearest.
+
+GODOT
+Idle: hoja de 4 columnas y 2 filas, 6.67 FPS, Loop activado.
+Baile: hoja de 4 columnas y 4 filas, 11.11 FPS, Loop activado.
+Texture Filter: Nearest. Usa escalas enteras.
+Los GIF tienen tamaño nativo 32x32; amplíalos sin suavizado para verlos grandes.
+Incluye PNG individuales y un generador reproducible en JavaScript.

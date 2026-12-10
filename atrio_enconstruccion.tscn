@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://f4tanl2x2ha1" path="res://assets/arboles_bosque_32.png" id="8_fsf3f"]
 [ext_resource type="Texture2D" uid="uid://wyftsc05xsvc" path="res://cantuna_aparte/muro2.png" id="13_wnbwv"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cc2op"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wnbwv"]
 texture = ExtResource("1_chceu")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -747,7 +747,7 @@ texture_region_size = Vector2i(32, 32)
 30:9/0 = 0
 30:4/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_etq5x"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8bek0"]
 texture = ExtResource("2_wnbwv")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -808,7 +808,7 @@ texture_region_size = Vector2i(32, 32)
 7:3/0 = 0
 7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.196186, -7.1691914, 10.514812, -6.850561, 10.514812, 12.267284, -9.2402935, 12.267284)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dusw0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6pp7w"]
 texture = ExtResource("3_8bek0")
 texture_region_size = Vector2i(32, 32)
 6:18/0 = 0
@@ -829,7 +829,7 @@ texture_region_size = Vector2i(32, 32)
 6:21/0 = 0
 6:22/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q1u7b"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uxj8v"]
 texture = ExtResource("4_6pp7w")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -883,7 +883,7 @@ texture_region_size = Vector2i(32, 32)
 0:6/0 = 0
 1:6/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_613sa"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7tgn7"]
 texture = ExtResource("5_uxj8v")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -920,7 +920,7 @@ texture_region_size = Vector2i(32, 32)
 3:5/0/modulate = Color(0, 0, 0, 1)
 3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ptu81"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fsf3f"]
 texture = ExtResource("3_nopg6")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -1068,7 +1068,7 @@ texture_region_size = Vector2i(32, 32)
 14:8/0 = 0
 15:8/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1j4eb"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cc2op"]
 texture = ExtResource("7_7tgn7")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -1364,7 +1364,7 @@ texture_region_size = Vector2i(32, 32)
 15:15/0 = 0
 15:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7oj35"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_etq5x"]
 texture = ExtResource("8_fsf3f")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -1409,14 +1409,14 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_g8fl6"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_cc2op")
-sources/4 = SubResource("TileSetAtlasSource_613sa")
-sources/1 = SubResource("TileSetAtlasSource_etq5x")
-sources/2 = SubResource("TileSetAtlasSource_dusw0")
-sources/3 = SubResource("TileSetAtlasSource_q1u7b")
-sources/5 = SubResource("TileSetAtlasSource_ptu81")
-sources/6 = SubResource("TileSetAtlasSource_1j4eb")
-sources/7 = SubResource("TileSetAtlasSource_7oj35")
+sources/0 = SubResource("TileSetAtlasSource_wnbwv")
+sources/4 = SubResource("TileSetAtlasSource_7tgn7")
+sources/1 = SubResource("TileSetAtlasSource_8bek0")
+sources/2 = SubResource("TileSetAtlasSource_6pp7w")
+sources/3 = SubResource("TileSetAtlasSource_uxj8v")
+sources/5 = SubResource("TileSetAtlasSource_fsf3f")
+sources/6 = SubResource("TileSetAtlasSource_cc2op")
+sources/7 = SubResource("TileSetAtlasSource_etq5x")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gcjag"]
 radius = 38.013157
@@ -1455,9 +1455,8 @@ tile_map_data = PackedByteArray("AAACAP7/AAAGAAYAAAAAAP7/AAAGAAYAAAD///7/AAAGAAY
 tile_set = ExtResource("1_um8lt")
 
 [node name="Tierra" type="TileMapLayer" parent="." unique_id=19388514]
-visible = false
 position = Vector2(0, 4)
-tile_map_data = PackedByteArray("AAD2/wcAAAALAAgAAAD1/wIAAAAHAAgAAAAIAAYAAQADAAsAAAAGAAcAAQAKAAsAAAD1////AQADAAsAAAD1/wYAAQAOAAsAAAD6/wgAAAAHAAgAAAAIAAIAAQAKAAsAAAAIAP3/AQAOAAsAAAAHAAMABAAFAAQAAAAFAAMABAAAAAYAAAA=")
+tile_map_data = PackedByteArray("AAD2/wcAAAALAAgAAAD1/wIAAAAHAAgAAAAIAAYAAQADAAsAAAAGAAcAAQAKAAsAAAD1////AQADAAsAAAD1/wYAAQAOAAsAAAD6/wgAAAAHAAgAAAAIAAIAAQAKAAsAAAAIAP3/AQAOAAsAAAAHAAMABAAFAAQAAAAFAAMABAAAAAYAAADS//v/BgAAAAEAAADT//v/BgAAAAEAAADU//v/BgAAAAEAAADV//v/BgAAAAEAAADW//v/BgAAAAEAAADX//v/BgAAAAEAAADY//v/BgAAAAEAAADZ//v/BgAAAAEAAADa//v/BgAAAAEAAADb//v/BgAAAAEAAADc//v/BgAAAAEAAADd//v/BgAAAAEAAADe//v/BgAAAAEAAADf//v/BgAAAAEAAADg//v/BgAAAAEAAADh//v/BgAAAAEAAADi//v/BgAAAAEAAADj//v/BgAAAAEAAADk//v/BgAAAAEAAADS//r/BgAAAAAAAADT//r/BgAAAAAAAADU//r/BgAAAAAAAADV//r/BgAAAAAAAADW//r/BgAAAAAAAADX//r/BgAAAAAAAADY//r/BgAAAAAAAADZ//r/BgAAAAAAAADa//r/BgAAAAAAAADb//r/BgAAAAAAAADc//r/BgAAAAAAAADd//r/BgAAAAAAAADe//r/BgAAAAAAAADf//r/BgAAAAAAAADg//r/BgAAAAAAAADh//r/BgAAAAAAAADi//r/BgAAAAAAAADj//r/BgAAAAAAAADk//r/BgAAAAAAAAA=")
 tile_set = ExtResource("1_um8lt")
 
 [node name="Nivel Alto" type="TileMapLayer" parent="Tierra" unique_id=689295799]
@@ -1485,29 +1484,10 @@ tile_set = ExtResource("1_um8lt")
 tile_map_data = PackedByteArray("AAD7/wUAAAAKAAcAAAD7/wYAAAALAAcAAAD6/wYAAAALAAcAAAD8/wYAAAAIAAgAAAADAAUAAAADAAgAAAACAAUAAAACAAgAAAD5//7/AAAOAAcAAAD5////AAAPAAcAAAACAAQAAAAMAAcAAAD5/wMAAAAMAAcAAAAEAAYAAAAFAAgAAAACAP//AAAKAAgAAAABAP//AAAFAAgAAAD6/wMAAAAKAAgAAAAGAAAAAAAMAAcAAAAHAAUAAAANAAgAAAD6/wcAAAAKAAcAAAD5/wYAAAAKAAcAAAD6/wUAAAALAAcAAAA=")
 tile_set = ExtResource("1_um8lt")
 
-[node name="Cantuna" parent="Objetos" unique_id=778103780 instance=ExtResource("2_k6fhi")]
-position = Vector2(-39, 40)
-
-[node name="Camera2D" type="Camera2D" parent="Objetos/Cantuna" unique_id=1166767916]
-position = Vector2(0, 1)
-zoom = Vector2(4, 4)
-limit_left = -377
-limit_top = -126
-limit_right = 318
-limit_bottom = 348
-
-[node name="PiedraCargada" type="Sprite2D" parent="Objetos/Cantuna" unique_id=211117505]
-position = Vector2(6.0000005, 4)
-scale = Vector2(0.71875, 0.75)
-texture = ExtResource("3_nopg6")
-hframes = 16
-vframes = 9
-frame = 122
-
 [node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco")]
 position = Vector2(-5, 4)
 script = ExtResource("3_aoboi")
-piedra_cargada = NodePath("../Objetos/Cantuna/PiedraCargada")
+piedra_cargada = NodePath("")
 colision_bloque = NodePath("../Hueco/StaticBody2D/CollisionShape2D")
 hueco = NodePath("../Hueco/Area2D")
 
@@ -1692,5 +1672,12 @@ position = Vector2(-144, -42.5)
 shape = SubResource("RectangleShape2D_gcjag")
 disabled = true
 
-[node name="InteriorAtrio" type="Marker2D" parent="." unique_id=1089579725]
-position = Vector2(-46, 295)
+[node name="Cantuna" parent="." unique_id=778103780 instance=ExtResource("2_k6fhi")]
+position = Vector2(-1177, 280)
+
+[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=791440597]
+position = Vector2(4, -115)
+zoom = Vector2(2, 2)
+
+[node name="Terreno vacio" type="Marker2D" parent="." unique_id=507841709]
+position = Vector2(-1179, 291)

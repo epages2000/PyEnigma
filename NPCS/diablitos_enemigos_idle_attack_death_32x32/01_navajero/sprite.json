@@ -1,0 +1,90 @@
+{
+  "id": "01_navajero",
+  "name": "Navajero",
+  "revision": 3,
+  "frame_width": 32,
+  "frame_height": 32,
+  "pixel_filter": "nearest",
+  "alpha": "binary",
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "sheet": "01_navajero_idle_32x32.png",
+      "frames": 8,
+      "rows": 2,
+      "loop": true,
+      "frame_durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ]
+    },
+    "attack": {
+      "sheet": "01_navajero_attack_32x32.png",
+      "frames": 12,
+      "rows": 3,
+      "loop": false,
+      "frame_durations_ms": [
+        80,
+        80,
+        80,
+        100,
+        40,
+        40,
+        60,
+        80,
+        80,
+        100,
+        100,
+        140
+      ],
+      "effects_sheet": "01_navajero_attack_fx_32x32.png",
+      "effects_offset": [
+        16,
+        0
+      ],
+      "active_frames": [
+        5,
+        6
+      ]
+    },
+    "death": {
+      "sheet": "01_navajero_death_32x32.png",
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "loop": false,
+      "frame_durations_ms": [
+        120,
+        100,
+        100,
+        80,
+        70,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        150,
+        500
+      ],
+      "effects_sheet": "01_navajero_death_fx_32x32.png",
+      "effects_offset": [
+        16,
+        0
+      ],
+      "finish": "hold_last_frame",
+      "description": "Explota y se le escapa el machete",
+      "effects_layer_contains": "only_overflow_beyond_character_canvas"
+    }
+  }
+}

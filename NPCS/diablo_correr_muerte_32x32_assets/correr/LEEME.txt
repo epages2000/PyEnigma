@@ -1,0 +1,12 @@
+DIABLO — CORRER
+
+Zancada corta, apoyo de los pies y balanceo moderado del brazo.
+Conserva cabeza, torso, agarre y trinche del idle aprobado.
+
+8 cuadros reales de 32×32 píxeles.
+Hoja de 4 columnas y 2 filas; orden de izquierda a derecha y de arriba abajo.
+PNG con transparencia; filtro nearest en Godot.
+Los tiempos por cuadro están en sprite.json.
+frames/ incluye los cuadros individuales.
+El GIF es una ampliación 8× para revisión, sin suavizado.
+Repetir la carrera en bucle.

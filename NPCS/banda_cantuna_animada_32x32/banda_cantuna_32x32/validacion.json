@@ -1,0 +1,22 @@
+{
+  "musicians": 5,
+  "frames_per_musician": 16,
+  "group_frame_size": [
+    160,
+    56
+  ],
+  "sprite_frame_size": [
+    32,
+    32
+  ],
+  "group_unique_frames": 16,
+  "musician_unique_frames": [
+    5,
+    7,
+    5,
+    6,
+    4
+  ],
+  "palette_opaque_colors": 34,
+  "zip_bytes": 398439
+}

@@ -1,0 +1,33 @@
+{
+  "sheet": "02_lancero_death_32x32.png",
+  "frames": 16,
+  "columns": 4,
+  "rows": 4,
+  "loop": false,
+  "frame_durations_ms": [
+    120,
+    100,
+    100,
+    80,
+    70,
+    90,
+    90,
+    90,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    150,
+    500
+  ],
+  "effects_sheet": "02_lancero_death_fx_32x32.png",
+  "effects_offset": [
+    16,
+    0
+  ],
+  "finish": "hold_last_frame",
+  "description": "Explota: la lanza sale como cohete",
+  "effects_layer_contains": "only_overflow_beyond_character_canvas"
+}

@@ -1,0 +1,28 @@
+{
+  "animation": "correr",
+  "frame_width": 32,
+  "frame_height": 32,
+  "frame_count": 8,
+  "columns": 4,
+  "rows": 2,
+  "frame_order": "left_to_right_top_to_bottom",
+  "loop": true,
+  "fps": 11.11111111111111,
+  "frame_durations_ms": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "pixel_filter": "nearest",
+  "preview_scale": 8,
+  "preview_repeats_for_review": true,
+  "revision": 2,
+  "eye_count": 1,
+  "stride": "compact",
+  "original_torso_preserved": true
+}

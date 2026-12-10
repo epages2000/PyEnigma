@@ -1,0 +1,33 @@
+{
+  "sheet": "03_escudero_death_32x32.png",
+  "frames": 16,
+  "columns": 4,
+  "rows": 4,
+  "loop": false,
+  "frame_durations_ms": [
+    120,
+    100,
+    100,
+    100,
+    90,
+    70,
+    80,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    150,
+    500
+  ],
+  "effects_sheet": "03_escudero_death_fx_32x32.png",
+  "effects_offset": [
+    16,
+    0
+  ],
+  "finish": "hold_last_frame",
+  "description": "Cae de espaldas; le cae el escudo",
+  "effects_layer_contains": "only_overflow_beyond_character_canvas"
+}

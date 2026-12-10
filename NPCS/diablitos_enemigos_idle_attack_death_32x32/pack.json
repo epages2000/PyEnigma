@@ -1,0 +1,553 @@
+{
+  "revision": 3,
+  "native_size": [
+    32,
+    32
+  ],
+  "models": [
+    {
+      "id": "01_navajero",
+      "name": "Navajero",
+      "revision": 3,
+      "frame_width": 32,
+      "frame_height": 32,
+      "pixel_filter": "nearest",
+      "alpha": "binary",
+      "columns": 4,
+      "animations": {
+        "idle": {
+          "sheet": "01_navajero_idle_32x32.png",
+          "frames": 8,
+          "rows": 2,
+          "loop": true,
+          "frame_durations_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ]
+        },
+        "attack": {
+          "sheet": "01_navajero_attack_32x32.png",
+          "frames": 12,
+          "rows": 3,
+          "loop": false,
+          "frame_durations_ms": [
+            80,
+            80,
+            80,
+            100,
+            40,
+            40,
+            60,
+            80,
+            80,
+            100,
+            100,
+            140
+          ],
+          "effects_sheet": "01_navajero_attack_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "active_frames": [
+            5,
+            6
+          ]
+        },
+        "death": {
+          "sheet": "01_navajero_death_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "loop": false,
+          "frame_durations_ms": [
+            120,
+            100,
+            100,
+            80,
+            70,
+            90,
+            90,
+            90,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            150,
+            500
+          ],
+          "effects_sheet": "01_navajero_death_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "finish": "hold_last_frame",
+          "description": "Explota y se le escapa el machete",
+          "effects_layer_contains": "only_overflow_beyond_character_canvas"
+        }
+      }
+    },
+    {
+      "id": "02_lancero",
+      "name": "Lancero",
+      "revision": 3,
+      "frame_width": 32,
+      "frame_height": 32,
+      "pixel_filter": "nearest",
+      "alpha": "binary",
+      "columns": 4,
+      "animations": {
+        "idle": {
+          "sheet": "02_lancero_idle_32x32.png",
+          "frames": 8,
+          "rows": 2,
+          "loop": true,
+          "frame_durations_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ]
+        },
+        "attack": {
+          "sheet": "02_lancero_attack_32x32.png",
+          "frames": 12,
+          "rows": 3,
+          "loop": false,
+          "frame_durations_ms": [
+            80,
+            80,
+            100,
+            120,
+            40,
+            50,
+            70,
+            80,
+            100,
+            100,
+            100,
+            160
+          ],
+          "effects_sheet": "02_lancero_attack_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "active_frames": [
+            5,
+            6
+          ]
+        },
+        "death": {
+          "sheet": "02_lancero_death_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "loop": false,
+          "frame_durations_ms": [
+            120,
+            100,
+            100,
+            80,
+            70,
+            90,
+            90,
+            90,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            150,
+            500
+          ],
+          "effects_sheet": "02_lancero_death_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "finish": "hold_last_frame",
+          "description": "Explota: la lanza sale como cohete",
+          "effects_layer_contains": "only_overflow_beyond_character_canvas"
+        }
+      }
+    },
+    {
+      "id": "03_escudero",
+      "name": "Escudero",
+      "revision": 3,
+      "frame_width": 32,
+      "frame_height": 32,
+      "pixel_filter": "nearest",
+      "alpha": "binary",
+      "columns": 4,
+      "animations": {
+        "idle": {
+          "sheet": "03_escudero_idle_32x32.png",
+          "frames": 8,
+          "rows": 2,
+          "loop": true,
+          "frame_durations_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ]
+        },
+        "attack": {
+          "sheet": "03_escudero_attack_32x32.png",
+          "frames": 12,
+          "rows": 3,
+          "loop": false,
+          "frame_durations_ms": [
+            80,
+            100,
+            100,
+            100,
+            50,
+            60,
+            80,
+            80,
+            100,
+            100,
+            100,
+            160
+          ],
+          "effects_sheet": "03_escudero_attack_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "active_frames": [
+            5,
+            6
+          ]
+        },
+        "death": {
+          "sheet": "03_escudero_death_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "loop": false,
+          "frame_durations_ms": [
+            120,
+            100,
+            100,
+            100,
+            90,
+            70,
+            80,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            150,
+            500
+          ],
+          "effects_sheet": "03_escudero_death_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "finish": "hold_last_frame",
+          "description": "Cae de espaldas; le cae el escudo",
+          "effects_layer_contains": "only_overflow_beyond_character_canvas"
+        }
+      }
+    },
+    {
+      "id": "04_bruto",
+      "name": "Bruto",
+      "revision": 3,
+      "frame_width": 32,
+      "frame_height": 32,
+      "pixel_filter": "nearest",
+      "alpha": "binary",
+      "columns": 4,
+      "animations": {
+        "idle": {
+          "sheet": "04_bruto_idle_32x32.png",
+          "frames": 8,
+          "rows": 2,
+          "loop": true,
+          "frame_durations_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ]
+        },
+        "attack": {
+          "sheet": "04_bruto_attack_32x32.png",
+          "frames": 12,
+          "rows": 3,
+          "loop": false,
+          "frame_durations_ms": [
+            100,
+            120,
+            140,
+            180,
+            50,
+            40,
+            100,
+            100,
+            140,
+            140,
+            120,
+            180
+          ],
+          "effects_sheet": "04_bruto_attack_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "active_frames": [
+            6,
+            7
+          ]
+        },
+        "death": {
+          "sheet": "04_bruto_death_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "loop": false,
+          "frame_durations_ms": [
+            120,
+            100,
+            100,
+            80,
+            90,
+            100,
+            120,
+            180,
+            180,
+            120,
+            100,
+            120,
+            120,
+            100,
+            150,
+            500
+          ],
+          "effects_sheet": "04_bruto_death_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "finish": "hold_last_frame",
+          "description": "Se vuelve esqueleto y se desarma",
+          "effects_layer_contains": "only_overflow_beyond_character_canvas"
+        }
+      }
+    },
+    {
+      "id": "05_hechicero",
+      "name": "Hechicero",
+      "revision": 3,
+      "frame_width": 32,
+      "frame_height": 32,
+      "pixel_filter": "nearest",
+      "alpha": "binary",
+      "columns": 4,
+      "animations": {
+        "idle": {
+          "sheet": "05_hechicero_idle_32x32.png",
+          "frames": 8,
+          "rows": 2,
+          "loop": true,
+          "frame_durations_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ]
+        },
+        "attack": {
+          "sheet": "05_hechicero_attack_32x32.png",
+          "frames": 12,
+          "rows": 3,
+          "loop": false,
+          "frame_durations_ms": [
+            100,
+            120,
+            140,
+            160,
+            100,
+            50,
+            70,
+            100,
+            100,
+            100,
+            100,
+            160
+          ],
+          "effects_sheet": "05_hechicero_attack_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "active_frames": [
+            5,
+            6
+          ]
+        },
+        "death": {
+          "sheet": "05_hechicero_death_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "loop": false,
+          "frame_durations_ms": [
+            120,
+            100,
+            120,
+            100,
+            70,
+            70,
+            90,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            150,
+            500
+          ],
+          "effects_sheet": "05_hechicero_death_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "finish": "hold_last_frame",
+          "description": "Su propia magia le explota",
+          "effects_layer_contains": "only_overflow_beyond_character_canvas"
+        }
+      }
+    },
+    {
+      "id": "06_alado",
+      "name": "Alado",
+      "revision": 3,
+      "frame_width": 32,
+      "frame_height": 32,
+      "pixel_filter": "nearest",
+      "alpha": "binary",
+      "columns": 4,
+      "animations": {
+        "idle": {
+          "sheet": "06_alado_idle_32x32.png",
+          "frames": 8,
+          "rows": 2,
+          "loop": true,
+          "frame_durations_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ]
+        },
+        "attack": {
+          "sheet": "06_alado_attack_32x32.png",
+          "frames": 12,
+          "rows": 3,
+          "loop": false,
+          "frame_durations_ms": [
+            80,
+            80,
+            100,
+            120,
+            40,
+            40,
+            60,
+            80,
+            100,
+            100,
+            100,
+            160
+          ],
+          "effects_sheet": "06_alado_attack_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "active_frames": [
+            5,
+            6
+          ]
+        },
+        "death": {
+          "sheet": "06_alado_death_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "loop": false,
+          "frame_durations_ms": [
+            120,
+            100,
+            90,
+            80,
+            80,
+            80,
+            80,
+            90,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            150,
+            500
+          ],
+          "effects_sheet": "06_alado_death_fx_32x32.png",
+          "effects_offset": [
+            16,
+            0
+          ],
+          "finish": "hold_last_frame",
+          "description": "Da una voltereta y cae de cara",
+          "effects_layer_contains": "only_overflow_beyond_character_canvas"
+        }
+      }
+    }
+  ],
+  "model_count": 6,
+  "idle_frames_per_model": 8,
+  "attack_frames_per_model": 12,
+  "death_frames_per_model": 16
+}

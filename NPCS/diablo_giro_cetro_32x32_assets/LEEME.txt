@@ -1,0 +1,27 @@
+DIABLO — CARGA RÁPIDA DE ATAQUE CON EL CETRO
+
+32 cuadros: dos vueltas completas, con aceleración y fuego creciente.
+El cuadro pasa de 40 ms a 30 ms y termina en 20 ms.
+Una vuelta cargada dura 320 ms; antes duraba 1280 ms.
+Reproducir la carga una vez. Para mantenerla, usar carga_en_bucle/:
+16 cuadros a 20 ms, con Loop activado. Termina al lanzar el ataque.
+No duplicar el primer cuadro al final.
+El brazo y la muñeca acompañan el giro; la capa y la cola siguen el idle.
+La llama crece y la estela se alarga conforme aumenta la carga.
+Todos los colores siguen siendo sólidos, sin difuminado.
+
+Cada cuadro de CADA CAPA mide exactamente 32×32 píxeles.
+Hojas principales: 4 columnas y 8 filas (128×256), con transparencia.
+Hojas de carga_en_bucle/: 4 columnas y 4 filas (128×128).
+Orden: izquierda a derecha, de arriba hacia abajo.
+
+diablo_giro_cetro_32x32.png: personaje.
+cetro_giro_32x32.png: cetro con su fuego y estela.
+Reproducir ambas hojas sincronizadas, con el cetro delante del personaje.
+Posición de la capa del cetro respecto al personaje: (8, 0).
+En Godot, ambas AnimatedSprite2D centradas; cetro como hijo en (8, 0).
+Filtro Nearest. Loop desactivado en la carga y activado en el bucle rápido.
+La capa del cetro ya respeta la superposición de la cabeza y los dedos.
+
+El GIF une las capas y las amplía 8× sin suavizado.
+frames/ incluye los PNG individuales. sprite.json contiene los detalles.

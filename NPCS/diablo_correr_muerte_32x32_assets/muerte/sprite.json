@@ -1,0 +1,42 @@
+{
+  "animation": "muerte",
+  "frame_width": 32,
+  "frame_height": 32,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "frame_order": "left_to_right_top_to_bottom",
+  "loop": false,
+  "fps": 9.090909090909092,
+  "frame_durations_ms": [
+    110,
+    100,
+    100,
+    110,
+    120,
+    120,
+    150,
+    110,
+    110,
+    110,
+    100,
+    120,
+    120,
+    150,
+    150,
+    500
+  ],
+  "pixel_filter": "nearest",
+  "preview_scale": 8,
+  "preview_repeats_for_review": true,
+  "revision": 2,
+  "stages": [
+    "burn",
+    "reveal_skeleton",
+    "collapse",
+    "bone_pile"
+  ],
+  "skeleton_frame": 6,
+  "final_bone_pile_frame": 13,
+  "fire_extinguished_from_frame": 9
+}

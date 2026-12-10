@@ -1,0 +1,29 @@
+BANDA DE CANTUÑA — TOCANDO
+
+Cinco músicos: guitarra, percusión, guitarrista central, cantante y contrabajo.
+El guitarrista central se inspira en la segunda foto: cabello negro, traje
+oscuro, camisa blanca, corbata azul y guitarra clásica dorada.
+
+Cada músico: 16 cuadros de 32×32 px. Hoja: 4 columnas × 4 filas.
+Banda con notas: 16 cuadros de 160×56 px. Hoja: 4 columnas × 4 filas.
+Duración por cuadro: 90 ms (aprox. 11.11 FPS). Reproducción en bucle.
+Fondo transparente. Colores planos. Un píxel nativo por celda.
+El GIF es una vista ampliada por 6, sobre fondo verde grisáceo.
+
+GODOT
+Crear una animación tocando en AnimatedSprite2D/SpriteFrames.
+Agregar cuadros desde la hoja, Hframes=4, Vframes=4.
+Seleccionar los 16 cuadros por filas, activar Loop y poner 11.11 FPS.
+Para el grupo usar banda_tocando_160x56.png. Los músicos también
+están separados para ubicarlos individualmente en el escenario.
+Texture Filter: Nearest. Escalar por números enteros.
+La hoja del grupo ya incluye notas: no superponer otra copia de notas.
+La hoja de notas es opcional para componer músicos separados.
+
+DISEÑO
+Referencia visual inicial generada con el generador de imágenes integrado.
+Sprites finales construidos y animados en una cuadrícula nativa de 32 px.
+Prompt del diseño: banda de cinco músicos de traje, estilo retro de 16 bits,
+guitarrista de la segunda foto al centro con guitarra clásica dorada;
+guitarra, bongós, voz y contrabajo; píxeles grandes, sombreado de tres tonos,
+contornos oscuros y fondo transparente. Las manos tocan y las notas suben.

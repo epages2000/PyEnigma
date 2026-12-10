@@ -1,0 +1,90 @@
+{
+  "id": "05_hechicero",
+  "name": "Hechicero",
+  "revision": 3,
+  "frame_width": 32,
+  "frame_height": 32,
+  "pixel_filter": "nearest",
+  "alpha": "binary",
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "sheet": "05_hechicero_idle_32x32.png",
+      "frames": 8,
+      "rows": 2,
+      "loop": true,
+      "frame_durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ]
+    },
+    "attack": {
+      "sheet": "05_hechicero_attack_32x32.png",
+      "frames": 12,
+      "rows": 3,
+      "loop": false,
+      "frame_durations_ms": [
+        100,
+        120,
+        140,
+        160,
+        100,
+        50,
+        70,
+        100,
+        100,
+        100,
+        100,
+        160
+      ],
+      "effects_sheet": "05_hechicero_attack_fx_32x32.png",
+      "effects_offset": [
+        16,
+        0
+      ],
+      "active_frames": [
+        5,
+        6
+      ]
+    },
+    "death": {
+      "sheet": "05_hechicero_death_32x32.png",
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "loop": false,
+      "frame_durations_ms": [
+        120,
+        100,
+        120,
+        100,
+        70,
+        70,
+        90,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        150,
+        500
+      ],
+      "effects_sheet": "05_hechicero_death_fx_32x32.png",
+      "effects_offset": [
+        16,
+        0
+      ],
+      "finish": "hold_last_frame",
+      "description": "Su propia magia le explota",
+      "effects_layer_contains": "only_overflow_beyond_character_canvas"
+    }
+  }
+}

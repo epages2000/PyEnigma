@@ -1,0 +1,90 @@
+{
+  "id": "03_escudero",
+  "name": "Escudero",
+  "revision": 3,
+  "frame_width": 32,
+  "frame_height": 32,
+  "pixel_filter": "nearest",
+  "alpha": "binary",
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "sheet": "03_escudero_idle_32x32.png",
+      "frames": 8,
+      "rows": 2,
+      "loop": true,
+      "frame_durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ]
+    },
+    "attack": {
+      "sheet": "03_escudero_attack_32x32.png",
+      "frames": 12,
+      "rows": 3,
+      "loop": false,
+      "frame_durations_ms": [
+        80,
+        100,
+        100,
+        100,
+        50,
+        60,
+        80,
+        80,
+        100,
+        100,
+        100,
+        160
+      ],
+      "effects_sheet": "03_escudero_attack_fx_32x32.png",
+      "effects_offset": [
+        16,
+        0
+      ],
+      "active_frames": [
+        5,
+        6
+      ]
+    },
+    "death": {
+      "sheet": "03_escudero_death_32x32.png",
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "loop": false,
+      "frame_durations_ms": [
+        120,
+        100,
+        100,
+        100,
+        90,
+        70,
+        80,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        150,
+        500
+      ],
+      "effects_sheet": "03_escudero_death_fx_32x32.png",
+      "effects_offset": [
+        16,
+        0
+      ],
+      "finish": "hold_last_frame",
+      "description": "Cae de espaldas; le cae el escudo",
+      "effects_layer_contains": "only_overflow_beyond_character_canvas"
+    }
+  }
+}

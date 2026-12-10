@@ -1,0 +1,21 @@
+DIABLO — ATAQUE DE TRINCHE Y LLAMARADA
+
+16 cuadros por capa; cada cuadro mide exactamente 32×32 píxeles.
+Las dos hojas tienen 4 columnas y 4 filas (128×128).
+Orden: izquierda a derecha; de arriba hacia abajo.
+
+1. diablo_ataque_32x32.png: personaje y trinche.
+2. fuego_ataque_32x32.png: llamarada separada y sus partículas.
+Superponer las capas con el fuego 24 píxeles a la derecha del personaje.
+Reproducir ambas con los mismos números y tiempos de cuadro.
+Así el fuego puede avanzar y el personaje conserva sus 32×32 píxeles.
+
+En Godot, usar filtro Nearest. Si ambas AnimatedSprite2D están centradas,
+la capa de fuego se coloca en posición (24, 0) respecto al personaje.
+Desactivar Loop en ambas. La animación termina en el mismo idle inicial.
+El disparo comienza en el cuadro 05 (numeración desde cero).
+Tiempos y etapas en sprite.json.
+
+frames/personaje y frames/fuego: PNG individuales con transparencia.
+El GIF une ambas capas y las amplía 8×, sin suavizado.
+La vista GIF se repite con una pausa para revisarla.

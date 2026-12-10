@@ -1,0 +1,15 @@
+DIABLITOS — IDLE Y ATTACK, REVISIÓN 2
+
+Seis enemigos, cada uno con idle y ataque. Todos los cuadros son de 32×32.
+Los brazos, armas, escudos, martillo y alas se dibujan sobre la rejilla nativa.
+Idle: 8 cuadros, 4 columnas y 2 filas; 140 ms por cuadro; Loop activado.
+Attack: 12 cuadros, 4 columnas y 3 filas; reproducir una vez.
+Los tiempos de preparación, impacto y recuperación varían por enemigo.
+Leer los frame_durations_ms de cada sprite.json.
+
+La hoja attack_fx se sincroniza con el personaje y se coloca en (16,0).
+Ambas AnimatedSprite2D centradas; filtro Nearest.
+Los PNG individuales están en frames/. Los GIF individuales muestran sus tiempos.
+Los GIF de comparación se repiten para revisar; la acción del juego va una sola vez.
+Las vistas de ataque usan el ritmo real de cada enemigo, con una pausa entre ciclos.
+Para reconstruir los archivos: fuentes/revise_enemy_pack.py (Pillow y NumPy).

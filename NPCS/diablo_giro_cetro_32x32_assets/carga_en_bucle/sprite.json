@@ -1,0 +1,24 @@
+{
+  "directory": "carga_en_bucle",
+  "frame_count": 16,
+  "duration_ms": 20,
+  "loop": true,
+  "columns": 4,
+  "rows": 4,
+  "layers": [
+    {
+      "sheet": "diablo_cargado_32x32.png",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "sheet": "cetro_cargado_32x32.png",
+      "offset": [
+        8,
+        0
+      ]
+    }
+  ]
+}
