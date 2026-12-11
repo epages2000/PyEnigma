@@ -1,0 +1,35 @@
+SEIS ALDEANOS QUITEÑOS — IDLE, CAMINAR Y BAILE
+
+Cuatro aldeanas con los ojos aprobados y los dos aldeanos originales.
+Cada cuadro mide 32×32 píxeles reales, con transparencia y colores sólidos.
+Se conservan las caras con su fila superior de ojos y la ropa de cada modelo.
+La caminata conserva la orientación frontal de los modelos.
+
+IDLE: 8 cuadros, 150 ms por cuadro (6.67 FPS).
+Respiración suave, manos, ropa, trenzas y cabello con pequeños desfases.
+CAMINAR: 8 cuadros, 100 ms por cuadro (10 FPS).
+Pasos alternados, rodillas y brazos en contratiempo; la ropa acompaña.
+BAILE: 16 cuadros, 100 ms por cuadro (10 FPS).
+Pasos laterales, talones levantados y brazos que se alternan al ritmo.
+El caballero conserva el bastón y lo usa de apoyo mientras baila.
+
+ARCHIVOS
+Cada carpeta de personaje contiene los tres PNG de animación,
+sus tres GIF de vista, el modelo base y una hoja con todos los cuadros.
+En cada subcarpeta de animación están los PNG individuales de los cuadros.
+Las hojas individuales se dividen en 4 columnas: idle/caminar 4×2, baile 4×4.
+La hoja de todas las poses de un personaje usa 8 columnas y 4 filas.
+El atlas general usa 16 columnas y 12 filas: dos filas por personaje.
+Los GIF son vistas ampliadas, no las texturas que se importan en Godot.
+
+GODOT
+Copia esta carpeta completa a la raíz de tu proyecto para que quede
+res://aldeanos_quitenos_animaciones_32x32/.
+En AnimatedSprite2D, arrastra el archivo *_spriteframes.tres del personaje
+a Sprite Frames. Ya incluye idle, caminar y baile con su velocidad y bucle.
+Usar Texture Filter: Nearest y escalas enteras.
+Estas animaciones no desplazan al personaje por el mapa: el movimiento
+de CharacterBody2D se controla desde el script del juego.
+
+crear_animaciones.py reproduce los dibujos a partir de crear_modelos.py
+y crear_idles.py. Requiere Pillow y NumPy.

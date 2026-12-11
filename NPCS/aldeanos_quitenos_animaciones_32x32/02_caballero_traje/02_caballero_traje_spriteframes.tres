@@ -1,0 +1,175 @@
+[gd_resource type="SpriteFrames" load_steps=36 format=3]
+
+[ext_resource type="Texture2D" path="res://aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_idle_32x32.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_caminar_32x32.png" id="2_caminar"]
+[ext_resource type="Texture2D" path="res://aldeanos_quitenos_animaciones_32x32/02_caballero_traje/02_caballero_traje_baile_32x32.png" id="3_baile"]
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_00"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_01"]
+atlas = ExtResource("1_idle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_02"]
+atlas = ExtResource("1_idle")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_03"]
+atlas = ExtResource("1_idle")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_04"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_05"]
+atlas = ExtResource("1_idle")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_06"]
+atlas = ExtResource("1_idle")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_07"]
+atlas = ExtResource("1_idle")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_00"]
+atlas = ExtResource("2_caminar")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_01"]
+atlas = ExtResource("2_caminar")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_02"]
+atlas = ExtResource("2_caminar")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_03"]
+atlas = ExtResource("2_caminar")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_04"]
+atlas = ExtResource("2_caminar")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_05"]
+atlas = ExtResource("2_caminar")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_06"]
+atlas = ExtResource("2_caminar")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_07"]
+atlas = ExtResource("2_caminar")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_00"]
+atlas = ExtResource("3_baile")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_01"]
+atlas = ExtResource("3_baile")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_02"]
+atlas = ExtResource("3_baile")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_03"]
+atlas = ExtResource("3_baile")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_04"]
+atlas = ExtResource("3_baile")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_05"]
+atlas = ExtResource("3_baile")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_06"]
+atlas = ExtResource("3_baile")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_07"]
+atlas = ExtResource("3_baile")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_08"]
+atlas = ExtResource("3_baile")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_09"]
+atlas = ExtResource("3_baile")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_10"]
+atlas = ExtResource("3_baile")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_11"]
+atlas = ExtResource("3_baile")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_12"]
+atlas = ExtResource("3_baile")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_13"]
+atlas = ExtResource("3_baile")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_14"]
+atlas = ExtResource("3_baile")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_baile_15"]
+atlas = ExtResource("3_baile")
+region = Rect2(96, 96, 32, 32)
+
+[resource]
+animations = [
+{"frames": [
+{"duration": 1.0, "texture": SubResource("Atlas_idle_00")},
+{"duration": 1.0, "texture": SubResource("Atlas_idle_01")},
+{"duration": 1.0, "texture": SubResource("Atlas_idle_02")},
+{"duration": 1.0, "texture": SubResource("Atlas_idle_03")},
+{"duration": 1.0, "texture": SubResource("Atlas_idle_04")},
+{"duration": 1.0, "texture": SubResource("Atlas_idle_05")},
+{"duration": 1.0, "texture": SubResource("Atlas_idle_06")},
+{"duration": 1.0, "texture": SubResource("Atlas_idle_07")}
+], "loop": true, "name": &"idle", "speed": 6.666666666666667},
+{"frames": [
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_00")},
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_01")},
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_02")},
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_03")},
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_04")},
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_05")},
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_06")},
+{"duration": 1.0, "texture": SubResource("Atlas_caminar_07")}
+], "loop": true, "name": &"caminar", "speed": 10.0},
+{"frames": [
+{"duration": 1.0, "texture": SubResource("Atlas_baile_00")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_01")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_02")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_03")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_04")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_05")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_06")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_07")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_08")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_09")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_10")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_11")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_12")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_13")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_14")},
+{"duration": 1.0, "texture": SubResource("Atlas_baile_15")}
+], "loop": true, "name": &"baile", "speed": 10.0}
+]

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://7rn6lqv4wmjb" path="res://assets/caminos_tierra_32.png" id="5_ary0b"]
 [ext_resource type="Texture2D" uid="uid://dfqotv7l7il00" path="res://assets/escaleras_piedra_color_camino.png" id="6_26xhr"]
 [ext_resource type="Texture2D" uid="uid://f4tanl2x2ha1" path="res://assets/arboles_bosque_32.png" id="7_i7oce"]
+[ext_resource type="Texture2D" uid="uid://q3lpa6pyqqx6" path="res://assets/iglesia_tileset_32.png" id="8_u84sw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1x674"]
 texture = ExtResource("1_hw2dw")
@@ -1621,6 +1622,102 @@ texture_region_size = Vector2i(32, 32)
 8:6/0 = 0
 10:6/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w6lfk"]
+texture = ExtResource("8_u84sw")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+0:12/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+5:12/0 = 0
+6:12/0 = 0
+7:12/0 = 0
+0:13/0 = 0
+1:13/0 = 0
+0:14/0 = 0
+1:14/0 = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
@@ -1637,3 +1734,4 @@ sources/3 = SubResource("TileSetAtlasSource_wg8mn")
 sources/4 = SubResource("TileSetAtlasSource_uidw4")
 sources/5 = SubResource("TileSetAtlasSource_4qcq5")
 sources/6 = SubResource("TileSetAtlasSource_ary0b")
+sources/8 = SubResource("TileSetAtlasSource_w6lfk")
