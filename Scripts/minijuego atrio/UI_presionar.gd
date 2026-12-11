@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var Canvas = $Presionar
+var once = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,4 +14,6 @@ func _process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
-	Canvas.visible = true
+	if once == false:
+		Canvas.visible = true
+		once = true

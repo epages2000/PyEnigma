@@ -1,0 +1,65 @@
+CONTRATO DE VENTA DEL ALMA — IGLESIA — GODOT 4
+
+Una sola escena reutilizable. Aparición entre chispas de fuego, despliegue
+continuo, lectura hasta pulsar OK, enrollado y desaparición con chispas.
+Versión ajustada: más fuego, cilindro inicial bien cerrado y sin raya inferior.
+El texto dice: «Yo, Cantuña, vendo mi alma al Diablo a cambio de que termine
+la iglesia antes del amanecer». El exterior del pergamino es transparente.
+
+INSTALAR
+
+1. Detén el juego. Copia esta carpeta Contrato dentro de tu proyecto.
+   Si tenías la versión anterior, reemplaza sus archivos con estos.
+   Conserva también el nuevo archivo rollo.png junto a pergamino.png.
+
+2. En Godot abre Contrato.tscn y pulsa F6 para probarlo. Pulsa OK para cerrar.
+
+3. Arrastra Contrato.tscn al árbol de Atrio en construcción, como hijo
+   directo del nodo principal, con el nombre Contrato.
+   Si ya tenías esa instancia en el mapa, utiliza la que ya existe.
+
+AL TERMINAR EL DIÁLOGO
+
+Tu amigo puede llamar desde el script principal del mapa:
+
+	$Contrato.abrir()
+	await $Contrato.cerrado
+
+La segunda línea espera a que pulses OK y termine toda la animación de
+cierre, incluidas las chispas. Después puede continuar la historia.
+
+PRUEBA DENTRO DEL MAPA
+
+Selecciona Contrato y activa Probar Al Iniciar en el Inspector. Ejecuta
+el mapa para verlo aparecer encima del juego. Desactiva esa casilla cuando
+se conecte el diálogo. F6 en Contrato.tscn lo muestra automáticamente.
+Si lo pruebas solo, alrededor se ve el color de fondo del proyecto;
+al instanciarlo en el mapa, se ve el mapa alrededor del papel.
+
+TIEMPOS
+
+Segundos Apertura: duración del desenrollado, después de la aparición.
+Segundos Cierre: duración del enrollado, antes de desaparecer con fuego.
+Los valores iniciales son 1.25 y 0.95 segundos.
+
+SEÑALES
+
+abierto: terminó de abrirse y OK está habilitado.
+aceptado: pulsaste OK y empieza a cerrarse.
+cerrado: ya desapareció y la escena está oculta.
+
+El juego queda pausado durante toda la secuencia y recupera su estado
+anterior al terminar. Si el diálogo ya había pausado el juego, esa pausa
+se conserva para que la controle el sistema de diálogo.
+
+ARCHIVOS
+
+Contrato.tscn — única escena.
+contrato.gd — apertura, cierre, pausa, botón y partículas de fuego.
+pergamino.png — contrato completo con letras, firmas, sello y OK.
+rollo.png — cilindro cerrado sin letras, usado durante la animación.
+
+El contrato completo se dibuja una sola vez y va quedando a la vista.
+El cilindro no contiene ninguna copia de las letras y se desvanece antes
+de aplanarse. Las chispas se
+generan dentro de Godot y no necesitan imágenes ni complementos extra.

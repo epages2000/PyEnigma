@@ -14,13 +14,14 @@
 [ext_resource type="Texture2D" uid="uid://cbceliyic7vif" path="res://assets/mercado_rojo.png" id="7_7tgn7"]
 [ext_resource type="Texture2D" uid="uid://f4tanl2x2ha1" path="res://assets/arboles_bosque_32.png" id="8_fsf3f"]
 [ext_resource type="Texture2D" uid="uid://q3lpa6pyqqx6" path="res://assets/iglesia_tileset_32.png" id="9_cc2op"]
+[ext_resource type="PackedScene" path="res://TEMP/Contrato/Contrato.tscn" id="13_q1u7b"]
 [ext_resource type="Texture2D" uid="uid://wyftsc05xsvc" path="res://assets/atrio/muro2.png" id="13_wnbwv"]
 [ext_resource type="Script" uid="uid://cxasrx6vcb1c5" path="res://Scripts/zona_historia.gd" id="14_8bek0"]
 [ext_resource type="Texture2D" uid="uid://dh2w7lk8qejo1" path="res://assets/Zonahistoriaconstruccion/Imagen de ChatGPT 9 dic 2026, 09_53_47 p.m.webp" id="15_fsf3f"]
 [ext_resource type="Texture2D" uid="uid://c6n8rkytpn8ky" path="res://assets/Zonahistoriaconstruccion/Cantuña carga una piedra (1).png" id="16_cc2op"]
 [ext_resource type="Texture2D" uid="uid://bx171xfd5wckb" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca una piedra bajo el andamio.png" id="17_etq5x"]
 [ext_resource type="Texture2D" uid="uid://5jvg5r4akdxt" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca un escalón.png" id="18_fsf3f"]
-[ext_resource type="Theme" uid="uid://cktjdep4h1t47" path="res://UI/quest/quest_theme.tres" id="20_etq5x"]
+[ext_resource type="Theme" uid="uid://cktjdep4h1t47" path="res://ui/quest/quest_theme.tres" id="20_etq5x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wnbwv"]
 texture = ExtResource("1_chceu")
@@ -1998,12 +1999,14 @@ tile_set = ExtResource("1_um8lt")
 tile_map_data = PackedByteArray("AAD7/wUAAAAKAAcAAAD7/wYAAAALAAcAAAD6/wYAAAALAAcAAAD8/wYAAAAIAAgAAAADAAUAAAADAAgAAAACAAUAAAACAAgAAAD5//7/AAAOAAcAAAD5////AAAPAAcAAAACAAQAAAAMAAcAAAD5/wMAAAAMAAcAAAAEAAYAAAAFAAgAAAACAP//AAAKAAgAAAABAP//AAAFAAgAAAD6/wMAAAAKAAgAAAAGAAAAAAAMAAcAAAAHAAUAAAANAAgAAAD6/wcAAAAKAAcAAAD5/wYAAAAKAAcAAAD6/wUAAAALAAcAAAA=")
 tile_set = ExtResource("1_um8lt")
 
-[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco")]
+[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco", "Presionar_", "Contrato_")]
 position = Vector2(-4, 6)
 script = ExtResource("3_aoboi")
 piedra_cargada = NodePath("../Cantuna/PiedraCargada")
 colision_bloque = NodePath("../Hueco/StaticBody2D/CollisionShape2D")
 hueco = NodePath("../Hueco/Area2D")
+Presionar_ = NodePath("../Presionar")
+Contrato_ = NodePath("../Contrato")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pila de Piedras" unique_id=900005240]
 position = Vector2(-160, 196)
@@ -2187,10 +2190,10 @@ shape = SubResource("RectangleShape2D_gcjag")
 disabled = true
 
 [node name="Cantuna" parent="." unique_id=778103780 instance=ExtResource("2_k6fhi")]
-position = Vector2(-1177, 280)
+position = Vector2(-1177, 247)
 
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=791440597]
-position = Vector2(-4, -56)
+position = Vector2(1, -9)
 zoom = Vector2(4, 4)
 limit_left = -1546
 limit_top = -150
@@ -2363,5 +2366,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Presiona la tecla E para recoger y
 ubicar los bloques en la construcción!"
+
+[node name="Contrato" parent="." unique_id=1910516323 instance=ExtResource("13_q1u7b")]
+visible = false
 
 [connection signal="body_entered" from="Collisions/Detect Player" to="." method="_on_area_2d_body_entered"]

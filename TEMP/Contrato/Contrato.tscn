@@ -1,0 +1,80 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="contrato.gd" id="1_script"]
+[ext_resource type="Texture2D" path="pergamino.png" id="2_papel"]
+[ext_resource type="Texture2D" path="rollo.png" id="3_rollo"]
+
+[sub_resource type="AtlasTexture" id="Rollo_limpio"]
+atlas = ExtResource("3_rollo")
+region = Rect2(100, 204, 1973, 362)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="Boton_transparente"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="Boton_hover"]
+bg_color = Color(1, 0.85, 0.45, 0.12)
+
+[node name="Contrato" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Pantalla" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+
+[node name="Marco" type="Control" parent="Pantalla"]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 960.0
+mouse_filter = 2
+
+[node name="Documento" type="Control" parent="Pantalla/Marco"]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 960.0
+pivot_offset = Vector2(360, 480)
+mouse_filter = 2
+
+[node name="Hoja" type="Control" parent="Pantalla/Marco/Documento"]
+clip_contents = true
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 960.0
+mouse_filter = 2
+
+[node name="Papel" type="TextureRect" parent="Pantalla/Marco/Documento/Hoja"]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 960.0
+mouse_filter = 2
+texture = ExtResource("2_papel")
+expand_mode = 1
+
+[node name="Rollo" type="TextureRect" parent="Pantalla/Marco/Documento"]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 150.0
+mouse_filter = 2
+texture = SubResource("Rollo_limpio")
+expand_mode = 1
+
+[node name="OK" type="Button" parent="Pantalla/Marco/Documento"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 758.0
+offset_right = 400.0
+offset_bottom = 874.0
+mouse_default_cursor_shape = 2
+accessibility_name = "OK: aceptar la venta del alma"
+theme_override_styles/normal = SubResource("Boton_transparente")
+theme_override_styles/hover = SubResource("Boton_hover")
+theme_override_styles/pressed = SubResource("Boton_hover")
+theme_override_styles/focus = SubResource("Boton_transparente")
+theme_override_styles/disabled = SubResource("Boton_transparente")

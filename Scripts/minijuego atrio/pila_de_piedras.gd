@@ -16,13 +16,13 @@ func _ready() -> void:
 func _cuando_entra(cuerpo: Node2D) -> void:
 	if cuerpo.name == "Cantuna":
 		jugador_cerca = true
-		print("Cantuña está cerca de las piedras")
+		# print("Cantuña está cerca de las piedras")
 
 
 func _cuando_sale(cuerpo: Node2D) -> void:
 	if cuerpo.name == "Cantuna":
 		jugador_cerca = false
-		print("Cantuña se alejó de las piedras")
+		# print("Cantuña se alejó de las piedras")
 		
 var tiene_piedra: bool = false
 
@@ -34,28 +34,35 @@ func _input(event: InputEvent) -> void:
 			elif jugador_cerca:
 				tiene_piedra = true
 				piedra_cargada.show()
-				print("Recogiste una piedra")
+				# print("Recogiste una piedra")
 			else:
-				print("Acércate a la pila de piedras")
+				# print("Acércate a la pila de piedras")
+				pass
 
 
 
 func _entra_al_hueco(cuerpo: Node2D) -> void:
 	if cuerpo.name == "Cantuna":
 		cerca_del_hueco = true
-		print("Cantuña está cerca del hueco")
+		# print("Cantuña está cerca del hueco")
 
 
 func _sale_del_hueco(cuerpo: Node2D) -> void:
 	if cuerpo.name == "Cantuna":
 		cerca_del_hueco = false
-		print("Cantuña se alejó del hueco")
+		# print("Cantuña se alejó del hueco")
 		
+
+var count = 0
+@export var Presionar_: CanvasLayer
+@export var Contrato_: CanvasLayer
+
+
 func colocar_piedra() -> void:
 	var jugador: Node2D = piedra_cargada.get_parent() as Node2D
 	var elegido: HuecoConstruible = null
 	var distancia_menor: float = INF
-
+	
 	for nodo in get_tree().get_nodes_in_group("huecos"):
 		var candidato: HuecoConstruible = nodo as HuecoConstruible
 
@@ -65,13 +72,18 @@ func colocar_piedra() -> void:
 			if distancia < distancia_menor:
 				distancia_menor = distancia
 				elegido = candidato
+				count += 1
+				print(Presionar_,Contrato_)
+				if count == 1:
+					Presionar_.visible = false
+					Contrato_.visible = true
 
 	if elegido == null:
-		print("Acércate a un hueco vacío")
+		# print("Acércate a un hueco vacío")
 		return
 
 	elegido.construir()
 	tiene_piedra = false
 	piedra_cargada.hide()
-	print("Colocaste la piedra en: ", elegido.name)
+	# print("Colocaste la piedra en: ", elegido.name)
 	
