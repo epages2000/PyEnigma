@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dovqfyj28h0s6"
-path="res://.godot/imported/marker_available.png-ab731af76a689d46ba7efae569182c3c.ctex"
+path="res://.godot/imported/marker_available.png-f4d3134d49ac877991f61d7c152f84cc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/quest/marker_available.png"
-dest_files=["res://.godot/imported/marker_available.png-ab731af76a689d46ba7efae569182c3c.ctex"]
+source_file="res://UI/quest/marker_available.png"
+dest_files=["res://.godot/imported/marker_available.png-f4d3134d49ac877991f61d7c152f84cc.ctex"]
 
 [params]
 

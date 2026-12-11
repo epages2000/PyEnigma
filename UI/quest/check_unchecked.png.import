@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2dbyiv05vdu2"
-path="res://.godot/imported/check_unchecked.png-b376e8fcfa53fe014ff97cec41f95b22.ctex"
+path="res://.godot/imported/check_unchecked.png-77ff214bed0bb332f396d5215e9b4603.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/quest/check_unchecked.png"
-dest_files=["res://.godot/imported/check_unchecked.png-b376e8fcfa53fe014ff97cec41f95b22.ctex"]
+source_file="res://UI/quest/check_unchecked.png"
+dest_files=["res://.godot/imported/check_unchecked.png-77ff214bed0bb332f396d5215e9b4603.ctex"]
 
 [params]
 

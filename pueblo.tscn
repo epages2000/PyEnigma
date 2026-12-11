@@ -2180,7 +2180,6 @@ script = ExtResource("11_rt3ku")
 textura_abierta = ExtResource("12_mlwbi")
 escena_destino = "res://interiores.tscn"
 marker_destino = "SpawnExterior"
-marker_regreso = "SpawnExterior7"
 
 [node name="Sprite2D" type="Sprite2D" parent="Puertas Y Alfombras/Puerta8" unique_id=2134700211]
 texture = ExtResource("13_x68d4")
