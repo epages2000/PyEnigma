@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkeuit6ffk62k"
-path="res://.godot/imported/quest_panel_dark.png-054a7a4be33d7af2761bf71bf894c32e.ctex"
+uid="uid://6qd03kbspxiq"
+path="res://.godot/imported/quest_panel_dark.png-72d881e17b44e090abce8745780c758c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/quest_panel_dark.png"
-dest_files=["res://.godot/imported/quest_panel_dark.png-054a7a4be33d7af2761bf71bf894c32e.ctex"]
+source_file="res://ui/quest/quest_panel_dark.png"
+dest_files=["res://.godot/imported/quest_panel_dark.png-72d881e17b44e090abce8745780c758c.ctex"]
 
 [params]
 

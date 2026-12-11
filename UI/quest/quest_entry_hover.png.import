@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drjij3yr0fifh"
-path="res://.godot/imported/quest_entry_hover.png-48f0ce72194c4a87190654fc8d752abb.ctex"
+uid="uid://cfemfvss4bqpn"
+path="res://.godot/imported/quest_entry_hover.png-e973a54042d9043e0186fad96bece3e1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/quest_entry_hover.png"
-dest_files=["res://.godot/imported/quest_entry_hover.png-48f0ce72194c4a87190654fc8d752abb.ctex"]
+source_file="res://ui/quest/quest_entry_hover.png"
+dest_files=["res://.godot/imported/quest_entry_hover.png-e973a54042d9043e0186fad96bece3e1.ctex"]
 
 [params]
 

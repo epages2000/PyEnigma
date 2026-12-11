@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uo1g1mk0iq87"
-path.s3tc="res://.godot/imported/hp_fill_yellow.png-473c6404ccfca70124d9bc3d6164b032.s3tc.ctex"
+uid="uid://bi8uivxtrv3av"
+path="res://.godot/imported/exp_bar_under.png-712a25374e70e902ecf5edbf88cea88d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/asset_ui/hp_fill_yellow.png"
-dest_files=["res://.godot/imported/hp_fill_yellow.png-473c6404ccfca70124d9bc3d6164b032.s3tc.ctex"]
+source_file="res://ui/exp_bar_under.png"
+dest_files=["res://.godot/imported/exp_bar_under.png-712a25374e70e902ecf5edbf88cea88d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

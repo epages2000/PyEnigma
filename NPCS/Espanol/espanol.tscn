@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dkeusrb2syku2"]
 
-[ext_resource type="Script" uid="uid://laagh00qknqv" path="res://NPCS/Espanol/espanol.gd" id="1_2l4d8"]
+[ext_resource type="Script" uid="uid://do7f5qrrrmdw8" path="res://ui/quest/npc_ejemplo.gd" id="1_2l4d8"]
 [ext_resource type="Texture2D" uid="uid://dwgxxerfrwpgr" path="res://NPCS/Espanol/idle_sheet.png" id="1_dyube"]
-[ext_resource type="PackedScene" uid="uid://bvjgq0lnwkbbi" path="res://UI/chats/text.tscn" id="2_g0fha"]
-[ext_resource type="PackedScene" uid="uid://10tsoyry6s86" path="res://UI/chats/quest.tscn" id="3_g0fha"]
+[ext_resource type="PackedScene" path="res://ui/quest/quest_dialog.tscn" id="2_g0fha"]
+[ext_resource type="PackedScene" uid="uid://10tsoyry6s86" path="res://TEMP/quest.tscn" id="3_g0fha"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifee4"]
 atlas = ExtResource("1_dyube")
@@ -51,6 +51,7 @@ radius = 17.029387
 script = ExtResource("1_2l4d8")
 text = ExtResource("2_g0fha")
 quest = ExtResource("3_g0fha")
+npc_name = "Español"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=719878497]
 scale = Vector2(0.9552115, 0.9552115)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1rahwldlkv35"
-path="res://.godot/imported/marker_ready.png-0470968a7ec2b33bee8c5ac8bc5bb80c.ctex"
+uid="uid://vnn7ksf4q6v4"
+path="res://.godot/imported/marker_ready.png-0117b957dffdd334399df275132b58ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/marker_ready.png"
-dest_files=["res://.godot/imported/marker_ready.png-0470968a7ec2b33bee8c5ac8bc5bb80c.ctex"]
+source_file="res://ui/quest/marker_ready.png"
+dest_files=["res://.godot/imported/marker_ready.png-0117b957dffdd334399df275132b58ec.ctex"]
 
 [params]
 

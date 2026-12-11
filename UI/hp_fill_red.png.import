@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xmdn4igyku7g"
-path.s3tc="res://.godot/imported/button_hover.png-f5563b42b926d4d9e7b954898b24a568.s3tc.ctex"
+uid="uid://cuwpdyvtyq3kc"
+path="res://.godot/imported/hp_fill_red.png-641eb03463e2d8072a7b892e414e8097.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/asset_ui/button_hover.png"
-dest_files=["res://.godot/imported/button_hover.png-f5563b42b926d4d9e7b954898b24a568.s3tc.ctex"]
+source_file="res://ui/hp_fill_red.png"
+dest_files=["res://.godot/imported/hp_fill_red.png-641eb03463e2d8072a7b892e414e8097.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlp8qot570hml"
-path.s3tc="res://.godot/imported/hp_fill_red.png-5c3bd509096f96976836d7558f596461.s3tc.ctex"
+uid="uid://eqwxodc6svgu"
+path="res://.godot/imported/divider.png-6e388e1c634f7f38d91516b448d95e25.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/asset_ui/hp_fill_red.png"
-dest_files=["res://.godot/imported/hp_fill_red.png-5c3bd509096f96976836d7558f596461.s3tc.ctex"]
+source_file="res://ui/divider.png"
+dest_files=["res://.godot/imported/divider.png-6e388e1c634f7f38d91516b448d95e25.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

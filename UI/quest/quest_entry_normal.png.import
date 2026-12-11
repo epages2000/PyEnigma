@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mdggsjyhwews"
-path="res://.godot/imported/quest_entry_normal.png-81b392da71fed03a8511156b2f09a67c.ctex"
+uid="uid://1hjsgf8dwppm"
+path="res://.godot/imported/quest_entry_normal.png-3254c7ce7c1f80798b0b6a7bd0b1545e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/quest_entry_normal.png"
-dest_files=["res://.godot/imported/quest_entry_normal.png-81b392da71fed03a8511156b2f09a67c.ctex"]
+source_file="res://ui/quest/quest_entry_normal.png"
+dest_files=["res://.godot/imported/quest_entry_normal.png-3254c7ce7c1f80798b0b6a7bd0b1545e.ctex"]
 
 [params]
 

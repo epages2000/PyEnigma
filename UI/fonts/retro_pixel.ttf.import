@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bnfwgr20n6xfm"
-path="res://.godot/imported/retro_pixel.ttf-87e30356197d0ccb07b4a0e68224eaea.fontdata"
+uid="uid://dyfp0syhagf8n"
+path="res://.godot/imported/retro_pixel.ttf-515a3fa3495b050aee54d56bcff3b3fe.fontdata"
 
 [deps]
 
-source_file="res://UI/fonts/retro_pixel.ttf"
-dest_files=["res://.godot/imported/retro_pixel.ttf-87e30356197d0ccb07b4a0e68224eaea.fontdata"]
+source_file="res://ui/fonts/retro_pixel.ttf"
+dest_files=["res://.godot/imported/retro_pixel.ttf-515a3fa3495b050aee54d56bcff3b3fe.fontdata"]
 
 [params]
 

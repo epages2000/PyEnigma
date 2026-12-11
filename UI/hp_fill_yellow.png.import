@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm0qnb65pb25l"
-path.s3tc="res://.godot/imported/hp_fill_green.png-e5a9ff03fa3b6b53fac9602230eb9adc.s3tc.ctex"
+uid="uid://d205yt5juw85c"
+path="res://.godot/imported/hp_fill_yellow.png-f22df3b4ce9902e06b2a5caa788111ab.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/asset_ui/hp_fill_green.png"
-dest_files=["res://.godot/imported/hp_fill_green.png-e5a9ff03fa3b6b53fac9602230eb9adc.s3tc.ctex"]
+source_file="res://ui/hp_fill_yellow.png"
+dest_files=["res://.godot/imported/hp_fill_yellow.png-f22df3b4ce9902e06b2a5caa788111ab.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

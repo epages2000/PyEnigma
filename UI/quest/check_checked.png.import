@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ble4iv6dvm725"
-path="res://.godot/imported/check_checked.png-f81d9e941437621f29b37a79d7d745c6.ctex"
+uid="uid://yuedld1vyogi"
+path="res://.godot/imported/check_checked.png-1c9896131f5e4518737107c95120d653.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/check_checked.png"
-dest_files=["res://.godot/imported/check_checked.png-f81d9e941437621f29b37a79d7d745c6.ctex"]
+source_file="res://ui/quest/check_checked.png"
+dest_files=["res://.godot/imported/check_checked.png-1c9896131f5e4518737107c95120d653.ctex"]
 
 [params]
 

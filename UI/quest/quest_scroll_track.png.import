@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg7xl7w1tvqud"
-path="res://.godot/imported/quest_scroll_track.png-dc9fe7fb44d25a37b954abfbdef58734.ctex"
+uid="uid://e41c1do315py"
+path="res://.godot/imported/quest_scroll_track.png-88f883b804d0f41d64eb6fc93aee095f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/quest_scroll_track.png"
-dest_files=["res://.godot/imported/quest_scroll_track.png-dc9fe7fb44d25a37b954abfbdef58734.ctex"]
+source_file="res://ui/quest/quest_scroll_track.png"
+dest_files=["res://.godot/imported/quest_scroll_track.png-88f883b804d0f41d64eb6fc93aee095f.ctex"]
 
 [params]
 

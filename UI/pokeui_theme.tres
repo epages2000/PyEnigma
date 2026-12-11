@@ -1,0 +1,122 @@
+[gd_resource type="Theme" load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://ui/panel_dialog.png" id="1_dialog"]
+[ext_resource type="Texture2D" path="res://ui/panel_menu.png" id="2_menu"]
+[ext_resource type="Texture2D" path="res://ui/panel_info.png" id="3_info"]
+[ext_resource type="Texture2D" path="res://ui/panel_dark.png" id="4_dark"]
+[ext_resource type="Texture2D" path="res://ui/button_normal.png" id="5_bn"]
+[ext_resource type="Texture2D" path="res://ui/button_hover.png" id="6_bh"]
+[ext_resource type="Texture2D" path="res://ui/button_pressed.png" id="7_bp"]
+[ext_resource type="Texture2D" path="res://ui/button_disabled.png" id="8_bd"]
+[ext_resource type="FontFile" path="res://ui/fonts/retro_pixel.fnt" id="9_font"]
+
+[sub_resource type="StyleBoxTexture" id="sb_dialog"]
+texture = ExtResource("1_dialog")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_menu"]
+texture = ExtResource("2_menu")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_info"]
+texture = ExtResource("3_info")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_dark"]
+texture = ExtResource("4_dark")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_normal"]
+texture = ExtResource("5_bn")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_hover"]
+texture = ExtResource("6_bh")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_pressed"]
+texture = ExtResource("7_bp")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_disabled"]
+texture = ExtResource("8_bd")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[resource]
+default_font = ExtResource("9_font")
+default_font_size = 10
+Button/colors/font_color = Color(0.125, 0.125, 0.125, 1)
+Button/colors/font_disabled_color = Color(0.47, 0.5, 0.56, 1)
+Button/colors/font_focus_color = Color(0.125, 0.125, 0.125, 1)
+Button/colors/font_hover_color = Color(0.125, 0.125, 0.125, 1)
+Button/colors/font_pressed_color = Color(0.125, 0.125, 0.125, 1)
+Button/styles/disabled = SubResource("sb_btn_disabled")
+Button/styles/focus = SubResource("sb_btn_hover")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn_normal")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+Label/colors/font_color = Color(0.125, 0.125, 0.125, 1)
+Panel/styles/panel = SubResource("sb_dialog")
+PanelContainer/styles/panel = SubResource("sb_dialog")
+InfoPanel/base_type = &"PanelContainer"
+InfoPanel/styles/panel = SubResource("sb_info")
+MenuPanel/base_type = &"PanelContainer"
+MenuPanel/styles/panel = SubResource("sb_menu")
+DarkPanel/base_type = &"PanelContainer"
+DarkPanel/styles/panel = SubResource("sb_dark")

@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cncbrn5306r3r"
-path.s3tc="res://.godot/imported/slot_selected.png-966291ada571da5d8f21078a2d0542c5.s3tc.ctex"
+uid="uid://b52tw81mt0ur1"
+path="res://.godot/imported/cursor_arrow.png-604a32c513f65b25a866bbe58f5a1434.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/asset_ui/slot_selected.png"
-dest_files=["res://.godot/imported/slot_selected.png-966291ada571da5d8f21078a2d0542c5.s3tc.ctex"]
+source_file="res://ui/cursor_arrow.png"
+dest_files=["res://.godot/imported/cursor_arrow.png-604a32c513f65b25a866bbe58f5a1434.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

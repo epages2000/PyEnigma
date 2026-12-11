@@ -2,13 +2,13 @@
 
 importer="font_data_bmfont"
 type="FontFile"
-uid="uid://cqmv0tkbd80jd"
-path="res://.godot/imported/retro_pixel.fnt-7ffa106fe2abd9a3dabf4b6de526e771.fontdata"
+uid="uid://ds3ewc05ygclt"
+path="res://.godot/imported/retro_pixel.fnt-7ac6024870ac131b87cb92284f2fce98.fontdata"
 
 [deps]
 
-source_file="res://UI/fonts/retro_pixel.fnt"
-dest_files=["res://.godot/imported/retro_pixel.fnt-7ffa106fe2abd9a3dabf4b6de526e771.fontdata"]
+source_file="res://ui/fonts/retro_pixel.fnt"
+dest_files=["res://.godot/imported/retro_pixel.fnt-7ac6024870ac131b87cb92284f2fce98.fontdata"]
 
 [params]
 

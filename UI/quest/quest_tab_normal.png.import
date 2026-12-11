@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4s4kxaxvyky0"
-path="res://.godot/imported/quest_tab_normal.png-8c137630c1c23116035736063b7dc897.ctex"
+uid="uid://doob7i57sun2c"
+path="res://.godot/imported/quest_tab_normal.png-204de20b4bde1b126c13397320804b9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/quest_tab_normal.png"
-dest_files=["res://.godot/imported/quest_tab_normal.png-8c137630c1c23116035736063b7dc897.ctex"]
+source_file="res://ui/quest/quest_tab_normal.png"
+dest_files=["res://.godot/imported/quest_tab_normal.png-204de20b4bde1b126c13397320804b9b.ctex"]
 
 [params]
 

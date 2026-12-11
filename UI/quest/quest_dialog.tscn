@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://d0735j2x4q86l"]
+
+[ext_resource type="Theme" path="res://ui/quest/quest_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://lwxx3217kom0" path="res://ui/quest/quest_dialog.gd" id="2_script"]
+
+[node name="QuestDialog" type="Control" unique_id=1284874057]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=735225889]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -118.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"QuestPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1953380418]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Speaker" type="Label" parent="Panel/VBox" unique_id=1980278271]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"QuestTitle"
+theme_override_font_sizes/font_size = 20
+text = "Maestro constructor"
+
+[node name="Text" type="RichTextLabel" parent="Panel/VBox" unique_id=962820827]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Necesito un constructor para la Iglesia de San Francisco! El más hábil de los trabajadores!
+Sólo por recomendación del dueño del taller te permitiré intentarlo..."
+fit_content = true
+scroll_active = false
+
+[node name="Choices" type="VBoxContainer" parent="Panel/VBox" unique_id=1539172740]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AcceptButton" type="Button" parent="Panel/VBox/Choices" unique_id=621678652]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"QuestEntry"
+theme_override_font_sizes/font_size = 20
+text = "Acepto el trabajo!"
+
+[node name="MoreButton" type="Button" parent="Panel/VBox/Choices" unique_id=1941101861]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"QuestEntry"
+theme_override_font_sizes/font_size = 20
+text = "..."

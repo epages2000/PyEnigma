@@ -21,7 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://drcj6ynav4pwo" path="res://assets/Muebles extra/florero.png" id="17_lhbbi"]
 [ext_resource type="Texture2D" uid="uid://blr0pig68ytwt" path="res://assets/Muebles extra/mesa_cuadrada.png" id="18_gjkv5"]
 [ext_resource type="PackedScene" uid="uid://dkeusrb2syku2" path="res://NPCS/Espanol/espanol.tscn" id="21_kb5eu"]
-[ext_resource type="PackedScene" uid="uid://bvjgq0lnwkbbi" path="res://UI/chats/text.tscn" id="22_pbbx3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hn12h"]
 texture = ExtResource("1_5hph3")
@@ -357,5 +356,4 @@ offset_right = 585.0
 offset_bottom = 107.0
 
 [node name="Espanol" parent="." unique_id=2091062183 instance=ExtResource("21_kb5eu")]
-position = Vector2(92, 94)
-text = ExtResource("22_pbbx3")
+position = Vector2(94, 96)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqpa4tt3kl6wx"
-path="res://.godot/imported/quest_progress_under.png-b070f9578afcf622c606916dbfb5e8ca.ctex"
+uid="uid://dk42dl30omveb"
+path="res://.godot/imported/quest_progress_under.png-0a54cd0559a0caff2bf91c11b1f4c360.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/quest/quest_progress_under.png"
-dest_files=["res://.godot/imported/quest_progress_under.png-b070f9578afcf622c606916dbfb5e8ca.ctex"]
+source_file="res://ui/quest/quest_progress_under.png"
+dest_files=["res://.godot/imported/quest_progress_under.png-0a54cd0559a0caff2bf91c11b1f4c360.ctex"]
 
 [params]
 

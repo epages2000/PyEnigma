@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://275gay014jr7"
-path.s3tc="res://.godot/imported/panel_dialog.png-054ad2957a46a307131052b03c88ee5c.s3tc.ctex"
+uid="uid://kbk0bkfbha8m"
+path="res://.godot/imported/slot_selected.png-09e64789e0c373d257cff5c3e63b306d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/asset_ui/panel_dialog.png"
-dest_files=["res://.godot/imported/panel_dialog.png-054ad2957a46a307131052b03c88ee5c.s3tc.ctex"]
+source_file="res://ui/slot_selected.png"
+dest_files=["res://.godot/imported/slot_selected.png-09e64789e0c373d257cff5c3e63b306d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

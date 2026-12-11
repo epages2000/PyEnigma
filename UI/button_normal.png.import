@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcigej5e4bk43"
-path.s3tc="res://.godot/imported/button_pressed.png-b8944e3c83162806d6388413fa026ac1.s3tc.ctex"
+uid="uid://he2cbk8hdrdq"
+path="res://.godot/imported/button_normal.png-5a7f1f1a05cf5e83627f33e3fb89ee94.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/asset_ui/button_pressed.png"
-dest_files=["res://.godot/imported/button_pressed.png-b8944e3c83162806d6388413fa026ac1.s3tc.ctex"]
+source_file="res://ui/button_normal.png"
+dest_files=["res://.godot/imported/button_normal.png-5a7f1f1a05cf5e83627f33e3fb89ee94.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

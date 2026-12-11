@@ -1,61 +1,136 @@
-[gd_resource type="Theme" format=3 uid="uid://cktjdep4h1t47"]
+[gd_resource type="Theme" load_steps=39 format=3]
 
-[ext_resource type="FontFile" uid="uid://cqmv0tkbd80jd" path="res://UI/fonts/retro_pixel.fnt" id="font"]
-[ext_resource type="Texture2D" uid="uid://clwmubskb4s5t" path="res://UI/quest/quest_banner.png" id="t_banner"]
-[ext_resource type="Texture2D" uid="uid://ble4iv6dvm725" path="res://UI/quest/check_checked.png" id="t_ck_c"]
-[ext_resource type="Texture2D" uid="uid://d06x25ods2pb5" path="res://UI/quest/check_checked_disabled.png" id="t_ck_cd"]
-[ext_resource type="Texture2D" uid="uid://5r0njh7wmkij" path="res://UI/quest/check_unchecked.png" id="t_ck_u"]
-[ext_resource type="Texture2D" uid="uid://xks4i6qtu7wa" path="res://UI/quest/check_unchecked_disabled.png" id="t_ck_ud"]
-[ext_resource type="Texture2D" uid="uid://45soqriagggl" path="res://UI/quest/quest_divider.png" id="t_div"]
-[ext_resource type="Texture2D" uid="uid://drjij3yr0fifh" path="res://UI/quest/quest_entry_hover.png" id="t_en_h"]
-[ext_resource type="Texture2D" uid="uid://mdggsjyhwews" path="res://UI/quest/quest_entry_normal.png" id="t_en_n"]
-[ext_resource type="Texture2D" uid="uid://btbp6nugjkkks" path="res://UI/quest/quest_entry_selected.png" id="t_en_s"]
-[ext_resource type="Texture2D" uid="uid://bjr4dke6a6cpq" path="res://UI/quest/quest_panel.png" id="t_panel"]
-[ext_resource type="Texture2D" uid="uid://dkeuit6ffk62k" path="res://UI/quest/quest_panel_dark.png" id="t_panel_dark"]
-[ext_resource type="Texture2D" uid="uid://byxrer4gqm0el" path="res://UI/quest/quest_progress_fill.png" id="t_pr_f"]
-[ext_resource type="Texture2D" uid="uid://dqpa4tt3kl6wx" path="res://UI/quest/quest_progress_under.png" id="t_pr_u"]
-[ext_resource type="Texture2D" uid="uid://bgb16j4r6o46m" path="res://UI/quest/quest_scroll_grabber.png" id="t_sc_g"]
-[ext_resource type="Texture2D" uid="uid://b20ycei58wecu" path="res://UI/quest/quest_scroll_grabber_hover.png" id="t_sc_gh"]
-[ext_resource type="Texture2D" uid="uid://5yvfca0t333b" path="res://UI/quest/quest_scroll_grabber_pressed.png" id="t_sc_gp"]
-[ext_resource type="Texture2D" uid="uid://bg7xl7w1tvqud" path="res://UI/quest/quest_scroll_track.png" id="t_sc_t"]
-[ext_resource type="Texture2D" uid="uid://dwo2rmas4elbx" path="res://UI/quest/quest_tab_hover.png" id="t_tab_h"]
-[ext_resource type="Texture2D" uid="uid://c4s4kxaxvyky0" path="res://UI/quest/quest_tab_normal.png" id="t_tab_n"]
-[ext_resource type="Texture2D" uid="uid://dnoao1wxgtiom" path="res://UI/quest/quest_tab_selected.png" id="t_tab_s"]
+[ext_resource type="FontFile" path="res://ui/fonts/retro_pixel.fnt" id="font"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_panel.png" id="t_panel"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_panel_dark.png" id="t_panel_dark"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_banner.png" id="t_banner"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_tab_normal.png" id="t_tab_n"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_tab_hover.png" id="t_tab_h"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_tab_selected.png" id="t_tab_s"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_entry_normal.png" id="t_en_n"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_entry_hover.png" id="t_en_h"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_entry_selected.png" id="t_en_s"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_scroll_track.png" id="t_sc_t"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_scroll_grabber.png" id="t_sc_g"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_scroll_grabber_hover.png" id="t_sc_gh"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_scroll_grabber_pressed.png" id="t_sc_gp"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_progress_under.png" id="t_pr_u"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_progress_fill.png" id="t_pr_f"]
+[ext_resource type="Texture2D" path="res://ui/quest/quest_divider.png" id="t_div"]
+[ext_resource type="Texture2D" path="res://ui/quest/check_unchecked.png" id="t_ck_u"]
+[ext_resource type="Texture2D" path="res://ui/quest/check_checked.png" id="t_ck_c"]
+[ext_resource type="Texture2D" path="res://ui/quest/check_unchecked_disabled.png" id="t_ck_ud"]
+[ext_resource type="Texture2D" path="res://ui/quest/check_checked_disabled.png" id="t_ck_cd"]
 
-[sub_resource type="StyleBoxTexture" id="sb_en_n"]
+[sub_resource type="StyleBoxTexture" id="sb_panel"]
+texture = ExtResource("t_panel")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_panel_dark"]
+texture = ExtResource("t_panel_dark")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_banner"]
+texture = ExtResource("t_banner")
+texture_margin_left = 10.0
+texture_margin_top = 4.0
+texture_margin_right = 10.0
+texture_margin_bottom = 4.0
+content_margin_left = 14.0
+content_margin_top = 3.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tab_n"]
+texture = ExtResource("t_tab_n")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tab_h"]
+texture = ExtResource("t_tab_h")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tab_s"]
+texture = ExtResource("t_tab_s")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
 content_margin_left = 8.0
 content_margin_top = 4.0
 content_margin_right = 8.0
-content_margin_bottom = 4.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_en_n"]
 texture = ExtResource("t_en_n")
 texture_margin_left = 3.0
 texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
-
-[sub_resource type="StyleBoxEmpty" id="sb_empty"]
-
-[sub_resource type="StyleBoxTexture" id="sb_en_h"]
 content_margin_left = 8.0
 content_margin_top = 4.0
 content_margin_right = 8.0
 content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_en_h"]
 texture = ExtResource("t_en_h")
 texture_margin_left = 3.0
 texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
-
-[sub_resource type="StyleBoxTexture" id="sb_en_s"]
 content_margin_left = 8.0
 content_margin_top = 4.0
 content_margin_right = 8.0
 content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_en_s"]
 texture = ExtResource("t_en_s")
 texture_margin_left = 3.0
 texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_sc_t"]
+texture = ExtResource("t_sc_t")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxTexture" id="sb_sc_g"]
 texture = ExtResource("t_sc_g")
@@ -78,31 +153,6 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxTexture" id="sb_sc_t"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-texture = ExtResource("t_sc_t")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxTexture" id="sb_div"]
-texture = ExtResource("t_div")
-
-[sub_resource type="StyleBoxTexture" id="sb_panel"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-texture = ExtResource("t_panel")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
-
 [sub_resource type="StyleBoxTexture" id="sb_pr_u"]
 texture = ExtResource("t_pr_u")
 texture_margin_left = 3.0
@@ -117,145 +167,99 @@ texture_margin_top = 1.0
 texture_margin_right = 1.0
 texture_margin_bottom = 1.0
 
-[sub_resource type="StyleBoxTexture" id="sb_panel_dark"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-texture = ExtResource("t_panel_dark")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
+[sub_resource type="StyleBoxTexture" id="sb_div"]
+texture = ExtResource("t_div")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
 
-[sub_resource type="StyleBoxTexture" id="sb_tab_n"]
-content_margin_left = 8.0
-content_margin_top = 3.0
-content_margin_right = 8.0
-content_margin_bottom = 3.0
-texture = ExtResource("t_tab_n")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_tab_h"]
-content_margin_left = 8.0
-content_margin_top = 3.0
-content_margin_right = 8.0
-content_margin_bottom = 3.0
-texture = ExtResource("t_tab_h")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_tab_s"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 2.0
-texture = ExtResource("t_tab_s")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_banner"]
-content_margin_left = 14.0
-content_margin_top = 3.0
-content_margin_right = 14.0
-content_margin_bottom = 4.0
-texture = ExtResource("t_banner")
-texture_margin_left = 10.0
-texture_margin_top = 4.0
-texture_margin_right = 10.0
-texture_margin_bottom = 4.0
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
 
 [resource]
 default_font = ExtResource("font")
 default_font_size = 10
-Button/colors/font_color = Color(0.18, 0.102, 0.055, 1)
-Button/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
-Button/colors/font_focus_color = Color(0.18, 0.102, 0.055, 1)
-Button/colors/font_hover_color = Color(0.18, 0.102, 0.055, 1)
-Button/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
-Button/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
-Button/styles/disabled = SubResource("sb_en_n")
-Button/styles/focus = SubResource("sb_empty")
-Button/styles/hover = SubResource("sb_en_h")
-Button/styles/hover_pressed = SubResource("sb_en_s")
-Button/styles/normal = SubResource("sb_en_n")
-Button/styles/pressed = SubResource("sb_en_s")
-CheckBox/colors/font_color = Color(0.18, 0.102, 0.055, 1)
-CheckBox/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
-CheckBox/colors/font_focus_color = Color(0.18, 0.102, 0.055, 1)
-CheckBox/colors/font_hover_color = Color(0.18, 0.102, 0.055, 1)
-CheckBox/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
-CheckBox/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
-CheckBox/constants/h_separation = 4
-CheckBox/icons/checked = ExtResource("t_ck_c")
-CheckBox/icons/checked_disabled = ExtResource("t_ck_cd")
-CheckBox/icons/unchecked = ExtResource("t_ck_u")
-CheckBox/icons/unchecked_disabled = ExtResource("t_ck_ud")
-CheckBox/styles/disabled = SubResource("sb_empty")
-CheckBox/styles/focus = SubResource("sb_empty")
-CheckBox/styles/hover = SubResource("sb_empty")
-CheckBox/styles/hover_pressed = SubResource("sb_empty")
-CheckBox/styles/normal = SubResource("sb_empty")
-CheckBox/styles/pressed = SubResource("sb_empty")
-HScrollBar/styles/grabber = SubResource("sb_sc_g")
-HScrollBar/styles/grabber_highlight = SubResource("sb_sc_gh")
-HScrollBar/styles/grabber_pressed = SubResource("sb_sc_gp")
-HScrollBar/styles/scroll = SubResource("sb_sc_t")
-HScrollBar/styles/scroll_focus = SubResource("sb_sc_t")
-HSeparator/constants/separation = 3
-HSeparator/styles/separator = SubResource("sb_div")
 Label/colors/font_color = Color(0.18, 0.102, 0.055, 1)
+RichTextLabel/colors/default_color = Color(0.18, 0.102, 0.055, 1)
 Panel/styles/panel = SubResource("sb_panel")
 PanelContainer/styles/panel = SubResource("sb_panel")
-ProgressBar/colors/font_color = Color(0.18, 0.102, 0.055, 1)
-ProgressBar/styles/background = SubResource("sb_pr_u")
-ProgressBar/styles/fill = SubResource("sb_pr_f")
-QuestEntry/base_type = &"Button"
-QuestEntry/colors/font_color = Color(0.18, 0.102, 0.055, 1)
-QuestEntry/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
-QuestEntry/colors/font_focus_color = Color(0.18, 0.102, 0.055, 1)
-QuestEntry/colors/font_hover_color = Color(0.18, 0.102, 0.055, 1)
-QuestEntry/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
-QuestEntry/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
-QuestEntry/styles/disabled = SubResource("sb_en_n")
-QuestEntry/styles/focus = SubResource("sb_empty")
-QuestEntry/styles/hover = SubResource("sb_en_h")
-QuestEntry/styles/hover_pressed = SubResource("sb_en_s")
-QuestEntry/styles/normal = SubResource("sb_en_n")
-QuestEntry/styles/pressed = SubResource("sb_en_s")
-QuestNotePanel/base_type = &"PanelContainer"
-QuestNotePanel/styles/panel = SubResource("sb_panel_dark")
 QuestPanel/base_type = &"PanelContainer"
 QuestPanel/styles/panel = SubResource("sb_panel")
-QuestTab/base_type = &"Button"
-QuestTab/colors/font_color = Color(0.941, 0.863, 0.667, 1)
-QuestTab/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
-QuestTab/colors/font_focus_color = Color(0.941, 0.863, 0.667, 1)
-QuestTab/colors/font_hover_color = Color(1, 0.957, 0.816, 1)
-QuestTab/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
-QuestTab/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
-QuestTab/styles/disabled = SubResource("sb_tab_n")
-QuestTab/styles/focus = SubResource("sb_empty")
-QuestTab/styles/hover = SubResource("sb_tab_h")
-QuestTab/styles/hover_pressed = SubResource("sb_tab_s")
-QuestTab/styles/normal = SubResource("sb_tab_n")
-QuestTab/styles/pressed = SubResource("sb_tab_s")
+QuestNotePanel/base_type = &"PanelContainer"
+QuestNotePanel/styles/panel = SubResource("sb_panel_dark")
 QuestTitle/base_type = &"Label"
+QuestTitle/styles/normal = SubResource("sb_banner")
 QuestTitle/colors/font_color = Color(1, 0.957, 0.816, 1)
 QuestTitle/colors/font_shadow_color = Color(0.18, 0.047, 0.047, 1)
 QuestTitle/constants/shadow_offset_x = 1
 QuestTitle/constants/shadow_offset_y = 1
-QuestTitle/styles/normal = SubResource("sb_banner")
-RichTextLabel/colors/default_color = Color(0.18, 0.102, 0.055, 1)
+QuestTab/base_type = &"Button"
+QuestTab/styles/normal = SubResource("sb_tab_n")
+QuestTab/styles/hover = SubResource("sb_tab_h")
+QuestTab/styles/pressed = SubResource("sb_tab_s")
+QuestTab/styles/hover_pressed = SubResource("sb_tab_s")
+QuestTab/styles/focus = SubResource("sb_empty")
+QuestTab/styles/disabled = SubResource("sb_tab_n")
+QuestTab/colors/font_color = Color(0.941, 0.863, 0.667, 1)
+QuestTab/colors/font_hover_color = Color(1, 0.957, 0.816, 1)
+QuestTab/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
+QuestTab/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
+QuestTab/colors/font_focus_color = Color(0.941, 0.863, 0.667, 1)
+QuestTab/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
+QuestEntry/base_type = &"Button"
+QuestEntry/styles/normal = SubResource("sb_en_n")
+QuestEntry/styles/hover = SubResource("sb_en_h")
+QuestEntry/styles/pressed = SubResource("sb_en_s")
+QuestEntry/styles/hover_pressed = SubResource("sb_en_s")
+QuestEntry/styles/focus = SubResource("sb_empty")
+QuestEntry/styles/disabled = SubResource("sb_en_n")
+QuestEntry/colors/font_color = Color(0.18, 0.102, 0.055, 1)
+QuestEntry/colors/font_hover_color = Color(0.18, 0.102, 0.055, 1)
+QuestEntry/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
+QuestEntry/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
+QuestEntry/colors/font_focus_color = Color(0.18, 0.102, 0.055, 1)
+QuestEntry/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
+Button/styles/normal = SubResource("sb_en_n")
+Button/styles/hover = SubResource("sb_en_h")
+Button/styles/pressed = SubResource("sb_en_s")
+Button/styles/hover_pressed = SubResource("sb_en_s")
+Button/styles/focus = SubResource("sb_empty")
+Button/styles/disabled = SubResource("sb_en_n")
+Button/colors/font_color = Color(0.18, 0.102, 0.055, 1)
+Button/colors/font_hover_color = Color(0.18, 0.102, 0.055, 1)
+Button/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
+Button/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
+Button/colors/font_focus_color = Color(0.18, 0.102, 0.055, 1)
+Button/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
+CheckBox/styles/normal = SubResource("sb_empty")
+CheckBox/styles/pressed = SubResource("sb_empty")
+CheckBox/styles/hover = SubResource("sb_empty")
+CheckBox/styles/hover_pressed = SubResource("sb_empty")
+CheckBox/styles/disabled = SubResource("sb_empty")
+CheckBox/styles/focus = SubResource("sb_empty")
+CheckBox/icons/unchecked = ExtResource("t_ck_u")
+CheckBox/icons/checked = ExtResource("t_ck_c")
+CheckBox/icons/unchecked_disabled = ExtResource("t_ck_ud")
+CheckBox/icons/checked_disabled = ExtResource("t_ck_cd")
+CheckBox/colors/font_color = Color(0.18, 0.102, 0.055, 1)
+CheckBox/colors/font_hover_color = Color(0.18, 0.102, 0.055, 1)
+CheckBox/colors/font_pressed_color = Color(0.18, 0.102, 0.055, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.18, 0.102, 0.055, 1)
+CheckBox/colors/font_focus_color = Color(0.18, 0.102, 0.055, 1)
+CheckBox/colors/font_disabled_color = Color(0.54, 0.44, 0.28, 1)
+CheckBox/constants/h_separation = 4
+VScrollBar/styles/scroll = SubResource("sb_sc_t")
+VScrollBar/styles/scroll_focus = SubResource("sb_sc_t")
 VScrollBar/styles/grabber = SubResource("sb_sc_g")
 VScrollBar/styles/grabber_highlight = SubResource("sb_sc_gh")
 VScrollBar/styles/grabber_pressed = SubResource("sb_sc_gp")
-VScrollBar/styles/scroll = SubResource("sb_sc_t")
-VScrollBar/styles/scroll_focus = SubResource("sb_sc_t")
+HScrollBar/styles/scroll = SubResource("sb_sc_t")
+HScrollBar/styles/scroll_focus = SubResource("sb_sc_t")
+HScrollBar/styles/grabber = SubResource("sb_sc_g")
+HScrollBar/styles/grabber_highlight = SubResource("sb_sc_gh")
+HScrollBar/styles/grabber_pressed = SubResource("sb_sc_gp")
+ProgressBar/styles/background = SubResource("sb_pr_u")
+ProgressBar/styles/fill = SubResource("sb_pr_f")
+ProgressBar/colors/font_color = Color(0.18, 0.102, 0.055, 1)
+HSeparator/styles/separator = SubResource("sb_div")
+HSeparator/constants/separation = 3
