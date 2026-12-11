@@ -1,9 +1,27 @@
 extends Control
 ## Cuadro de diálogo de misión (abajo de la pantalla) con el tema de misiones.
+## Compatible con el NPC existente: emite op1 (aceptar) y op2 ("...").
+
+signal op1   # botón de aceptar ("Acepto el trabajo!")
+signal op2   # botón "..."
 
 @export var speaker_name: String = "Maestro constructor"   # vacío = sin banner
-@export_multiline var message: String = "Necesito un constructor para la Iglesia de San Francisco! El más hábil de los trabajadores!\nSólo por recomendación del dueño del taller te permitiré intentarlo..."
-@export var accept_text: String = "Acepto el trabajo!"
+var list_texts: Array[String] = [
+"Hola, espero tengas un buen día!",
+"Sabías que los músicos tocan en el mercado?",
+"El día está relajado... No crees?",
+"Dicen que el diablo se aparece por la noche... Será verdad?"
+]
+var message: String = list_texts.pick_random()
+
+var list_accept: Array[String] = [
+"Gracias !",
+" ?! ",
+"Tienes razón",
+"No le temo al diablo"
+]
+var accept_text: String = list_accept.pick_random()
+
 @export var more_text: String = "..."
 @export var chars_per_second: float = 45.0   # efecto máquina de escribir (0 = instantáneo)
 @export var grab_focus_on_open: bool = true
@@ -17,6 +35,8 @@ var _tween: Tween
 
 
 func _ready() -> void:
+	accept_button.pressed.connect(func(): op1.emit())
+	more_button.pressed.connect(func(): op2.emit())
 	# El NPC quita y vuelve a poner el canvas: reiniciamos el texto cada vez que entra al árbol.
 	tree_entered.connect(_start)
 	_start()
