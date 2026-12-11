@@ -1976,7 +1976,7 @@ z_index = -1
 position = Vector2(-137, -65)
 script = ExtResource("11_rt3ku")
 textura_abierta = ExtResource("12_mlwbi")
-escena_destino = "uid://cickwmnc6ob3d"
+escena_destino = "g"
 marker_destino = "casa_cantuna"
 
 [node name="Sprite2D" type="Sprite2D" parent="Puertas Y Alfombras/Puerta" unique_id=1063962869]
@@ -2043,7 +2043,7 @@ z_index = -1
 position = Vector2(-11, 448)
 script = ExtResource("11_rt3ku")
 textura_abierta = ExtResource("12_mlwbi")
-escena_destino = "res://interiores.tscn"
+escena_destino = "uid://d1q5moqebu3ci"
 marker_destino = "SpawnExterior3"
 interior_compartido = true
 marker_regreso = "SpawnExterior3"
