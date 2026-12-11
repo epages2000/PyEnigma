@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxlthq2decp65"
-path="res://.godot/imported/panel_dark.png-2f092c42e42f36e8e18e5c8d2a7fc219.ctex"
+path.s3tc="res://.godot/imported/panel_dark.png-2f092c42e42f36e8e18e5c8d2a7fc219.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://UI/asset_ui/panel_dark.png"
-dest_files=["res://.godot/imported/panel_dark.png-2f092c42e42f36e8e18e5c8d2a7fc219.ctex"]
+dest_files=["res://.godot/imported/panel_dark.png-2f092c42e42f36e8e18e5c8d2a7fc219.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
