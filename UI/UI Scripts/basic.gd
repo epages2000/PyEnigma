@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const QUEST_THEME := preload("res://ui/quest/quest_theme.tres")
 
-@export var text: PackedScene   # arrastra aquí res://ui/quest/quest_dialog.tscn
+@export var text: PackedScene = preload("res://ui/Scenes/Dialogue/aldeano.tscn")  # arrastra aquí res://ui/quest/quest_dialog.tscn
 @export var npc_name: String = "Aldeano"
 var list_texts: Array[String] = [
 "Hola, espero tengas un buen día!",
@@ -53,7 +53,7 @@ func Repeat() -> void:
 		remove_child(canvas)
 
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
+func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 	if body == self or accepted:
 		return
 	# Solo añade el canvas si no aceptó la misión y si no está ya en pantalla
