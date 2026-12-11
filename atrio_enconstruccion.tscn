@@ -14,10 +14,12 @@
 [ext_resource type="Texture2D" uid="uid://f4tanl2x2ha1" path="res://assets/arboles_bosque_32.png" id="8_fsf3f"]
 [ext_resource type="Texture2D" uid="uid://wyftsc05xsvc" path="res://assets/atrio/muro2.png" id="13_wnbwv"]
 [ext_resource type="Script" uid="uid://cxasrx6vcb1c5" path="res://Scripts/zona_historia.gd" id="14_8bek0"]
-[ext_resource type="Texture2D" uid="uid://dh2w7lk8qejo1" path="res://assets/Zonahistoriaconstruccion/Imagen de ChatGPT 9 dic 2026, 09_53_47 p.m.webp" id="15_fsf3f"]
-[ext_resource type="Texture2D" uid="uid://c6n8rkytpn8ky" path="res://assets/Zonahistoriaconstruccion/Cantuña carga una piedra (1).png" id="16_cc2op"]
-[ext_resource type="Texture2D" uid="uid://bx171xfd5wckb" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca una piedra bajo el andamio.png" id="17_etq5x"]
-[ext_resource type="Texture2D" uid="uid://5jvg5r4akdxt" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca un escalón.png" id="18_fsf3f"]
+[ext_resource type="Texture2D" uid="uid://g7illuc1bhat" path="res://assets/Zonahistoriaconstruccion/Cantuña en construcción sobre negro.png" id="15_etq5x"]
+[ext_resource type="Texture2D" uid="uid://cq8otfg3mftvc" path="res://assets/Zonahistoriaconstruccion/Cantuña en construcción sobre fondo negro.png" id="16_dusw0"]
+[ext_resource type="Texture2D" uid="uid://dk0i1gvcqbt36" path="res://assets/Zonahistoriaconstruccion/Cantuña en la obra.png" id="17_q1u7b"]
+[ext_resource type="Texture2D" uid="uid://b6gxhqeb0cib3" path="res://assets/Zonahistoriaconstruccion/Cantuña en plena construcción.png" id="18_613sa"]
+[ext_resource type="Script" uid="uid://cyb5puga3fxxd" path="res://cinematica_diablo.gd" id="19_cc2op"]
+[ext_resource type="PackedScene" uid="uid://ed5sfga53l5h" path="res://NPCS/Diablo/diablo.tscn" id="20_etq5x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wnbwv"]
 texture = ExtResource("1_chceu")
@@ -1492,10 +1494,11 @@ tile_set = ExtResource("1_um8lt")
 tile_map_data = PackedByteArray("AAD7/wUAAAAKAAcAAAD7/wYAAAALAAcAAAD6/wYAAAALAAcAAAD8/wYAAAAIAAgAAAADAAUAAAADAAgAAAACAAUAAAACAAgAAAD5//7/AAAOAAcAAAD5////AAAPAAcAAAACAAQAAAAMAAcAAAD5/wMAAAAMAAcAAAAEAAYAAAAFAAgAAAACAP//AAAKAAgAAAABAP//AAAFAAgAAAD6/wMAAAAKAAgAAAAGAAAAAAAMAAcAAAAHAAUAAAANAAgAAAD6/wcAAAAKAAcAAAD5/wYAAAAKAAcAAAD6/wUAAAALAAcAAAA=")
 tile_set = ExtResource("1_um8lt")
 
-[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco")]
+[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "cinematica_diablo", "colision_bloque", "hueco")]
 position = Vector2(-4, 6)
 script = ExtResource("3_aoboi")
 piedra_cargada = NodePath("../Cantuna/PiedraCargada")
+cinematica_diablo = NodePath("../CinematicaDiablo")
 colision_bloque = NodePath("../Hueco/StaticBody2D/CollisionShape2D")
 hueco = NodePath("../Hueco/Area2D")
 
@@ -1704,7 +1707,7 @@ position = Vector2(-1179, 291)
 [node name="ZonaHistoria" type="Area2D" parent="." unique_id=929823227 node_paths=PackedStringArray("destino_minijuego", "esquina_superior", "esquina_inferior")]
 position = Vector2(12, -105)
 script = ExtResource("14_8bek0")
-imagenes = Array[Texture2D]([ExtResource("15_fsf3f"), ExtResource("16_cc2op"), ExtResource("17_etq5x"), ExtResource("18_fsf3f")])
+imagenes = Array[Texture2D]([ExtResource("15_etq5x"), ExtResource("16_dusw0"), ExtResource("17_q1u7b"), ExtResource("18_613sa")])
 segundos_por_imagen = 2.5
 destino_minijuego = NodePath("../InicioMinijuego")
 esquina_superior = NodePath("../ArribaMinijuego")
@@ -1750,7 +1753,11 @@ position = Vector2(-325, -76)
 [node name="AbajoMinijuego" type="Marker2D" parent="." unique_id=1919974028]
 position = Vector2(276, 307)
 
-[node name="CinematicaDiablo" type="Node2D" parent="." unique_id=352002293]
+[node name="CinematicaDiablo" type="Node2D" parent="." unique_id=352002293 node_paths=PackedStringArray("aparicion_diablo", "destino_diablo")]
+script = ExtResource("19_cc2op")
+escena_diablo = ExtResource("20_etq5x")
+aparicion_diablo = NodePath("AparicionDiablo")
+destino_diablo = NodePath("DestinoDiablo")
 
 [node name="AparicionDiablo" type="Marker2D" parent="CinematicaDiablo" unique_id=32748242]
 position = Vector2(190, 79)

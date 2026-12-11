@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://blbwp5uiuxhpj"]
+
+[ext_resource type="Script" uid="uid://brbjhom8ht4ru" path="res://introducción.gd" id="1_rfdlq"]
+[ext_resource type="Texture2D" uid="uid://bmanw5vc4vk42" path="res://assets/Introduccion del juego/Fondo_FADCOM.png" id="1_yspls"]
+[ext_resource type="Texture2D" uid="uid://xdg0s36dfy3c" path="res://assets/Introduccion del juego/Doce estudiantes caminando en pixel art.png" id="2_7vawp"]
+[ext_resource type="Texture2D" uid="uid://2olldywjxfac" path="res://assets/Introduccion del juego/Estudiante pixelado_ respiración y caminata.png" id="3_6mvgk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k80be"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(0, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0qpq"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(443, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uq536"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(886, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hicko"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(1329, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nrtq"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(0, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njtmv"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(443, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvp8p"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(886, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ppcv"]
+atlas = ExtResource("3_6mvgk")
+region = Rect2(1329, 443, 443, 443)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gcjag"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k80be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0qpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uq536")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hicko")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nrtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njtmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvp8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ppcv")
+}],
+"loop": 1,
+"name": &"walk ",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gcjag"]
+radius = 12.0
+height = 62.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8j0pk"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(0, 0, 362, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4oipg"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(362, 0, 362, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nacj"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(724, 0, 362, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq5v7"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(1086, 0, 362, 362)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tcdfk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8j0pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4oipg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nacj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq5v7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tcdfk"]
+radius = 49.46582
+height = 242.77844
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvm8i"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(0, 724, 362, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8eme"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(362, 724, 362, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv3jr"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(724, 724, 362, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k63yc"]
+atlas = ExtResource("2_7vawp")
+region = Rect2(1086, 724, 362, 362)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k80rr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvm8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8eme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv3jr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k63yc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k80rr"]
+radius = 52.7417
+height = 277.5719
+
+[node name="Introducción" type="Node2D" unique_id=701432515]
+position = Vector2(319, 179)
+script = ExtResource("1_rfdlq")
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=288073712]
+texture_filter = 1
+scale = Vector2(0.383, 0.383)
+texture = ExtResource("1_yspls")
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=1963639926]
+position = Vector2(-297, 137)
+up_direction = Vector2(0.99998456, 0.00555547)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Jugador" unique_id=1633050792]
+position = Vector2(-4.5418577, 9.923413)
+scale = Vector2(0.16497448, 0.17572647)
+sprite_frames = SubResource("SpriteFrames_gcjag")
+animation = &"walk "
+autoplay = "walk "
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador" unique_id=1890173195]
+position = Vector2(-3, 13)
+shape = SubResource("CapsuleShape2D_gcjag")
+
+[node name="Companero1" type="AnimatedSprite2D" parent="." unique_id=1478421891]
+position = Vector2(-254.00003, 145.00002)
+scale = Vector2(0.2223757, 0.230663)
+sprite_frames = SubResource("SpriteFrames_tcdfk")
+autoplay = "default"
+frame = 3
+frame_progress = 0.108596735
+
+[node name="Area2D" type="Area2D" parent="Companero1" unique_id=42468214]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Companero1/Area2D" unique_id=109240897]
+position = Vector2(-22.484444, 21.67657)
+shape = SubResource("CapsuleShape2D_tcdfk")
+
+[node name="Companero2" type="AnimatedSprite2D" parent="." unique_id=634418984]
+position = Vector2(-223.99998, 151.99998)
+scale = Vector2(0.20856355, 0.21616021)
+sprite_frames = SubResource("SpriteFrames_k80rr")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="Companero2" unique_id=1628784403]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Companero2/Area2D" unique_id=2005394374]
+position = Vector2(9.589403, -9.252398)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("CapsuleShape2D_k80rr")
