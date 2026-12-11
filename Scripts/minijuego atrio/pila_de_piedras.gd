@@ -74,7 +74,7 @@ func colocar_piedra() -> void:
 				elegido = candidato
 				count += 1
 				print(Presionar_,Contrato_)
-				if count == 1:
+				if count == 5:
 					Presionar_.visible = false
 					Contrato_.visible = true
 
