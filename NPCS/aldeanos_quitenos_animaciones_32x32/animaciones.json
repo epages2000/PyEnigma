@@ -1,0 +1,341 @@
+{
+  "characters": [
+    {
+      "name": "01_vestido_burdeos",
+      "label": "Vestido burdeos",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "01_vestido_burdeos/01_vestido_burdeos_idle_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 150,
+          "fps": 6.666666666666667,
+          "loop": true,
+          "unique_frames": 6
+        },
+        {
+          "name": "caminar",
+          "file": "01_vestido_burdeos/01_vestido_burdeos_caminar_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 7
+        },
+        {
+          "name": "baile",
+          "file": "01_vestido_burdeos/01_vestido_burdeos_baile_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 16
+        }
+      ],
+      "all_sheet": "01_vestido_burdeos/01_vestido_burdeos_todas_32x32.png",
+      "all_sheet_layout": "8 columnas: fila 0 idle, fila 1 caminar, filas 2 y 3 baile",
+      "godot": "01_vestido_burdeos/01_vestido_burdeos_spriteframes.tres"
+    },
+    {
+      "name": "02_caballero_traje",
+      "label": "Caballero de traje",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "02_caballero_traje/02_caballero_traje_idle_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 150,
+          "fps": 6.666666666666667,
+          "loop": true,
+          "unique_frames": 4
+        },
+        {
+          "name": "caminar",
+          "file": "02_caballero_traje/02_caballero_traje_caminar_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 7
+        },
+        {
+          "name": "baile",
+          "file": "02_caballero_traje/02_caballero_traje_baile_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 14
+        }
+      ],
+      "all_sheet": "02_caballero_traje/02_caballero_traje_todas_32x32.png",
+      "all_sheet_layout": "8 columnas: fila 0 idle, fila 1 caminar, filas 2 y 3 baile",
+      "godot": "02_caballero_traje/02_caballero_traje_spriteframes.tres"
+    },
+    {
+      "name": "03_chalina_verde",
+      "label": "Chalina verde",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "03_chalina_verde/03_chalina_verde_idle_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 150,
+          "fps": 6.666666666666667,
+          "loop": true,
+          "unique_frames": 6
+        },
+        {
+          "name": "caminar",
+          "file": "03_chalina_verde/03_chalina_verde_caminar_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 7
+        },
+        {
+          "name": "baile",
+          "file": "03_chalina_verde/03_chalina_verde_baile_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 16
+        }
+      ],
+      "all_sheet": "03_chalina_verde/03_chalina_verde_todas_32x32.png",
+      "all_sheet_layout": "8 columnas: fila 0 idle, fila 1 caminar, filas 2 y 3 baile",
+      "godot": "03_chalina_verde/03_chalina_verde_spriteframes.tres"
+    },
+    {
+      "name": "04_poncho_rojo",
+      "label": "Poncho rojo",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "04_poncho_rojo/04_poncho_rojo_idle_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 150,
+          "fps": 6.666666666666667,
+          "loop": true,
+          "unique_frames": 5
+        },
+        {
+          "name": "caminar",
+          "file": "04_poncho_rojo/04_poncho_rojo_caminar_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 7
+        },
+        {
+          "name": "baile",
+          "file": "04_poncho_rojo/04_poncho_rojo_baile_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 16
+        }
+      ],
+      "all_sheet": "04_poncho_rojo/04_poncho_rojo_todas_32x32.png",
+      "all_sheet_layout": "8 columnas: fila 0 idle, fila 1 caminar, filas 2 y 3 baile",
+      "godot": "04_poncho_rojo/04_poncho_rojo_spriteframes.tres"
+    },
+    {
+      "name": "05_falda_azul",
+      "label": "Falda azul",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "05_falda_azul/05_falda_azul_idle_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 150,
+          "fps": 6.666666666666667,
+          "loop": true,
+          "unique_frames": 6
+        },
+        {
+          "name": "caminar",
+          "file": "05_falda_azul/05_falda_azul_caminar_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 7
+        },
+        {
+          "name": "baile",
+          "file": "05_falda_azul/05_falda_azul_baile_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 16
+        }
+      ],
+      "all_sheet": "05_falda_azul/05_falda_azul_todas_32x32.png",
+      "all_sheet_layout": "8 columnas: fila 0 idle, fila 1 caminar, filas 2 y 3 baile",
+      "godot": "05_falda_azul/05_falda_azul_spriteframes.tres"
+    },
+    {
+      "name": "06_falda_roja",
+      "label": "Falda roja y chalina",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "06_falda_roja/06_falda_roja_idle_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 150,
+          "fps": 6.666666666666667,
+          "loop": true,
+          "unique_frames": 6
+        },
+        {
+          "name": "caminar",
+          "file": "06_falda_roja/06_falda_roja_caminar_32x32.png",
+          "frames": 8,
+          "columns": 4,
+          "rows": 2,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 7
+        },
+        {
+          "name": "baile",
+          "file": "06_falda_roja/06_falda_roja_baile_32x32.png",
+          "frames": 16,
+          "columns": 4,
+          "rows": 4,
+          "frame_size": [
+            32,
+            32
+          ],
+          "duration_ms": 100,
+          "fps": 10.0,
+          "loop": true,
+          "unique_frames": 16
+        }
+      ],
+      "all_sheet": "06_falda_roja/06_falda_roja_todas_32x32.png",
+      "all_sheet_layout": "8 columnas: fila 0 idle, fila 1 caminar, filas 2 y 3 baile",
+      "godot": "06_falda_roja/06_falda_roja_spriteframes.tres"
+    }
+  ],
+  "native_frame_size": [
+    32,
+    32
+  ],
+  "transparent_background": true,
+  "texture_filter": "nearest",
+  "view": "Frontal, conservando la vista de los modelos aprobados.",
+  "atlas": {
+    "file": "aldeanos_animaciones_atlas_32x32.png",
+    "columns": 16,
+    "rows": 12,
+    "layout": "Dos filas por personaje. Primera: idle (8) + caminar (8). Segunda: baile (16)."
+  }
+}
