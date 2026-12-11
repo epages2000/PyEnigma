@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dkeusrb2syku2"]
 
-[ext_resource type="Script" uid="uid://do7f5qrrrmdw8" path="res://ui/quest/npc_ejemplo.gd" id="1_2l4d8"]
+[ext_resource type="Script" uid="uid://do7f5qrrrmdw8" path="res://ui/UI Scripts/npc_ejemplo.gd" id="1_2l4d8"]
 [ext_resource type="Texture2D" uid="uid://dwgxxerfrwpgr" path="res://NPCS/Espanol/idle_sheet.png" id="1_dyube"]
-[ext_resource type="PackedScene" path="res://ui/quest/quest_dialog.tscn" id="2_g0fha"]
-[ext_resource type="PackedScene" uid="uid://10tsoyry6s86" path="res://TEMP/quest.tscn" id="3_g0fha"]
+[ext_resource type="PackedScene" uid="uid://d0735j2x4q86l" path="res://ui/Scenes/Dialogue/quest_dialog.tscn" id="2_g0fha"]
+[ext_resource type="PackedScene" uid="uid://10tsoyry6s86" path="res://ui/Scenes/Quests/quest.tscn" id="3_g0fha"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifee4"]
 atlas = ExtResource("1_dyube")

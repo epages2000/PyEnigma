@@ -1706,72 +1706,6 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xfyss"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3ngjr"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qilgh"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4qosj"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cjlbh"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(0, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kfelt"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ytlpd"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(64, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2v765"]
-atlas = ExtResource("17_in7pp")
-region = Rect2(96, 32, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_7pdc0"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xfyss")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3ngjr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qilgh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4qosj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cjlbh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kfelt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ytlpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2v765")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 6.0
-}]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gcjag"]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_b8fb0"]
 atlas = ExtResource("18_74ys8")
 region = Rect2(0, 0, 32, 32)
@@ -2810,6 +2744,74 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jypbm"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gcjag"]
+radius = 20.0
+height = 40.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfyss"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ngjr"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qilgh"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qosj"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjlbh"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfelt"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytlpd"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2v765"]
+atlas = ExtResource("17_in7pp")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7pdc0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfyss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ngjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qilgh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qosj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjlbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfelt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytlpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2v765")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
 [node name="Node2D" type="Node2D" unique_id=1758711692]
 y_sort_enabled = true
 metadata/_edit_horizontal_guides_ = [164.0]
@@ -3095,15 +3097,15 @@ position = Vector2(0, 19)
 
 [node name="Personajes" type="Node2D" parent="." unique_id=1780526828]
 
-[node name="Aldeano 1" type="StaticBody2D" parent="Personajes" unique_id=412591684]
+[node name="Aldeano 3" type="Area2D" parent="Personajes" unique_id=228740689]
 position = Vector2(380, 386)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Personajes/Aldeano 1" unique_id=620605418]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Personajes/Aldeano 3" unique_id=620605418]
 position = Vector2(1, 3)
 sprite_frames = SubResource("SpriteFrames_6oqrf")
 animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Personajes/Aldeano 1" unique_id=368389347]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Personajes/Aldeano 3" unique_id=368389347]
 position = Vector2(1, 3)
 shape = SubResource("CapsuleShape2D_tcdfk")
 
@@ -3123,18 +3125,6 @@ flip_h = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Personajes/Aldeana 1" unique_id=1027915128]
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_tcdfk")
-
-[node name="Aldeana 2" type="StaticBody2D" parent="Personajes" unique_id=1473183804]
-position = Vector2(-21, -15)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Personajes/Aldeana 2" unique_id=1652181905]
-sprite_frames = SubResource("SpriteFrames_7pdc0")
-autoplay = "default"
-frame = 2
-frame_progress = 0.29958344
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Personajes/Aldeana 2" unique_id=174246892]
-shape = SubResource("CapsuleShape2D_gcjag")
 
 [node name="Aldeano 2" type="StaticBody2D" parent="Personajes" unique_id=527637489]
 position = Vector2(395, 738)
@@ -3261,3 +3251,15 @@ speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Personajes/baile aldeano 2" unique_id=1408414730]
 shape = SubResource("CapsuleShape2D_jypbm")
+
+[node name="Aldeana 2" type="Area2D" parent="Personajes" unique_id=69345649]
+position = Vector2(-5, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Personajes/Aldeana 2" unique_id=926962952]
+shape = SubResource("CapsuleShape2D_gcjag")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Personajes/Aldeana 2" unique_id=1198093504]
+sprite_frames = SubResource("SpriteFrames_7pdc0")
+autoplay = "default"
+frame = 2
+frame_progress = 0.29958344

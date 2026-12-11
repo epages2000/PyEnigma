@@ -1,14 +1,15 @@
 [gd_scene format=4 uid="uid://iymcvin3eh6x"]
 
 [ext_resource type="Texture2D" uid="uid://b12anxg2f5sec" path="res://assets/terrain.png" id="1_chceu"]
+[ext_resource type="Script" uid="uid://dhorswx21xu1p" path="res://Scripts/minijuego atrio/UI_presionar.gd" id="1_dusw0"]
 [ext_resource type="TileSet" uid="uid://d1lxej154vp1h" path="res://assets/atrio/tileset.tres" id="1_um8lt"]
 [ext_resource type="PackedScene" uid="uid://cbcxo28eh3t06" path="res://Char/cant.tscn" id="2_k6fhi"]
 [ext_resource type="Texture2D" uid="uid://ccifrqfv8v6nc" path="res://assets/casa_exterior.png" id="2_wnbwv"]
 [ext_resource type="Texture2D" uid="uid://dfqotv7l7il00" path="res://assets/escaleras_piedra_color_camino.png" id="3_8bek0"]
-[ext_resource type="Script" uid="uid://cm8tjv8v6v31u" path="res://Scripts/minijuego/pila_de_piedras.gd" id="3_aoboi"]
+[ext_resource type="Script" uid="uid://cm8tjv8v6v31u" path="res://Scripts/minijuego atrio/pila_de_piedras.gd" id="3_aoboi"]
 [ext_resource type="Texture2D" uid="uid://dbu1mrq3cd4gm" path="res://assets/atrio/tileset_32x32.png" id="3_nopg6"]
 [ext_resource type="Texture2D" uid="uid://7rn6lqv4wmjb" path="res://assets/caminos_tierra_32.png" id="4_6pp7w"]
-[ext_resource type="Script" uid="uid://2rg4sxa51t3g" path="res://Scripts/minijuego/hueco.gd" id="5_lb850"]
+[ext_resource type="Script" uid="uid://2rg4sxa51t3g" path="res://Scripts/minijuego atrio/hueco.gd" id="5_lb850"]
 [ext_resource type="Texture2D" uid="uid://cxiiu01d2p1vs" path="res://assets/Taller.png" id="5_uxj8v"]
 [ext_resource type="Texture2D" uid="uid://cbceliyic7vif" path="res://assets/mercado_rojo.png" id="7_7tgn7"]
 [ext_resource type="Texture2D" uid="uid://f4tanl2x2ha1" path="res://assets/arboles_bosque_32.png" id="8_fsf3f"]
@@ -19,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://c6n8rkytpn8ky" path="res://assets/Zonahistoriaconstruccion/Cantuña carga una piedra (1).png" id="16_cc2op"]
 [ext_resource type="Texture2D" uid="uid://bx171xfd5wckb" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca una piedra bajo el andamio.png" id="17_etq5x"]
 [ext_resource type="Texture2D" uid="uid://5jvg5r4akdxt" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca un escalón.png" id="18_fsf3f"]
+[ext_resource type="Theme" uid="uid://cktjdep4h1t47" path="res://UI/quest/quest_theme.tres" id="20_etq5x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wnbwv"]
 texture = ExtResource("1_chceu")
@@ -1935,8 +1937,12 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_l6244"]
 sources/0 = SubResource("TileSetAtlasSource_q1u7b")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5r06"]
+size = Vector2(243, 107)
+
 [node name="MiAtrio" type="Node2D" unique_id=484244321]
 texture_filter = 1
+script = ExtResource("1_dusw0")
 
 [node name="Nivel Alto" type="TileMapLayer" parent="." unique_id=573513182]
 z_index = -2
@@ -2184,12 +2190,12 @@ disabled = true
 position = Vector2(-1177, 280)
 
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=791440597]
-position = Vector2(-4, -60)
+position = Vector2(-4, -56)
 zoom = Vector2(4, 4)
-limit_left = -1550
-limit_top = -154
-limit_right = -783
-limit_bottom = 327
+limit_left = -1546
+limit_top = -150
+limit_right = -784
+limit_bottom = 326
 
 [node name="PiedraCargada" type="Sprite2D" parent="Cantuna" unique_id=1237863018]
 position = Vector2(7, 2)
@@ -2290,3 +2296,72 @@ tile_set = ExtResource("1_um8lt")
 position = Vector2(-4, 3)
 tile_map_data = PackedByteArray("AAC3/wAAAAAEAAkAAACz/wAAAAAAAAkAAAC0/wAAAAABAAkAAAC4////AAACAAQAAAC4//3/AAACAAMAAAC2////AAABAAQAAAC2//3/AAABAAMAAAC0//3/AAAAAAMAAAC0////AAAAAAQAAACq//7/AAADAAEAAACq//z/AAADAAAAAACs//z/AAAEAAAAAACs//7/AAAEAAEAAACq/wAAAAADAAIAAACs/wAAAAAEAAIAAAA=")
 tile_set = SubResource("TileSet_l6244")
+
+[node name="Collisions" type="Node2D" parent="." unique_id=647105390]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Collisions" unique_id=503334204]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/StaticBody2D" unique_id=883628590]
+polygon = PackedVector2Array(249, 255, -314, 255, -314, -76, 253, -71, 254, 266, 309, 265, 306, -130, -356, -129, -359, 312, 274, 314)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Collisions" unique_id=85238970]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/StaticBody2D2" unique_id=1286440789]
+position = Vector2(-35, 20.999998)
+scale = Vector2(19.52, 8.719999)
+polygon = PackedVector2Array(-1.4856557, 8.600918, -1.4344262, 6.077982, -6.762295, 5.848624, -6.7110653, -6.077982, 7.172131, -6.1926603, 7.120901, 5.848624, 1.7418033, 5.9633036, 1.8442622, 8.600918, 7.8893437, 8.600918, 7.991803, -8.830276, -7.5819674, -8.715596, -7.6844263, 8.600918)
+
+[node name="Detect Player" type="Area2D" parent="Collisions" unique_id=344143703]
+position = Vector2(0, 132)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collisions/Detect Player" unique_id=1705529724]
+position = Vector2(-33.5, -26.5)
+shape = SubResource("RectangleShape2D_e5r06")
+
+[node name="Presionar" type="CanvasLayer" parent="." unique_id=494990127]
+visible = false
+
+[node name="Screen" type="Control" parent="Presionar" unique_id=475599993]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("20_etq5x")
+
+[node name="TextBubble" type="PanelContainer" parent="Presionar/Screen" unique_id=856107755]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031000001
+anchor_top = 0.721
+anchor_right = 0.97300005
+anchor_bottom = 0.96900004
+offset_left = 669.288
+offset_top = -440.208
+offset_right = -3.895996
+offset_bottom = -509.91205
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Presionar/Screen/TextBubble" unique_id=115172667]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VCont" type="VBoxContainer" parent="Presionar/Screen/TextBubble/MarginContainer" unique_id=549974217]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Dialog" type="Label" parent="Presionar/Screen/TextBubble/MarginContainer/VCont" unique_id=1960409133]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Presiona la tecla E para recoger y
+ubicar los bloques en la construcción!"
+
+[connection signal="body_entered" from="Collisions/Detect Player" to="." method="_on_area_2d_body_entered"]
