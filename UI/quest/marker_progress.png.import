@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1k3gy8rp7tm0"
-path="res://.godot/imported/marker_progress.png-e18504ec1b84441a4876e93cf5c606be.ctex"
+path="res://.godot/imported/marker_progress.png-43cfcaf6c812ea86cfa86f1c3c4fb819.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/quest/marker_progress.png"
-dest_files=["res://.godot/imported/marker_progress.png-e18504ec1b84441a4876e93cf5c606be.ctex"]
+source_file="res://UI/quest/marker_progress.png"
+dest_files=["res://.godot/imported/marker_progress.png-43cfcaf6c812ea86cfa86f1c3c4fb819.ctex"]
 
 [params]
 

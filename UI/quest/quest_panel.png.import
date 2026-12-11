@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv2amphtonrtk"
-path="res://.godot/imported/quest_panel.png-e32bc342c7194ed25139e50a081fa39b.ctex"
+path="res://.godot/imported/quest_panel.png-cda44757f955591f75b8dd77d46c6eb2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/quest/quest_panel.png"
-dest_files=["res://.godot/imported/quest_panel.png-e32bc342c7194ed25139e50a081fa39b.ctex"]
+source_file="res://UI/quest/quest_panel.png"
+dest_files=["res://.godot/imported/quest_panel.png-cda44757f955591f75b8dd77d46c6eb2.ctex"]
 
 [params]
 
