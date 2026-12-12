@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://cim7deuwy842q" path="res://aldeanos_quitenos_animaciones_32x32/06_falda_roja/06_falda_roja_baile_32x32.png" id="41_3akqv"]
 [ext_resource type="Texture2D" uid="uid://dkyj1irjb5oe1" path="res://aldeanos_quitenos_animaciones_32x32/04_poncho_rojo/04_poncho_rojo_baile_32x32.png" id="42_f83j8"]
 [ext_resource type="Script" uid="uid://b5ghowmk68u5n" path="res://ui/UI Scripts/basic.gd" id="42_m05c1"]
+[ext_resource type="AudioStream" uid="uid://ch2ht2dqdifjo" path="res://assets/sounds/Ayer y Hoy.mp3" id="44_m05c1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7prut"]
 texture = ExtResource("1_jdye8")
@@ -3343,6 +3344,14 @@ shape = SubResource("CapsuleShape2D_0ykno")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Personajes/Tortuguita espol2" unique_id=2129047153]
 shape = SubResource("CircleShape2D_ipkjm")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1190882972]
+position = Vector2(653, 452)
+stream = ExtResource("44_m05c1")
+volume_db = 3.25
+autoplay = true
+max_distance = 308.0
+attenuation = 1.7411011
 
 [connection signal="body_entered" from="Personajes/Ald 2/Area2D" to="Personajes/Ald 2" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Personajes/paisano/Area2D" to="Personajes/paisano" method="_on_area_2d_body_entered"]

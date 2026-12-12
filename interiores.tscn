@@ -179,7 +179,7 @@ tile_set = SubResource("TileSet_86cwo")
 position = Vector2(190, 127)
 texture = ExtResource("4_2m5y4")
 script = ExtResource("5_86cwo")
-escena_destino = "uid://bbcr2mwdxpbet"
+escena_destino = "uid://bhxw5rv34chqa"
 marker_destino = "SpawnExterior2"
 
 [node name="SpawnExterior2" type="Marker2D" parent="Alfombra" unique_id=1260405261]
@@ -189,7 +189,7 @@ position = Vector2(0, -5)
 position = Vector2(-210, 128)
 texture = ExtResource("4_2m5y4")
 script = ExtResource("5_86cwo")
-escena_destino = "uid://bbcr2mwdxpbet"
+escena_destino = "uid://bhxw5rv34chqa"
 marker_destino = "SpawnExterior3"
 
 [node name="SpawnExterior3" type="Marker2D" parent="Alfombra2" unique_id=704342265]
@@ -213,7 +213,7 @@ position_smoothing_speed = 8.0
 position = Vector2(-521, 128)
 texture = ExtResource("4_2m5y4")
 script = ExtResource("5_86cwo")
-escena_destino = "uid://bbcr2mwdxpbet"
+escena_destino = "uid://bhxw5rv34chqa"
 marker_destino = "SpawnExterior4"
 
 [node name="SpawnExterior4" type="Marker2D" parent="Alfombra3" unique_id=954230855]
@@ -223,7 +223,7 @@ position = Vector2(0, -5)
 position = Vector2(572, 131)
 texture = ExtResource("4_2m5y4")
 script = ExtResource("5_86cwo")
-escena_destino = "uid://bbcr2mwdxpbet"
+escena_destino = "uid://bhxw5rv34chqa"
 marker_destino = "SpawnExterior8"
 
 [node name="SpawnExterior" type="Marker2D" parent="Alfombra4" unique_id=1335051965]

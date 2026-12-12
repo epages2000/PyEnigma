@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ch2ht2dqdifjo"
+path="res://.godot/imported/Ayer y Hoy.mp3-3b034cb58e4fc104494ae8baa19a22b9.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Ayer y Hoy.mp3"
+dest_files=["res://.godot/imported/Ayer y Hoy.mp3-3b034cb58e4fc104494ae8baa19a22b9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

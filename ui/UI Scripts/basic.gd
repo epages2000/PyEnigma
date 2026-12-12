@@ -53,9 +53,12 @@ func Repeat() -> void:
 		remove_child(canvas)
 
 
-func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
-	if body == self or accepted:
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("jugador") or accepted:
 		return
+
+	if canvas.get_parent() == null:
+		add_child(canvas)
 	# Solo añade el canvas si no aceptó la misión y si no está ya en pantalla
 	
 	if canvas.get_parent() == null:
