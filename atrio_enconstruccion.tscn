@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://bx171xfd5wckb" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca una piedra bajo el andamio.png" id="17_etq5x"]
 [ext_resource type="Texture2D" uid="uid://5jvg5r4akdxt" path="res://assets/Zonahistoriaconstruccion/Cantuña coloca un escalón.png" id="18_fsf3f"]
 [ext_resource type="Theme" uid="uid://cktjdep4h1t47" path="res://ui/quest/quest_theme.tres" id="20_etq5x"]
+[ext_resource type="PackedScene" uid="uid://ed5sfga53l5h" path="res://NPCS/Diablo/diablo.tscn" id="23_ptu81"]
+[ext_resource type="Script" uid="uid://cyb5puga3fxxd" path="res://cinematica_diablo.gd" id="24_1j4eb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wnbwv"]
 texture = ExtResource("1_chceu")
@@ -1999,7 +2001,7 @@ tile_set = ExtResource("1_um8lt")
 tile_map_data = PackedByteArray("AAD7/wUAAAAKAAcAAAD7/wYAAAALAAcAAAD6/wYAAAALAAcAAAD8/wYAAAAIAAgAAAADAAUAAAADAAgAAAACAAUAAAACAAgAAAD5//7/AAAOAAcAAAD5////AAAPAAcAAAACAAQAAAAMAAcAAAD5/wMAAAAMAAcAAAAEAAYAAAAFAAgAAAACAP//AAAKAAgAAAABAP//AAAFAAgAAAD6/wMAAAAKAAgAAAAGAAAAAAAMAAcAAAAHAAUAAAANAAgAAAD6/wcAAAAKAAcAAAD5/wYAAAAKAAcAAAD6/wUAAAALAAcAAAA=")
 tile_set = ExtResource("1_um8lt")
 
-[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco", "Presionar_", "Contrato_")]
+[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco", "Presionar_", "Contrato_", "cinematica_diablo")]
 position = Vector2(-4, 6)
 script = ExtResource("3_aoboi")
 piedra_cargada = NodePath("../Cantuna/PiedraCargada")
@@ -2007,6 +2009,7 @@ colision_bloque = NodePath("../Hueco/StaticBody2D/CollisionShape2D")
 hueco = NodePath("../Hueco/Area2D")
 Presionar_ = NodePath("../Presionar")
 Contrato_ = NodePath("../Contrato")
+cinematica_diablo = NodePath("../CinematicaDiablo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pila de Piedras" unique_id=900005240]
 position = Vector2(-160, 196)
@@ -2259,14 +2262,6 @@ position = Vector2(-325, -76)
 [node name="AbajoMinijuego" type="Marker2D" parent="." unique_id=1919974028]
 position = Vector2(276, 307)
 
-[node name="CinematicaDiablo" type="Node2D" parent="." unique_id=352002293]
-
-[node name="AparicionDiablo" type="Marker2D" parent="CinematicaDiablo" unique_id=32748242]
-position = Vector2(190, 79)
-
-[node name="DestinoDiablo" type="Marker2D" parent="CinematicaDiablo" unique_id=1784365896]
-position = Vector2(25, 232)
-
 [node name="Tierra2" type="TileMapLayer" parent="." unique_id=489741499]
 position = Vector2(-1422, 7)
 tile_set = ExtResource("1_um8lt")
@@ -2369,5 +2364,16 @@ ubicar los bloques en la construcción!"
 
 [node name="Contrato" parent="." unique_id=1910516323 instance=ExtResource("13_q1u7b")]
 visible = false
+
+[node name="Diablo" parent="." unique_id=439445398 instance=ExtResource("23_ptu81")]
+position = Vector2(191, 61)
+
+[node name="DestinoDiablo" type="Marker2D" parent="." unique_id=1148207812]
+position = Vector2(94, 219)
+
+[node name="CinematicaDiablo" type="Node2D" parent="." unique_id=383074593 node_paths=PackedStringArray("diablo", "destino_diablo")]
+script = ExtResource("24_1j4eb")
+diablo = NodePath("../Diablo")
+destino_diablo = NodePath("../DestinoDiablo")
 
 [connection signal="body_entered" from="Collisions/Detect Player" to="." method="_on_area_2d_body_entered"]

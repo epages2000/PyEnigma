@@ -449,11 +449,6 @@ animations = [{
 "name": &"idle_right_up",
 "speed": 6.0
 }, {
-"frames": [],
-"loop": 1,
-"name": &"idle_up",
-"speed": 6.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5l56d")
@@ -636,7 +631,7 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2011614125]
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_gcjag")
-animation = &"idle_up"
+animation = &"idle_down"
 autoplay = "idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=271096242]
