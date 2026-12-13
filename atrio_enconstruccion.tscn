@@ -2366,7 +2366,6 @@ text = "Presiona la tecla E para recoger y
 ubicar los bloques en la construcción!"
 
 [node name="Contrato" parent="." unique_id=1910516323 instance=ExtResource("13_q1u7b")]
-visible = false
 
 [node name="Diablo" parent="." unique_id=439445398 instance=ExtResource("23_ptu81")]
 position = Vector2(191, 61)
