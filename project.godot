@@ -23,6 +23,10 @@ Transicion="*uid://bbcfgaqseevpt"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+jugador=""
+
 [input]
 
 ui_left={
