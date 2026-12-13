@@ -1944,7 +1944,6 @@ position = Vector2(-33.5, -26.5)
 shape = SubResource("RectangleShape2D_e5r06")
 
 [node name="Presionar" type="CanvasLayer" parent="." unique_id=494990127]
-visible = false
 
 [node name="Screen" type="Control" parent="Presionar" unique_id=475599993]
 layout_mode = 3
@@ -1984,18 +1983,21 @@ theme_override_constants/separation = 18
 
 [node name="Dialog" type="Label" parent="Presionar/Screen/TextBubble/MarginContainer/VCont" unique_id=1960409133]
 modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Presiona la tecla E para recoger y
 ubicar los bloques en la construcción!"
+autowrap_mode = 3
 
 [node name="Contrato" parent="." unique_id=1910516323 instance=ExtResource("13_q1u7b")]
 visible = false
 
-[node name="Diablo" parent="." unique_id=439445398 node_paths=PackedStringArray("Contrato_") instance=ExtResource("23_ptu81")]
+[node name="Diablo" parent="." unique_id=439445398 node_paths=PackedStringArray("Contrato_", "Presionar_") instance=ExtResource("23_ptu81")]
 position = Vector2(191, 61)
 script = ExtResource("24_7oj35")
 Contrato_ = NodePath("../Contrato")
+Presionar_ = NodePath("../Presionar")
 
 [node name="Area2D" type="Area2D" parent="Diablo" unique_id=351513703]
 position = Vector2(-1, 3)

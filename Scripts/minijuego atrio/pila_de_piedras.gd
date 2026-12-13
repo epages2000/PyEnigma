@@ -101,12 +101,15 @@ func colocar_piedra() -> void:
 	# Se hace más oscuro
 	night_counter += 38
 	animar_alpha_fondo(night_counter, 1)
-
+	
+	
 	if count >= 5:
 		_minijuego_terminado = true
-
-		if Presionar_ != null:
-			Presionar_.hide()
+	
+		var dialog_label := Presionar_.find_child("Dialog", true, false) as Label
+		if dialog_label:
+			dialog_label.text = "Te das cuenta que no vas a terminar... Negociar con el diablo se vuelve tú única opción"
+		
 
 		if cinematica_diablo == null:
 			push_error("Falta asignar CinematicaDiablo en el Inspector de las piedras.")

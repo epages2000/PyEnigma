@@ -8,6 +8,8 @@ const QUEST_THEME := preload("res://ui/quest/quest_theme.tres")
 @export var answer_text: String = "Quién eres?"
 @export var Contrato_: CanvasLayer
 
+@export var Presionar_: CanvasLayer
+
 var canvas := CanvasLayer.new()
 var text_obj: Control
 var accepted := false
@@ -25,6 +27,10 @@ func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 	if body == self or accepted:
 		return
 	if canvas.get_parent() == null:
+		if Presionar_ != null:
+			Presionar_.hide()
+		
+		
 		add_child(canvas)
 		# Call open() AFTER add_child(canvas) so @onready nodes (%Speaker, %Text, %Button1) are ready
 		text_obj.open(npc_name, dialog_text, answer_text)
@@ -59,6 +65,6 @@ func answers() -> void:
 	text_obj.open(npc_name, dialog_text, answer_text)
 	
 	if count == 4:
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(3.5).timeout
 		if Contrato_ != null:
 			Contrato_.show()
