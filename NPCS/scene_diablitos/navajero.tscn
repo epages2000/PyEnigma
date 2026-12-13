@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://d27svwglcxy1r"]
+
+[ext_resource type="Texture2D" uid="uid://xmf11efi7m5s" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/01_navajero/01_navajero_idle_32x32.png" id="1_ufjge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1eyf6"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3eqnb"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i03fx"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8614v"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7iln"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lomjj"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xwnv"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tamp8"]
+atlas = ExtResource("1_ufjge")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s4514"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1eyf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eqnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i03fx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8614v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7iln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lomjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xwnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tamp8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="navajero" type="CharacterBody2D" unique_id=403239876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=360836392]
+shape = SubResource("CircleShape2D_e5r06")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1514566238]
+sprite_frames = SubResource("SpriteFrames_s4514")
+frame_progress = 0.029272119

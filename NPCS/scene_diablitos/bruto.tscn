@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://tx5y70pid1xb"]
+
+[ext_resource type="Texture2D" uid="uid://y2eea53en15w" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_00.png" id="1_rn215"]
+[ext_resource type="Texture2D" uid="uid://b5qkicmwvx7uo" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_01.png" id="2_aygw7"]
+[ext_resource type="Texture2D" uid="uid://d4a07pg462vnq" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_02.png" id="3_0w6ct"]
+[ext_resource type="Texture2D" uid="uid://c7pd7v4fi16ll" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_03.png" id="4_udlge"]
+[ext_resource type="Texture2D" uid="uid://b3cm75whl7ltd" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_04.png" id="5_4rpbt"]
+[ext_resource type="Texture2D" uid="uid://dtfmce6gfbpoa" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_05.png" id="6_ygml3"]
+[ext_resource type="Texture2D" uid="uid://c1u44thknx2yj" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_06.png" id="7_ppego"]
+[ext_resource type="Texture2D" uid="uid://cgd3lsv7hu6ol" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/04_bruto/frames/idle/idle_07.png" id="8_8qylb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s4514"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rn215")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_aygw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0w6ct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_udlge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4rpbt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ygml3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ppego")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8qylb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="bruto" type="CharacterBody2D" unique_id=403239876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=360836392]
+shape = SubResource("CircleShape2D_e5r06")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1514566238]
+sprite_frames = SubResource("SpriteFrames_s4514")
+frame_progress = 0.9048576

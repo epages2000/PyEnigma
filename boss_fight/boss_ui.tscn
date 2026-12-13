@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://bnqjsqjmdbevg"]
+
+[ext_resource type="Script" uid="uid://d0s26kp7cohp5" path="res://boss_fight/Scripts/move.gd" id="1_1u5dt"]
+[ext_resource type="Script" uid="uid://bh0lmb53lgprg" path="res://boss_fight/Scripts/boss_scene.gd" id="1_jgncn"]
+[ext_resource type="Texture2D" uid="uid://bhfgip8nwpbxo" path="res://ui/quest/icon_main_quest.png" id="2_jgncn"]
+[ext_resource type="FontFile" uid="uid://dyfp0syhagf8n" path="res://ui/fonts/retro_pixel.ttf" id="4_go76x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgncn"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.7946047, 0, 0, 1)
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pjer1"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.15134397, 0.10833255, 1)
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3yjbi"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.5926049, 0, 0, 1)
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="Theme" id="Theme_e5r06"]
+Button/colors/font_color = Color(1, 0.15294118, 0.10980392, 1)
+Button/colors/font_focus_color = Color(1, 0.15294118, 0.10980392, 1)
+Button/colors/font_hover_color = Color(1, 0.15294118, 0.10980392, 1)
+Button/colors/font_hover_pressed_color = Color(0.5921569, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.5921569, 0, 0, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_jgncn")
+Button/styles/hover = SubResource("StyleBoxFlat_pjer1")
+Button/styles/normal = SubResource("StyleBoxFlat_pjer1")
+Button/styles/pressed = SubResource("StyleBoxFlat_3yjbi")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
+radius = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5r06"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_s4514"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1u5dt"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[node name="boss_ui" type="Control" unique_id=1383871488]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jgncn")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1106302760]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 516.0
+offset_right = 1102.0
+offset_bottom = 564.0
+
+[node name="hbox" type="HBoxContainer" parent="PanelContainer" unique_id=424006266]
+layout_mode = 2
+theme = SubResource("Theme_e5r06")
+theme_override_constants/separation = 359
+alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/hbox" unique_id=1374620023]
+layout_mode = 2
+focus_mode = 0
+text = "FIGHT"
+
+[node name="Button2" type="Button" parent="PanelContainer/hbox" unique_id=329534067]
+layout_mode = 2
+focus_mode = 0
+text = "ITEM"
+
+[node name="Button3" type="Button" parent="PanelContainer/hbox" unique_id=131328790]
+layout_mode = 2
+focus_mode = 0
+text = "MERCY"
+
+[node name="Heart" type="CharacterBody2D" parent="." unique_id=1271920379]
+visible = false
+position = Vector2(580, 418)
+scale = Vector2(2.5599964, 2.5599964)
+script = ExtResource("1_1u5dt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Heart" unique_id=1464479888]
+texture = ExtResource("2_jgncn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart" unique_id=1749082500]
+shape = SubResource("CircleShape2D_e5r06")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2125303854]
+position = Vector2(580, 323)
+
+[node name="Panel" type="Panel" parent="." unique_id=2132906233]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.45200002
+anchor_right = 0.869
+anchor_bottom = 0.776
+offset_left = 0.023986816
+offset_top = 0.10397339
+offset_right = 473.5376
+offset_bottom = 117.5896
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6399997, 0.6399997)
+theme_override_styles/panel = SubResource("StyleBoxFlat_e5r06")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1983285093]
+z_index = -1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 1304.6881
+offset_bottom = 318.75015
+theme = SubResource("Theme_s4514")
+theme_override_constants/separation = 60
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1285827994]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+theme_override_fonts/font = ExtResource("4_go76x")
+theme_override_font_sizes/font_size = 40
+text = " 
+  - El Diablo va a tomar tú alma por la fuerza! "
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer" unique_id=292125654]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+theme_override_fonts/font = ExtResource("4_go76x")
+theme_override_font_sizes/font_size = 40
+text = "  - Reacciona con valentía o no tendrás ninguna oportunidad!"
+autowrap_mode = 3
+
+[node name="Panel2" type="Panel" parent="." unique_id=2106776145]
+visible = false
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32700002
+anchor_top = 0.483
+anchor_right = 0.67300004
+anchor_bottom = 0.744
+offset_left = -8.704041
+offset_top = -46.98401
+offset_right = 27.70398
+offset_bottom = 65.888
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1u5dt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Panel2" unique_id=1911783027]
+z_index = 1
+position = Vector2(129, -92)
+scale = Vector2(0.4095996, 0.4095996)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Panel2/StaticBody2D" unique_id=61544473]
+z_index = -1
+position = Vector2(85.90109, 394.28223)
+scale = Vector2(26.49135, 26.49135)
+polygon = PackedVector2Array(-14.025181, 18.570177, 24.312847, 19.030973, 23.667736, -5.483246, -14.393814, -5.6675625, -14.11734, 18.293703, -15.960514, 21.150621, -16.329147, -7.6028957, 25.60307, -7.32642, 26.24818, 20.321196, -15.591877, 21.150621)
+
+[connection signal="Fight" from="." to="Heart" method="_on_boss_ui_fight"]
+[connection signal="pressed" from="PanelContainer/hbox/Button" to="." method="_on_button_pressed"]

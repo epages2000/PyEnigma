@@ -3350,7 +3350,7 @@ position = Vector2(653, 452)
 stream = ExtResource("44_m05c1")
 volume_db = 3.25
 autoplay = true
-max_distance = 308.0
+max_distance = 907.0
 attenuation = 1.7411011
 
 [connection signal="body_entered" from="Personajes/Ald 2/Area2D" to="Personajes/Ald 2" method="_on_area_2d_body_entered"]

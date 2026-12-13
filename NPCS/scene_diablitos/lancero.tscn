@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://c0qwuy6rmpb0k"]
+
+[ext_resource type="Texture2D" uid="uid://dfyi6b6lnxrxf" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_00.png" id="1_46s3t"]
+[ext_resource type="Texture2D" uid="uid://m7k0gp7shtua" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_01.png" id="2_gqgpp"]
+[ext_resource type="Texture2D" uid="uid://b8qbaj0sdtxi" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_02.png" id="3_da2la"]
+[ext_resource type="Texture2D" uid="uid://de14itysgctd3" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_03.png" id="4_bij5q"]
+[ext_resource type="Texture2D" uid="uid://5xb8hd24fwuc" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_04.png" id="5_jls7f"]
+[ext_resource type="Texture2D" uid="uid://7vqtgbse4iji" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_05.png" id="6_sd6db"]
+[ext_resource type="Texture2D" uid="uid://by2wxgu705oo0" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_06.png" id="7_yqban"]
+[ext_resource type="Texture2D" uid="uid://wyju3p6rcmaq" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/02_lancero/frames/idle/idle_07.png" id="8_177wt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3t6m6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_46s3t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gqgpp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_da2la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bij5q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jls7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sd6db")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yqban")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_177wt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="lancero" type="CharacterBody2D" unique_id=403239876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=360836392]
+shape = SubResource("CircleShape2D_e5r06")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1514566238]
+sprite_frames = SubResource("SpriteFrames_3t6m6")
+frame_progress = 0.21524632

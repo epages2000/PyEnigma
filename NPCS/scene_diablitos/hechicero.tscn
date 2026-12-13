@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dg8vepqb8aqjq"]
+
+[ext_resource type="Texture2D" uid="uid://dqnbosd0uvq7o" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_00.png" id="1_qtcp5"]
+[ext_resource type="Texture2D" uid="uid://clgyvij81wmn0" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_01.png" id="2_w2qkp"]
+[ext_resource type="Texture2D" uid="uid://wmqenyfyqmiy" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_02.png" id="3_0yv5g"]
+[ext_resource type="Texture2D" uid="uid://bxwa682b6qvdl" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_03.png" id="4_wxm0d"]
+[ext_resource type="Texture2D" uid="uid://ckqh672ri6flp" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_04.png" id="5_qrwk5"]
+[ext_resource type="Texture2D" uid="uid://dx7e53hxwtxrm" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_05.png" id="6_f4vld"]
+[ext_resource type="Texture2D" uid="uid://ntf1nen326xx" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_06.png" id="7_8j1lp"]
+[ext_resource type="Texture2D" uid="uid://c611uoljq1itd" path="res://NPCS/diablitos_enemigos_idle_attack_death_32x32/05_hechicero/frames/idle/idle_07.png" id="8_l781q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s4514"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qtcp5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_w2qkp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0yv5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wxm0d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qrwk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f4vld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8j1lp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_l781q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="hechicero" type="CharacterBody2D" unique_id=403239876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=360836392]
+shape = SubResource("CircleShape2D_e5r06")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1514566238]
+sprite_frames = SubResource("SpriteFrames_s4514")
+frame_progress = 0.5070232
