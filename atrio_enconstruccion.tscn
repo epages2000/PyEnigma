@@ -2345,9 +2345,11 @@ diablo = NodePath("../Diablo")
 destino_diablo = NodePath("../DestinoDiablo")
 
 [node name="Presentacion" type="CanvasLayer" parent="." unique_id=483237474]
+visible = false
 script = ExtResource("25_1j4eb")
 
 [node name="Texto" type="Label" parent="Presentacion" unique_id=1497865079]
+visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 theme = SubResource("Theme_tcdfk")
