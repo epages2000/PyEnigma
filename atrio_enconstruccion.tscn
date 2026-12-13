@@ -24,6 +24,7 @@
 [ext_resource type="Theme" uid="uid://cktjdep4h1t47" path="res://ui/quest/quest_theme.tres" id="20_etq5x"]
 [ext_resource type="PackedScene" uid="uid://ed5sfga53l5h" path="res://NPCS/Diablo/diablo.tscn" id="23_ptu81"]
 [ext_resource type="Script" uid="uid://cyb5puga3fxxd" path="res://cinematica_diablo.gd" id="24_1j4eb"]
+[ext_resource type="Script" uid="uid://ctfjj7r57ytor" path="res://ui/UI Scripts/demon.gd" id="24_7oj35"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1j4eb"]
 texture = ExtResource("1_chceu")
@@ -1577,6 +1578,9 @@ sources/8 = SubResource("TileSetAtlasSource_xg2lo")
 [sub_resource type="CircleShape2D" id="CircleShape2D_gcjag"]
 radius = 38.013157
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5r06"]
+bg_color = Color(0.09803922, 0.08627451, 0.23529412, 0)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k80rr"]
 size = Vector2(32, 23)
 
@@ -1588,6 +1592,8 @@ size = Vector2(766, 33)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e5r06"]
 size = Vector2(243, 107)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
 
 [node name="MiAtrio" type="Node2D" unique_id=484244321]
 texture_filter = 1
@@ -1647,19 +1653,27 @@ tile_set = ExtResource("1_um8lt")
 tile_map_data = PackedByteArray("AAD7/wUAAAAKAAcAAAD7/wYAAAALAAcAAAD6/wYAAAALAAcAAAD8/wYAAAAIAAgAAAADAAUAAAADAAgAAAACAAUAAAACAAgAAAD5//7/AAAOAAcAAAD5////AAAPAAcAAAACAAQAAAAMAAcAAAD5/wMAAAAMAAcAAAAEAAYAAAAFAAgAAAACAP//AAAKAAgAAAABAP//AAAFAAgAAAD6/wMAAAAKAAgAAAAGAAAAAAAMAAcAAAAHAAUAAAANAAgAAAD6/wcAAAAKAAcAAAD5/wYAAAAKAAcAAAD6/wUAAAALAAcAAAA=")
 tile_set = ExtResource("1_um8lt")
 
-[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco", "Presionar_", "Contrato_", "cinematica_diablo")]
+[node name="Pila de Piedras" type="Area2D" parent="." unique_id=370016120 node_paths=PackedStringArray("piedra_cargada", "colision_bloque", "hueco", "Presionar_", "cinematica_diablo")]
 position = Vector2(-4, 6)
 script = ExtResource("3_aoboi")
 piedra_cargada = NodePath("../Cantuna/PiedraCargada")
 colision_bloque = NodePath("../Hueco/StaticBody2D/CollisionShape2D")
 hueco = NodePath("../Hueco/Area2D")
 Presionar_ = NodePath("../Presionar")
-Contrato_ = NodePath("../Contrato")
 cinematica_diablo = NodePath("../CinematicaDiablo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pila de Piedras" unique_id=900005240]
 position = Vector2(-160, 196)
 shape = SubResource("CircleShape2D_gcjag")
+
+[node name="Panel" type="Panel" parent="Pila de Piedras" unique_id=191266099]
+z_index = 10
+offset_left = -545.99994
+offset_top = -397.99997
+offset_right = -505.99994
+offset_bottom = -357.99997
+scale = Vector2(26.240002, 26.240002)
+theme_override_styles/panel = SubResource("StyleBoxFlat_e5r06")
 
 [node name="Hueco" type="Sprite2D" parent="." unique_id=263900071 node_paths=PackedStringArray("colision_bloque")]
 z_index = -1
@@ -1839,15 +1853,15 @@ shape = SubResource("RectangleShape2D_gcjag")
 disabled = true
 
 [node name="Cantuna" parent="." unique_id=778103780 instance=ExtResource("2_k6fhi")]
-position = Vector2(-1177, 247)
+position = Vector2(-30, 244)
 
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=791440597]
 position = Vector2(1, -9)
 zoom = Vector2(4, 4)
-limit_left = -1546
-limit_top = -150
-limit_right = -784
-limit_bottom = 326
+limit_left = -410
+limit_top = -124
+limit_right = 352
+limit_bottom = 352
 
 [node name="PiedraCargada" type="Sprite2D" parent="Cantuna" unique_id=1237863018]
 position = Vector2(7, 2)
@@ -1978,8 +1992,17 @@ ubicar los bloques en la construcción!"
 [node name="Contrato" parent="." unique_id=1910516323 instance=ExtResource("13_q1u7b")]
 visible = false
 
-[node name="Diablo" parent="." unique_id=439445398 instance=ExtResource("23_ptu81")]
+[node name="Diablo" parent="." unique_id=439445398 node_paths=PackedStringArray("Contrato_") instance=ExtResource("23_ptu81")]
 position = Vector2(191, 61)
+script = ExtResource("24_7oj35")
+Contrato_ = NodePath("../Contrato")
+
+[node name="Area2D" type="Area2D" parent="Diablo" unique_id=351513703]
+position = Vector2(-1, 3)
+scale = Vector2(2.7200003, 2.7200003)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Diablo/Area2D" unique_id=1325269845]
+shape = SubResource("CircleShape2D_e5r06")
 
 [node name="DestinoDiablo" type="Marker2D" parent="." unique_id=1148207812]
 position = Vector2(94, 219)
@@ -1990,3 +2013,4 @@ diablo = NodePath("../Diablo")
 destino_diablo = NodePath("../DestinoDiablo")
 
 [connection signal="body_entered" from="Collisions/Detect Player" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Diablo/Area2D" to="Diablo" method="_on_area_2d_body_entered"]

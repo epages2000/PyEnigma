@@ -4,7 +4,6 @@ extends Area2D
 @export var colision_bloque: CollisionShape2D
 @export var hueco: Area2D
 @export var Presionar_: CanvasLayer
-@export var Contrato_: CanvasLayer
 @export var cinematica_diablo: Node2D
 
 var jugador_cerca: bool = false
@@ -14,15 +13,24 @@ var tiene_piedra: bool = false
 var count: int = 0
 var _minijuego_terminado: bool = false
 
+@onready var panel: Panel = $Panel
+var night_counter: int = 0
+
+func animar_alpha_fondo(nuevo_alpha_255: int, duracion: float = 1.0) -> void:
+	var p := get_node_or_null("Panel") as Panel
+	if p == null:
+		return
+
+	var estilo := p.get_theme_stylebox("panel") as StyleBoxFlat
+	if estilo:
+		var tween := create_tween()
+		tween.tween_property(estilo, "bg_color:a8", nuevo_alpha_255, duracion)
 
 func _ready() -> void:
 	body_entered.connect(_cuando_entra)
 	body_exited.connect(_cuando_sale)
 
 	piedra_cargada.hide()
-
-	if Contrato_ != null:
-		Contrato_.hide()
 
 	if cinematica_diablo == null:
 		push_error("Asigna CinematicaDiablo en el Inspector del nodo de las piedras.")
@@ -90,6 +98,9 @@ func colocar_piedra() -> void:
 
 	# Una piedra colocada equivale a un punto.
 	count += 1
+	# Se hace más oscuro
+	night_counter += 38
+	animar_alpha_fondo(night_counter, 1)
 
 	if count >= 5:
 		_minijuego_terminado = true
@@ -100,8 +111,5 @@ func colocar_piedra() -> void:
 		if cinematica_diablo == null:
 			push_error("Falta asignar CinematicaDiablo en el Inspector de las piedras.")
 			return
-
+		
 		await cinematica_diablo.call("iniciar", jugador as CharacterBody2D)
-
-		if Contrato_ != null:
-			Contrato_.show()

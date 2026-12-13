@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var caminar: bool = Input.is_physical_key_pressed(KEY_RIGHT)
+	var caminar: bool = Input.is_physical_key_pressed(KEY_D)
 
 	jugador.velocity = Vector2(
 		velocidad if caminar else 0.0,

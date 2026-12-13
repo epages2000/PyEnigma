@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bufv5om3v4nxh"]
+
+[ext_resource type="Theme" uid="uid://cktjdep4h1t47" path="res://ui/quest/quest_theme.tres" id="1_8cuk7"]
+[ext_resource type="Script" uid="uid://dp3moeq1pvav1" path="res://ui/UI Scripts/demon_script.gd" id="2_8cuk7"]
+
+[node name="QuestDialog" type="Control" unique_id=1284874057]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_8cuk7")
+script = ExtResource("2_8cuk7")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=735225889]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = -173.0
+offset_right = -26.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"QuestPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1953380418]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Speaker" type="Label" parent="Panel/VBox" unique_id=1980278271]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"QuestTitle"
+theme_override_font_sizes/font_size = 20
+text = "Diablo"
+
+[node name="Text" type="RichTextLabel" parent="Panel/VBox" unique_id=962820827]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Tienes un problema con el tiempo, Cantuña"
+fit_content = true
+scroll_active = false
+
+[node name="Choices" type="VBoxContainer" parent="Panel/VBox" unique_id=1539172740]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Button1" type="Button" parent="Panel/VBox/Choices" unique_id=621678652]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"QuestEntry"
+theme_override_font_sizes/font_size = 20
+text = "Acepto el trabajo!"
+
+[connection signal="pressed" from="Panel/VBox/Choices/Button1" to="." method="_on_button_1_pressed"]
