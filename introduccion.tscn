@@ -3,8 +3,14 @@
 [ext_resource type="Script" uid="uid://dbef1i5xotr8r" path="res://introduccion.gd" id="1_mxt3b"]
 [ext_resource type="Texture2D" uid="uid://cf2465nxixsnv" path="res://assets/Iniciodeljuego/Universidad pixelada compacta entre bosque y lago.png" id="2_uvidl"]
 [ext_resource type="Texture2D" uid="uid://d0tio52pi3xkn" path="res://assets/Iniciodeljuego/exec-773cd696-0e05-4f6a-81b0-5e7c8505dae7.png" id="3_jkj5h"]
-[ext_resource type="Texture2D" uid="uid://bctfikny2tkww" path="res://assets/Iniciodeljuego/exec-967f6780-46e8-4b99-b72a-1ff2efea9fe8.png" id="4_jkj5h"]
+[ext_resource type="Texture2D" uid="uid://bsp6xa8n8sqjs" path="res://assets/Iniciodeljuego/Continuación pixelada del bosque y lago.png" id="4_dc8hd"]
 [ext_resource type="Texture2D" uid="uid://cggmi8p5lx8t8" path="res://assets/Iniciodeljuego/exec-381df57c-38cc-4d12-87e4-0d7a9c97f080.png" id="5_dc8hd"]
+[ext_resource type="Texture2D" uid="uid://csyquvbvdiooi" path="res://assets/Iniciodeljuego/Bosque pixelado con copa completa.png" id="6_niup7"]
+[ext_resource type="Texture2D" uid="uid://ciby2vc36aosd" path="res://assets/Iniciodeljuego/Sprite del compañero de cabello castaño.png" id="7_0f6ev"]
+[ext_resource type="Texture2D" uid="uid://cg53y3ansy8ku" path="res://assets/Iniciodeljuego/Sprite de compañera con mochila morada.png" id="8_ri7gx"]
+[ext_resource type="Script" uid="uid://cyj76syekcpy0" path="res://presentacion.gd" id="9_ri7gx"]
+[ext_resource type="FontFile" uid="uid://drhgiv146yatv" path="res://assets/Iniciodeljuego/Fuente_Titulo_PyEnigma/AlfaSlabOne-Regular.ttf" id="10_638xg"]
+[ext_resource type="Script" uid="uid://c2l7fqxdhc3h0" path="res://final_cinematica.gd" id="11_nk46d"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dc8hd"]
 atlas = ExtResource("3_jkj5h")
@@ -72,12 +78,152 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 6.0
+"speed": 8.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gcjag"]
 radius = 17.0
 height = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cn4s"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(0, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulea7"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(443, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jf7x"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(886, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfiy2"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(1329, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7fbj"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(0, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khl2g"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(443, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7n4ty"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(886, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgpdy"]
+atlas = ExtResource("7_0f6ev")
+region = Rect2(1329, 443, 443, 443)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tcdfk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8cn4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulea7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jf7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfiy2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7fbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khl2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7n4ty")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgpdy")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpof3"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(0, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djke5"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(443, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lw88f"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(886, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41uyv"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(1329, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efwtb"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(0, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjnfb"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(443, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8yd40"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(886, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgtq4"]
+atlas = ExtResource("8_ri7gx")
+region = Rect2(1329, 443, 443, 443)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k80rr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpof3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djke5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lw88f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41uyv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efwtb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjnfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8yd40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgtq4")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="Theme" id="Theme_tcdfk"]
 
 [node name="Introduccion" type="Node2D" unique_id=387170512]
 script = ExtResource("1_mxt3b")
@@ -99,7 +245,7 @@ scale = Vector2(0.16616818, 0.17224884)
 sprite_frames = SubResource("SpriteFrames_gcjag")
 animation = &"walk"
 autoplay = "idle"
-frame_progress = 0.5832497
+frame_progress = 0.26630148
 speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador" unique_id=603551773]
@@ -115,7 +261,7 @@ z_index = -10
 texture_filter = 1
 position = Vector2(640, 0)
 scale = Vector2(0.383, 0.383)
-texture = ExtResource("4_jkj5h")
+texture = ExtResource("4_dc8hd")
 centered = false
 
 [node name="FondoBosque1" type="Sprite2D" parent="." unique_id=1383348667]
@@ -126,10 +272,78 @@ scale = Vector2(0.383, 0.383)
 texture = ExtResource("5_dc8hd")
 centered = false
 
-[node name="FondoBosque2" type="Sprite2D" parent="." unique_id=537557077]
+[node name="FondoBosque2" type="Sprite2D" parent="." unique_id=1481156967]
 z_index = -10
 texture_filter = 1
-position = Vector2(1280, 0)
+position = Vector2(1920, 0)
 scale = Vector2(0.383, 0.383)
 texture = ExtResource("5_dc8hd")
 centered = false
+
+[node name="Fondofinal" type="Sprite2D" parent="." unique_id=592625665]
+z_index = -10
+texture_filter = 1
+position = Vector2(2560, 0)
+scale = Vector2(0.383, 0.383)
+texture = ExtResource("5_dc8hd")
+centered = false
+
+[node name="BosqueDelante" type="Parallax2D" parent="." unique_id=1278382493]
+z_index = 10
+scroll_scale = Vector2(1.1, 1.1)
+
+[node name="Arboles" type="Sprite2D" parent="BosqueDelante" unique_id=66338973]
+texture_filter = 1
+position = Vector2(892.00006, 1)
+scale = Vector2(0.383, 0.383)
+texture = ExtResource("6_niup7")
+centered = false
+
+[node name="Arboles1" type="Sprite2D" parent="BosqueDelante" unique_id=1280168919]
+texture_filter = 1
+position = Vector2(1513, 1)
+scale = Vector2(0.383, 0.383)
+texture = ExtResource("6_niup7")
+centered = false
+
+[node name="Arboles2" type="Sprite2D" parent="BosqueDelante" unique_id=1354940248]
+texture_filter = 1
+position = Vector2(2099, 1)
+scale = Vector2(0.383, 0.383)
+texture = ExtResource("6_niup7")
+centered = false
+
+[node name="Companero1" type="AnimatedSprite2D" parent="." unique_id=1217068743]
+position = Vector2(128, 288)
+scale = Vector2(0.16915916, 0.1779063)
+sprite_frames = SubResource("SpriteFrames_tcdfk")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.3742027
+speed_scale = 0.5
+
+[node name="Companero2" type="AnimatedSprite2D" parent="." unique_id=1429328921]
+position = Vector2(83.00001, 293)
+scale = Vector2(0.15660271, 0.15490974)
+sprite_frames = SubResource("SpriteFrames_k80rr")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.15803488
+speed_scale = 0.5
+
+[node name="Presentacion" type="CanvasLayer" parent="." unique_id=1975096943]
+script = ExtResource("9_ri7gx")
+punto_presentacion = 1200.0
+fuente_titulo = ExtResource("10_638xg")
+
+[node name="Texto" type="Label" parent="Presentacion" unique_id=347809288]
+offset_left = 537.0
+offset_top = 63.0
+offset_right = 699.0
+offset_bottom = 86.0
+theme = SubResource("Theme_tcdfk")
+theme_override_font_sizes/font_size = 32
+text = "PyEnigma presenta..."
+
+[node name="FinalCinematica" type="Node2D" parent="." unique_id=1855659635]
+script = ExtResource("11_nk46d")
