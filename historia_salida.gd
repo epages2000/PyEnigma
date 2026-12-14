@@ -9,7 +9,7 @@ signal terminada
 @export var segundos_pantalla_negra: float = 1.2
 @export var duracion_fundido: float = 0.35
 
-@export_file("*.tscn") var escena_persecucion: String = "res://Persecucion.tscn"
+@export_file("*.tscn") var escena_persecucion: String = "res://boss_fight/boss_ui.tscn"
 @export var marker_persecucion: String = "InicioPersecucion"
 @export var teletransportar_al_terminar: bool = true
 

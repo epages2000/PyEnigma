@@ -2009,5 +2009,5 @@ shape = SubResource("RectangleShape2D_4d3gf")
 [node name="HistoriaSalida" type="CanvasLayer" parent="." unique_id=2108126266]
 script = ExtResource("13_ou21c")
 imagenes = Array[Texture2D]([ExtResource("18_df1xm"), ExtResource("19_da87b"), ExtResource("14_rdwto"), ExtResource("15_kpgqw"), ExtResource("16_ai8ex"), ExtResource("17_6io2t")])
-segundos_antes_de_imagenes = 0.165
-escena_persecucion = "uid://c0ugss3a4gxbp"
+segundos_antes_de_imagenes = 1.0
+escena_persecucion = "uid://d3egxdm4wyaah"

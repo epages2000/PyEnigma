@@ -38,12 +38,12 @@ func _ready() -> void:
 		return
 
 	# Detener su control propio y conservar sus animaciones.
-	diablo.set_process(false)
-	diablo.set_physics_process(false)
-	diablo.set_process_input(false)
-	diablo.set_process_unhandled_input(false)
-	diablo.set_process_unhandled_key_input(false)
-	diablo.velocity = Vector2.ZERO
+	# diablo.set_process(false)
+	# diablo.set_physics_process(false)
+	# diablo.set_process_input(false)
+	# diablo.set_process_unhandled_input(false)
+	# diablo.set_process_unhandled_key_input(false)
+	# diablo.velocity = Vector2.ZERO
 
 	for nodo in diablo.find_children("*", "Camera2D", true, false):
 		(nodo as Camera2D).enabled = false
@@ -51,9 +51,9 @@ func _ready() -> void:
 	_capa = diablo.collision_layer
 	_mascara = diablo.collision_mask
 
-	diablo.collision_layer = 0
-	diablo.collision_mask = 0
-	diablo.hide()
+	# diablo.collision_layer = 0
+	# diablo.collision_mask = 0
+	# diablo.hide()
 
 	for nodo in diablo.find_children("*", "Area2D", true, false):
 		(nodo as Area2D).set_deferred("monitoring", false)

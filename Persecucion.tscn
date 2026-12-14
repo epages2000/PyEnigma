@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://c51xpbd20k80h" path="res://reloj_persecucion.gd" id="23_34vgs"]
 [ext_resource type="PackedScene" uid="uid://d27svwglcxy1r" path="res://NPCS/scene_diablitos/navajero.tscn" id="23_418l8"]
 [ext_resource type="Script" uid="uid://cyb5puga3fxxd" path="res://cinematica_diablo.gd" id="24_418l8"]
+[ext_resource type="Script" uid="uid://bl1t013gjsotm" path="res://NPCS/Diablo/diablo.gd" id="24_mpiw6"]
 [ext_resource type="Script" uid="uid://dvngkhc6j7pxr" path="res://final_persecucion.gd" id="25_2mn3g"]
 [ext_resource type="PackedScene" uid="uid://ed5sfga53l5h" path="res://NPCS/Diablo/diablo.tscn" id="26_rcxwx"]
 
@@ -3488,14 +3489,18 @@ position = Vector2(46, -138)
 [node name="DestinoCantuna" type="Marker2D" parent="Puntosfinal" unique_id=363751643]
 position = Vector2(-1, -26)
 
-[node name="CinematicaFinal" type="Node2D" parent="." unique_id=13709400 node_paths=PackedStringArray("aparicion_diablo", "destino_diablo")]
+[node name="CinematicaFinal" type="Node2D" parent="." unique_id=13709400 node_paths=PackedStringArray("diablo", "destino_diablo")]
 script = ExtResource("24_418l8")
-escena_diablo = ExtResource("26_rcxwx")
-aparicion_diablo = NodePath("../Puntosfinal/AparicionDiablo")
+diablo = NodePath("../Diablo")
 destino_diablo = NodePath("../Puntosfinal/DestinoDiablo")
-velocidad_diablo = 55.0
 
-[node name="FinalPersecucion" type="Node2D" parent="." unique_id=1580153292]
+[node name="FinalPersecucion" type="Node2D" parent="." unique_id=1580153292 node_paths=PackedStringArray("reloj", "puntos_final", "cinematica_diablo", "destino_cantuna")]
 script = ExtResource("25_2mn3g")
+reloj = NodePath("../RelojPersecucion")
+puntos_final = NodePath("../Puntosfinal")
+cinematica_diablo = NodePath("../CinematicaFinal")
+destino_cantuna = NodePath("../Puntosfinal/DestinoCantuna")
 
 [node name="Diablo" parent="." unique_id=439445398 instance=ExtResource("26_rcxwx")]
+position = Vector2(861, 52)
+script = ExtResource("24_mpiw6")

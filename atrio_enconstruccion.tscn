@@ -24,7 +24,6 @@
 [ext_resource type="Theme" uid="uid://cktjdep4h1t47" path="res://ui/quest/quest_theme.tres" id="20_etq5x"]
 [ext_resource type="PackedScene" uid="uid://ed5sfga53l5h" path="res://NPCS/Diablo/diablo.tscn" id="23_ptu81"]
 [ext_resource type="Script" uid="uid://cyb5puga3fxxd" path="res://cinematica_diablo.gd" id="24_1j4eb"]
-[ext_resource type="Script" uid="uid://ctfjj7r57ytor" path="res://ui/UI Scripts/demon.gd" id="24_7oj35"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1j4eb"]
 texture = ExtResource("1_chceu")
@@ -1994,11 +1993,8 @@ autowrap_mode = 3
 [node name="Contrato" parent="." unique_id=1910516323 instance=ExtResource("13_q1u7b")]
 visible = false
 
-[node name="Diablo" parent="." unique_id=439445398 node_paths=PackedStringArray("Contrato_", "Presionar_") instance=ExtResource("23_ptu81")]
+[node name="Diablo" parent="." unique_id=439445398 instance=ExtResource("23_ptu81")]
 position = Vector2(191, 61)
-script = ExtResource("24_7oj35")
-Contrato_ = NodePath("../Contrato")
-Presionar_ = NodePath("../Presionar")
 
 [node name="Area2D" type="Area2D" parent="Diablo" unique_id=351513703]
 position = Vector2(-1, 3)
