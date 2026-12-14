@@ -2010,9 +2010,8 @@ shape = SubResource("CircleShape2D_e5r06")
 [node name="DestinoDiablo" type="Marker2D" parent="." unique_id=1148207812]
 position = Vector2(94, 219)
 
-[node name="CinematicaDiablo" type="Node2D" parent="." unique_id=383074593 node_paths=PackedStringArray("diablo", "destino_diablo")]
+[node name="CinematicaDiablo" type="Node2D" parent="." unique_id=383074593 node_paths=PackedStringArray("destino_diablo")]
 script = ExtResource("24_1j4eb")
-diablo = NodePath("../Diablo")
 destino_diablo = NodePath("../DestinoDiablo")
 
 [connection signal="body_entered" from="Collisions/Detect Player" to="." method="_on_area_2d_body_entered"]
