@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://q3lpa6pyqqx6" path="res://assets/iglesia_tileset_32.png" id="10_rdwto"]
 [ext_resource type="PackedScene" uid="uid://cbcxo28eh3t06" path="res://Char/cant.tscn" id="12_4d3gf"]
 [ext_resource type="Script" uid="uid://chs27vmtuaopb" path="res://Scripts/zona_transicion.gd" id="12_ou21c"]
+[ext_resource type="Script" uid="uid://cnu0yvdt3ibc6" path="res://historia_salida.gd" id="13_ou21c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kpgqw"]
 texture = ExtResource("2_p057k")
@@ -1919,6 +1920,9 @@ sources/0 = SubResource("TileSetAtlasSource_5cw45")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_us2wf"]
 size = Vector2(42, 34)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4d3gf"]
+size = Vector2(95, 20)
+
 [node name="Node2D" type="Node2D" unique_id=1332765900]
 
 [node name="Tierra2" type="TileMapLayer" parent="." unique_id=1943283616]
@@ -1988,3 +1992,13 @@ limit_right = 389
 limit_bottom = 171
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="SalidaPersecucion" type="Area2D" parent="." unique_id=408810954]
+position = Vector2(-36, 147)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaPersecucion" unique_id=1363724513]
+position = Vector2(37.5, 0)
+shape = SubResource("RectangleShape2D_4d3gf")
+
+[node name="HistoriaSalida" type="CanvasLayer" parent="." unique_id=2108126266]
+script = ExtResource("13_ou21c")
