@@ -1853,15 +1853,15 @@ shape = SubResource("RectangleShape2D_gcjag")
 disabled = true
 
 [node name="Cantuna" parent="." unique_id=778103780 instance=ExtResource("2_k6fhi")]
-position = Vector2(-30, 244)
+position = Vector2(-1178, 207)
 
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=791440597]
 position = Vector2(1, -9)
 zoom = Vector2(4, 4)
-limit_left = -410
-limit_top = -124
-limit_right = 352
-limit_bottom = 352
+limit_left = -1493
+limit_top = -156
+limit_right = -833
+limit_bottom = 310
 
 [node name="PiedraCargada" type="Sprite2D" parent="Cantuna" unique_id=1237863018]
 position = Vector2(7, 2)
@@ -1944,6 +1944,7 @@ position = Vector2(-33.5, -26.5)
 shape = SubResource("RectangleShape2D_e5r06")
 
 [node name="Presionar" type="CanvasLayer" parent="." unique_id=494990127]
+visible = false
 
 [node name="Screen" type="Control" parent="Presionar" unique_id=475599993]
 layout_mode = 3

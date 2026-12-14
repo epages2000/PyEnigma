@@ -1,0 +1,1487 @@
+[gd_scene format=3 uid="uid://d3egxdm4wyaah"]
+
+[ext_resource type="Script" uid="uid://bh0lmb53lgprg" path="res://boss_fight/Scripts/boss_scene.gd" id="1_tllao"]
+[ext_resource type="Script" uid="uid://dglt5h2qic78a" path="res://boss_fight/Scripts/hp_row.gd" id="2_k3b68"]
+[ext_resource type="FontFile" uid="uid://ds3ewc05ygclt" path="res://ui/fonts/retro_pixel.fnt" id="3_gka72"]
+[ext_resource type="FontFile" uid="uid://dyfp0syhagf8n" path="res://ui/fonts/retro_pixel.ttf" id="4_d8m4q"]
+[ext_resource type="Script" uid="uid://d0s26kp7cohp5" path="res://boss_fight/Scripts/move.gd" id="5_h8781"]
+[ext_resource type="Texture2D" uid="uid://dnam8jnw2q8fq" path="res://boss_fight/diablo_textures/heart.png" id="6_eh5hw"]
+[ext_resource type="Texture2D" uid="uid://doq48gcqyqi8g" path="res://boss_fight/diablo_textures/pose1_idle.png" id="7_02puq"]
+[ext_resource type="Texture2D" uid="uid://cpirec8tba38c" path="res://boss_fight/diablo_textures/lanzamiento_diablo/sheets/lanzamiento_pose1_idle_sheet.png" id="7_eh5hw"]
+[ext_resource type="Texture2D" uid="uid://bxh8l6s4i1oby" path="res://boss_fight/ataques_diablo/sheets/trident_sheet.png" id="8_k3b68"]
+[ext_resource type="Texture2D" uid="uid://c8ifjugoadunb" path="res://boss_fight/diablo_textures/lanzamiento_diablo/sheets/lanzamiento_pose2_ataque_sheet.png" id="8_vsrxn"]
+[ext_resource type="Texture2D" uid="uid://deuxg78lucaup" path="res://boss_fight/ataques_diablo/frames/fire_pillar_0.png" id="9_gka72"]
+[ext_resource type="Texture2D" uid="uid://b6or82ym7rfv5" path="res://boss_fight/diablo_textures/lanzamiento_diablo/sheets/lanzamiento_pose3_agachado_sheet.png" id="9_pg6ru"]
+[ext_resource type="Script" uid="uid://ci2xei308j5dw" path="res://boss_fight/Scripts/attacks/trident_attacks.gd" id="11_eh5hw"]
+[ext_resource type="Script" uid="uid://bk45llrow1go5" path="res://boss_fight/Scripts/attacks/attack_round.gd" id="12_vsrxn"]
+[ext_resource type="Script" uid="uid://c7800k3j451he" path="res://boss_fight/Scripts/attacks/attack_step.gd" id="13_pg6ru"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cno2x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mdj2k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgncn"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8352941, 0.8, 0, 1)
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pjer1"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.2784314, 0.10980392, 1)
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3yjbi"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8352941, 0.8, 0, 1)
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="Theme" id="Theme_e5r06"]
+Button/colors/font_color = Color(1, 0.2784314, 0.10980392, 1)
+Button/colors/font_focus_color = Color(1, 0.2784314, 0.10980392, 1)
+Button/colors/font_hover_color = Color(1, 0.2784314, 0.10980392, 1)
+Button/colors/font_hover_pressed_color = Color(0.8365451, 0.79872787, 0, 1)
+Button/colors/font_pressed_color = Color(0.8352941, 0.8, 0, 1)
+Button/font_sizes/font_size = 30
+Button/fonts/font = ExtResource("4_d8m4q")
+Button/styles/focus = SubResource("StyleBoxFlat_jgncn")
+Button/styles/hover = SubResource("StyleBoxFlat_pjer1")
+Button/styles/normal = SubResource("StyleBoxFlat_pjer1")
+Button/styles/pressed = SubResource("StyleBoxFlat_3yjbi")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5r06"]
+radius = 2.34375
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5r06"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_s4514"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s4514"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qqes"]
+atlas = ExtResource("7_eh5hw")
+region = Rect2(0, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xi08d"]
+atlas = ExtResource("7_eh5hw")
+region = Rect2(113, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqq43"]
+atlas = ExtResource("7_eh5hw")
+region = Rect2(226, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m7qo"]
+atlas = ExtResource("7_eh5hw")
+region = Rect2(339, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0es1"]
+atlas = ExtResource("8_vsrxn")
+region = Rect2(0, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nofr"]
+atlas = ExtResource("8_vsrxn")
+region = Rect2(113, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v7ae"]
+atlas = ExtResource("8_vsrxn")
+region = Rect2(226, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47qbc"]
+atlas = ExtResource("8_vsrxn")
+region = Rect2(339, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftb6m"]
+atlas = ExtResource("9_pg6ru")
+region = Rect2(0, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5rsj"]
+atlas = ExtResource("9_pg6ru")
+region = Rect2(113, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yo6y"]
+atlas = ExtResource("9_pg6ru")
+region = Rect2(226, 0, 113, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fydyu"]
+atlas = ExtResource("9_pg6ru")
+region = Rect2(339, 0, 113, 116)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s4514"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qqes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xi08d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqq43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m7qo")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"attack1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0es1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nofr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v7ae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47qbc")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"attack2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftb6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5rsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yo6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fydyu")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"attack3",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3b68"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_s4514"]
+script = ExtResource("13_pg6ru")
+wave = "Parallax"
+stagger = 0.0
+speed = 300.0
+travel_distance = 475.0
+windup_distance = 0.0
+
+[sub_resource type="Resource" id="Resource_pjer1"]
+script = ExtResource("13_pg6ru")
+wave = "upper_left"
+stagger = 0.27
+wait_for_end = false
+order = 2
+
+[sub_resource type="Resource" id="Resource_1qqes"]
+script = ExtResource("13_pg6ru")
+wave = "upper_right"
+stagger = 0.05
+wait_for_end = false
+order = 2
+
+[sub_resource type="Resource" id="Resource_3m7qo"]
+script = ExtResource("13_pg6ru")
+wave = "upper_left"
+stagger = 0.5
+order = 2
+
+[sub_resource type="Resource" id="Resource_t0es1"]
+script = ExtResource("13_pg6ru")
+wave = "sides"
+stagger = 5.0
+speed = 300.0
+travel_distance = 77.0
+windup_distance = 0.0
+order = 2
+
+[sub_resource type="Resource" id="Resource_eh5hw"]
+script = ExtResource("13_pg6ru")
+wave = "upper_right"
+stagger = 0.27
+wait_for_end = false
+
+[sub_resource type="Resource" id="Resource_vsrxn"]
+script = ExtResource("13_pg6ru")
+wave = "upper_left"
+stagger = 0.27
+order = 2
+
+[sub_resource type="Resource" id="Resource_e5r06"]
+script = ExtResource("12_vsrxn")
+steps = Array[ExtResource("13_pg6ru")]([SubResource("Resource_s4514"), SubResource("Resource_pjer1"), SubResource("Resource_1qqes"), SubResource("Resource_3m7qo"), SubResource("Resource_t0es1"), SubResource("Resource_eh5hw"), SubResource("Resource_vsrxn")])
+
+[sub_resource type="Resource" id="Resource_nqq43"]
+script = ExtResource("13_pg6ru")
+wave = "lower_side"
+stagger = 0.75
+wait_for_end = false
+order = 2
+
+[sub_resource type="Resource" id="Resource_xi08d"]
+script = ExtResource("13_pg6ru")
+wave = "upper_left"
+stagger = 0.75
+wait_for_end = false
+order = 2
+
+[sub_resource type="Resource" id="Resource_6nofr"]
+script = ExtResource("13_pg6ru")
+wave = "upper_right"
+stagger = 0.75
+wait_for_end = false
+order = 2
+
+[sub_resource type="Resource" id="Resource_7v7ae"]
+script = ExtResource("13_pg6ru")
+wave = "sides"
+stagger = 2.0
+speed = 300.0
+travel_distance = 77.0
+windup_distance = 0.0
+order = 2
+
+[sub_resource type="Resource" id="Resource_pg6ru"]
+script = ExtResource("12_vsrxn")
+steps = Array[ExtResource("13_pg6ru")]([SubResource("Resource_nqq43"), SubResource("Resource_xi08d"), SubResource("Resource_6nofr"), SubResource("Resource_7v7ae")])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gka72"]
+size = Vector2(16.838806, 109.19354)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4514"]
+size = Vector2(176.12878, 49.827576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xi08d"]
+size = Vector2(176.12878, 49.827576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjer1"]
+size = Vector2(114.66722, 47.598175)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqq43"]
+size = Vector2(114.66722, 47.598175)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dh4vu"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="boss_ui" type="Control" unique_id=1383871488 node_paths=PackedStringArray("anim_diablo", "chat1", "chat2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tllao")
+anim_diablo = NodePath("Diablo/diablo_attack")
+chat1 = NodePath("Panel/VBoxContainer/Label")
+chat2 = NodePath("Panel/VBoxContainer/Label2")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1106302760]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 517.0
+offset_right = 1102.0
+offset_bottom = 629.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1816714274]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1566129710]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("2_k3b68")
+pixels_per_hp = 4.0
+bar_height = 25
+
+[node name="NameLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=151986336]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gka72")
+theme_override_font_sizes/font_size = 30
+text = "Cantuña"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=19860137]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_cno2x")
+
+[node name="HPTag" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1136071143]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gka72")
+theme_override_font_sizes/font_size = 30
+text = "HP"
+
+[node name="HPBar" type="ProgressBar" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1873261139]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_d8m4q")
+theme_override_font_sizes/font_size = 30
+
+[node name="VSeparator2" type="VSeparator" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1589508415]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_mdj2k")
+
+[node name="HPLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=729650362]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gka72")
+theme_override_font_sizes/font_size = 30
+text = "92/92"
+
+[node name="hbox" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=424006266]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = SubResource("Theme_e5r06")
+theme_override_constants/separation = 359
+alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/VBoxContainer/hbox" unique_id=1374620023]
+layout_mode = 2
+focus_mode = 0
+text = "FIGHT"
+
+[node name="Button2" type="Button" parent="PanelContainer/VBoxContainer/hbox" unique_id=329534067]
+layout_mode = 2
+focus_mode = 0
+text = "ITEM"
+
+[node name="Button3" type="Button" parent="PanelContainer/VBoxContainer/hbox" unique_id=131328790]
+layout_mode = 2
+focus_mode = 0
+text = "MERCY"
+
+[node name="Heart" type="CharacterBody2D" parent="." unique_id=1271920379 groups=["jugador"]]
+visible = false
+z_index = 10
+position = Vector2(580, 418)
+scale = Vector2(3.2956963, 3.2956963)
+script = ExtResource("5_h8781")
+
+[node name="Sprite2D" type="Sprite2D" parent="Heart" unique_id=1464479888]
+modulate = Color(0.99215686, 0, 0, 1)
+scale = Vector2(0.21972656, 0.21972656)
+texture = ExtResource("6_eh5hw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart" unique_id=1749082500]
+shape = SubResource("CircleShape2D_e5r06")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2125303854]
+position = Vector2(580, 323)
+
+[node name="Panel" type="Panel" parent="." unique_id=2132906233]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.45200002
+anchor_right = 0.869
+anchor_bottom = 0.776
+offset_left = 0.023986816
+offset_top = 0.10397339
+offset_right = 473.5376
+offset_bottom = 117.5896
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6399997, 0.6399997)
+theme_override_styles/panel = SubResource("StyleBoxFlat_e5r06")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1983285093]
+z_index = -1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 1304.6881
+offset_bottom = 318.75015
+theme = SubResource("Theme_s4514")
+theme_override_constants/separation = 60
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1285827994]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+theme_override_fonts/font = ExtResource("4_d8m4q")
+theme_override_font_sizes/font_size = 40
+text = " 
+  - El Diablo va a tomar tú alma por la fuerza! "
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer" unique_id=292125654]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+theme_override_fonts/font = ExtResource("4_d8m4q")
+theme_override_font_sizes/font_size = 40
+text = "  - Reacciona con valentía o no tendrás ninguna oportunidad!"
+autowrap_mode = 3
+
+[node name="Diablo" type="CharacterBody2D" parent="." unique_id=567186899]
+z_index = 10
+position = Vector2(577, 175)
+scale = Vector2(2.7203858, 2.7203858)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Diablo" unique_id=521136309]
+shape = SubResource("CircleShape2D_s4514")
+
+[node name="diablo_attack" type="AnimatedSprite2D" parent="Diablo" unique_id=318480520]
+sprite_frames = SubResource("SpriteFrames_s4514")
+animation = &"attack3"
+
+[node name="Sprite2D" type="Sprite2D" parent="Diablo" unique_id=2022294562]
+texture = ExtResource("7_02puq")
+
+[node name="Panel2" type="Panel" parent="." unique_id=1108622388]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32700002
+anchor_top = 0.483
+anchor_right = 0.67300004
+anchor_bottom = 0.744
+offset_left = 92.29596
+offset_top = 9.015991
+offset_right = 128.70398
+offset_bottom = 121.888
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5620603, 0.5620603)
+theme_override_styles/panel = SubResource("StyleBoxFlat_k3b68")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Panel2" unique_id=981495724]
+visible = false
+z_index = 1
+position = Vector2(129, -92)
+scale = Vector2(0.4095996, 0.4095996)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Panel2/StaticBody2D" unique_id=1009297537]
+z_index = -1
+position = Vector2(85.90109, 394.28223)
+scale = Vector2(26.49135, 26.49135)
+polygon = PackedVector2Array(-14.025181, 18.570177, 24.312847, 19.030973, 23.667736, -5.483246, -14.393814, -5.6675625, -14.11734, 18.293703, -15.960514, 21.150621, -16.329147, -7.6028957, 25.60307, -7.32642, 26.24818, 20.321196, -15.591877, 21.150621)
+
+[node name="attacks" type="Node2D" parent="Panel2" unique_id=1465066650]
+position = Vector2(-827.31335, -578.22974)
+scale = Vector2(1.8444738, 1.8444738)
+script = ExtResource("11_eh5hw")
+rounds = Array[ExtResource("12_vsrxn")]([SubResource("Resource_e5r06"), SubResource("Resource_pg6ru")])
+
+[node name="lower_side" type="Node2D" parent="Panel2/attacks" unique_id=1824168400]
+
+[node name="Trident6" type="TextureRect" parent="Panel2/attacks/lower_side" unique_id=843172455]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 246.93608
+offset_top = 389.696
+offset_right = 286.9361
+offset_bottom = 506.0597
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5740271
+scale = Vector2(1.2079086, 1.2079086)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/lower_side/Trident6" unique_id=459599586]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/lower_side/Trident6/Area2D" unique_id=978560274]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="Trident8" type="TextureRect" parent="Panel2/attacks/lower_side" unique_id=969765429]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 267.19257
+offset_top = 280.69684
+offset_right = 307.19257
+offset_bottom = 397.06052
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5740271
+scale = Vector2(1.2079089, 1.2079089)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/lower_side/Trident8" unique_id=366087175]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/lower_side/Trident8/Area2D" unique_id=571575344]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="Trident7" type="TextureRect" parent="Panel2/attacks/lower_side" unique_id=453438761]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 877.78064
+offset_top = 351.11224
+offset_right = 917.78064
+offset_bottom = 467.47592
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.6084682
+scale = Vector2(1.2079087, 1.2079087)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/lower_side/Trident7" unique_id=662052089]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/lower_side/Trident7/Area2D" unique_id=997275737]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="upper_left" type="Node2D" parent="Panel2/attacks" unique_id=899101918]
+
+[node name="Trident" type="TextureRect" parent="Panel2/attacks/upper_left" unique_id=258000194]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 244.0423
+offset_top = 220.89204
+offset_right = 284.0423
+offset_bottom = 337.25568
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.7798077
+scale = Vector2(1.2079086, 1.2079086)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/upper_left/Trident" unique_id=1011581586]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/upper_left/Trident/Area2D" unique_id=1996484412]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="Trident5" type="TextureRect" parent="Panel2/attacks/upper_left" unique_id=1413360580]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 314.00003
+offset_top = 170.00003
+offset_right = 354.00003
+offset_bottom = 286.36368
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 2.1616042
+scale = Vector2(1.2079072, 1.2079072)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/upper_left/Trident5" unique_id=201885490]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/upper_left/Trident5/Area2D" unique_id=262665247]
+position = Vector2(19.587646, 58.035645)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="Trident6" type="TextureRect" parent="Panel2/attacks/upper_left" unique_id=452836342]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 783.25037
+offset_top = 238.2547
+offset_right = 823.25037
+offset_bottom = 354.61835
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.9166743
+scale = Vector2(1.2079086, 1.2079086)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/upper_left/Trident6" unique_id=1853022032]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/upper_left/Trident6/Area2D" unique_id=1191479355]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="upper_right" type="Node2D" parent="Panel2/attacks" unique_id=511693645]
+
+[node name="Trident2" type="TextureRect" parent="Panel2/attacks/upper_right" unique_id=1045937466]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 862.0
+offset_top = 249.99998
+offset_right = 902.0
+offset_bottom = 366.36365
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 4.482839
+scale = Vector2(1.207908, 1.207908)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/upper_right/Trident2" unique_id=1598617694]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/upper_right/Trident2/Area2D" unique_id=1338603527]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="Trident3" type="TextureRect" parent="Panel2/attacks/upper_right" unique_id=1102116586]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 920.0
+offset_top = 289.0
+offset_right = 960.0
+offset_bottom = 405.36365
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 4.4972324
+scale = Vector2(1.2079085, 1.2079085)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/upper_right/Trident3" unique_id=1227617386]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/upper_right/Trident3/Area2D" unique_id=407159406]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="Trident4" type="TextureRect" parent="Panel2/attacks/upper_right" unique_id=1441808250]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 232.46716
+offset_top = 333.74948
+offset_right = 272.46716
+offset_bottom = 450.11313
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.6995175
+scale = Vector2(1.2079086, 1.2079086)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/upper_right/Trident4" unique_id=2028727912]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/upper_right/Trident4/Area2D" unique_id=1928470819]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="Trident5" type="TextureRect" parent="Panel2/attacks/upper_right" unique_id=434827187]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 808.32983
+offset_top = 433.1027
+offset_right = 848.32983
+offset_bottom = 549.4663
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.2407752
+scale = Vector2(1.2079086, 1.2079086)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("8_k3b68")
+expand_mode = 5
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/upper_right/Trident5" unique_id=777945002]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/upper_right/Trident5/Area2D" unique_id=1064422258]
+position = Vector2(20.401688, 54.905823)
+shape = SubResource("RectangleShape2D_gka72")
+
+[node name="sides" type="Node2D" parent="Panel2/attacks" unique_id=637426793]
+
+[node name="lower" type="TextureRect" parent="Panel2/attacks/sides" unique_id=312590401]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+offset_left = 447.57166
+offset_top = 466.86356
+offset_right = 625.057
+offset_bottom = 514.8635
+scale = Vector2(1.3472539, 1.5015936)
+texture = ExtResource("9_gka72")
+stretch_mode = 1
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/sides/lower" unique_id=1124721961]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/sides/lower/Area2D" unique_id=2069231083]
+position = Vector2(88.780365, 25.191895)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_s4514")
+
+[node name="upper" type="TextureRect" parent="Panel2/attacks/sides" unique_id=2134388114]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+offset_left = 684.8618
+offset_top = 311.56387
+offset_right = 862.34717
+offset_bottom = 359.56387
+rotation = 3.1387663
+scale = Vector2(1.3472539, 1.5015936)
+texture = ExtResource("9_gka72")
+stretch_mode = 1
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/sides/upper" unique_id=68080667]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/sides/upper/Area2D" unique_id=279019077]
+position = Vector2(88.780365, 25.191895)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_xi08d")
+
+[node name="left" type="TextureRect" parent="Panel2/attacks/sides" unique_id=9505959]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+offset_left = 446.60706
+offset_top = 314.45764
+offset_right = 557.651
+offset_bottom = 362.45764
+rotation = 1.5675756
+scale = Vector2(1.3472539, 1.5015936)
+texture = ExtResource("9_gka72")
+stretch_mode = 1
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/sides/left" unique_id=1337835446]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/sides/left/Area2D" unique_id=507503316]
+position = Vector2(56.50511, 24.128021)
+scale = Vector2(0.99999994, 1.0000001)
+shape = SubResource("RectangleShape2D_pjer1")
+
+[node name="right" type="TextureRect" parent="Panel2/attacks/sides" unique_id=1365571710]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+offset_left = 686.791
+offset_top = 464.93433
+offset_right = 797.83496
+offset_bottom = 512.9343
+rotation = 4.712274
+scale = Vector2(1.3472539, 1.5015936)
+texture = ExtResource("9_gka72")
+stretch_mode = 1
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/sides/right" unique_id=795255248]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel2/attacks/sides/right/Area2D" unique_id=1633274812]
+position = Vector2(56.50511, 24.128021)
+scale = Vector2(0.99999994, 1.0000001)
+shape = SubResource("RectangleShape2D_nqq43")
+
+[node name="Parallax" type="Node2D" parent="Panel2/attacks" unique_id=1376764658]
+
+[node name="lower" type="TextureRect" parent="Panel2/attacks/Parallax" unique_id=1378967051]
+offset_left = 301.86646
+offset_top = 465.94168
+offset_right = 341.86646
+offset_bottom = 505.94168
+rotation = 1.582401
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/Parallax/lower" unique_id=182495178]
+rotation = -1.5927211
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Panel2/attacks/Parallax/lower/Area2D" unique_id=987477272]
+scale = Vector2(16.822218, 16.822218)
+polygon = PackedVector2Array(-6.5941544, 2.1215973, -6.5941544, -1.3188305, -4.151184, -3.084591, -2.178938, -2.1215973, -0.19667625, -2.871748, 1.8922386, -2.1215973, 3.9871826, -2.656538, 5.9634132, -0.40138245, 6.9955406, -1.4908524, 7.224903, -0.97478867, 7.4542656, 2.3509598)
+
+[node name="Fires" type="TextureRect" parent="Panel2/attacks/Parallax/lower" unique_id=1302060834]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+rotation = -1.5769345
+
+[node name="Fire1" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=1625006676]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.00272
+offset_top = -77.08165
+offset_right = -105.00271
+offset_bottom = 42.918385
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire2" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=332800890]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.99915
+offset_top = -84.349556
+offset_right = -88.99914
+offset_bottom = 35.650475
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.7114586)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire4" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=986847717]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.27365
+offset_top = -87.243324
+offset_right = -54.273712
+offset_bottom = 32.756645
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.7518769)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire3" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=1904699979]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.63635
+offset_top = -92.0663
+offset_right = -71.63638
+offset_bottom = 27.933731
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.825366)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire8" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=943291427]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.070866
+offset_top = -110.15608
+offset_right = -3.0708656
+offset_bottom = 69.21272
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire7" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=96187482]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.603764
+offset_top = -99.19121
+offset_right = 14.396236
+offset_bottom = 60.49556
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire6" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=277930935]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.298527
+offset_top = -95.98357
+offset_right = -20.298523
+offset_bottom = 57.94551
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire12" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=105402754]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.128666
+offset_top = -87.40611
+offset_right = 31.871334
+offset_bottom = 51.12639
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire11" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=23780922]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 8.223385
+offset_top = -92.22673
+offset_right = 48.22338
+offset_bottom = 54.958786
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire10" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=758689163]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 43.00976
+offset_top = -85.83464
+offset_right = 83.00976
+offset_bottom = 49.87712
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire15" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=267089415]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 77.81854
+offset_top = -77.08165
+offset_right = 117.81854
+offset_bottom = 42.918385
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire13" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=2060241913]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 60.061386
+offset_top = -68.91603
+offset_right = 100.061386
+offset_bottom = 51.084
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.44101667)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire9" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=984610387]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 25.502804
+offset_top = -100.972244
+offset_right = 65.5028
+offset_bottom = 61.911423
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire5" type="TextureRect" parent="Panel2/attacks/Parallax/lower/Fires" unique_id=1705369050]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.91113
+offset_top = -88.20796
+offset_right = -36.911133
+offset_bottom = 53.34822
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.27366
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="upper" type="TextureRect" parent="Panel2/attacks/Parallax" unique_id=816207039]
+offset_left = 322.12292
+offset_top = 310.64197
+offset_right = 362.12292
+offset_bottom = 350.64197
+rotation = 1.5717874
+scale = Vector2(1.0045309, 1.0771651)
+
+[node name="Area2D" type="Area2D" parent="Panel2/attacks/Parallax/upper" unique_id=2042774023]
+rotation = 1.5543575
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Panel2/attacks/Parallax/upper/Area2D" unique_id=1119784632]
+scale = Vector2(16.822218, 16.822218)
+polygon = PackedVector2Array(-6.5941544, 2.1215973, -6.5941544, -1.3188305, -4.2167206, -2.9167461, -2.178938, -2.1215973, -0.22473526, -2.85536, 1.8922386, -2.1215973, 4.082181, -2.503687, 5.9634132, -0.40138245, 6.9955406, -1.4908524, 7.224903, -0.97478867, 7.4542656, 2.3509598)
+
+[node name="Fires" type="TextureRect" parent="Panel2/attacks/Parallax/upper" unique_id=2081486648]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+rotation = 1.5727956
+
+[node name="Fire1" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=1788441921]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.00272
+offset_top = -77.08161
+offset_right = -105.0027
+offset_bottom = 42.91842
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire2" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=601868532]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.99918
+offset_top = -84.34957
+offset_right = -88.999176
+offset_bottom = 35.65046
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.7114586)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire4" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=1190230302]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.27366
+offset_top = -87.243286
+offset_right = -54.27372
+offset_bottom = 32.756683
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.7518769)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire3" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=398654831]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.63641
+offset_top = -92.06627
+offset_right = -71.636444
+offset_bottom = 27.933762
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.825366)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire8" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=1954002871]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.070824
+offset_top = -110.156105
+offset_right = -3.0708218
+offset_bottom = 69.2127
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire7" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=213656704]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.60378
+offset_top = -99.19117
+offset_right = 14.396217
+offset_bottom = 60.495598
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire6" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=1404385548]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.298546
+offset_top = -95.98356
+offset_right = -20.298542
+offset_bottom = 57.94552
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire12" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=2073195025]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.128744
+offset_top = -87.406075
+offset_right = 31.871254
+offset_bottom = 51.126427
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire11" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=1943994496]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 8.223368
+offset_top = -92.22669
+offset_right = 48.223366
+offset_bottom = 54.958824
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire10" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=906530480]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 43.009743
+offset_top = -85.8346
+offset_right = 83.009735
+offset_bottom = 49.87716
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire15" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=1231690929]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 77.81849
+offset_top = -77.08161
+offset_right = 117.81848
+offset_bottom = 42.91842
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire13" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=876185407]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 60.061356
+offset_top = -68.91604
+offset_right = 100.061356
+offset_bottom = 51.083992
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.44101667)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire9" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=623977748]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 25.502815
+offset_top = -100.972176
+offset_right = 65.50281
+offset_bottom = 61.91149
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Fire5" type="TextureRect" parent="Panel2/attacks/Parallax/upper/Fires" unique_id=2129952839]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.911095
+offset_top = -88.207985
+offset_right = -36.91109
+offset_bottom = 53.348198
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2997193
+scale = Vector2(0.425069, 0.55712825)
+pivot_offset = Vector2(20, 60)
+texture = ExtResource("9_gka72")
+expand_mode = 5
+
+[node name="Panel" type="Panel" parent="Panel2" unique_id=981165113]
+z_index = -1
+layout_mode = 0
+offset_left = -1071.0594
+offset_top = 281.10864
+offset_right = 1469.5934
+offset_bottom = 427.0005
+theme_override_styles/panel = SubResource("StyleBoxFlat_dh4vu")
+
+[node name="Panel" type="Panel" parent="Panel2/Panel" unique_id=1178019278]
+layout_mode = 0
+offset_left = 21.349976
+offset_top = -453.688
+offset_right = 2565.561
+offset_bottom = -281.10867
+theme_override_styles/panel = SubResource("StyleBoxFlat_dh4vu")
+
+[node name="Panel2" type="Panel" parent="Panel2/Panel" unique_id=1274493168]
+layout_mode = 0
+offset_left = -14.233345
+offset_top = -323.8087
+offset_right = 1071.0594
+offset_bottom = 32.024994
+theme_override_styles/panel = SubResource("StyleBoxFlat_dh4vu")
+
+[node name="Panel3" type="Panel" parent="Panel2/Panel" unique_id=1290564747]
+layout_mode = 0
+offset_left = 1505.1766
+offset_top = -322.02954
+offset_right = 2590.4692
+offset_bottom = 42.700012
+theme_override_styles/panel = SubResource("StyleBoxFlat_dh4vu")
+
+[connection signal="Fight" from="." to="Heart" method="_on_boss_ui_fight"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/hbox/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/hbox/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/hbox/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="attack_finished" from="Panel2/attacks" to="." method="_on_attacks_attack_finished"]
