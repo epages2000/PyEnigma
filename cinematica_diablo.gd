@@ -1,250 +1,347 @@
-class_name CinematicaDiablo
 extends Node2D
 
 signal terminada
-signal caminata_terminada
 
-@export var diablo: CharacterBody2D
+@export var escena_diablo: PackedScene
+@export var aparicion_diablo: Marker2D
 @export var destino_diablo: Marker2D
-@export var velocidad: float = 45.0
+@export var duracion_camara: float = 1.0
+@export var tiempo_enfoque: float = 1.0
+@export var velocidad_diablo: float = 45.0
 
+var _jugador: CharacterBody2D
+var _diablo: Node2D
 var _sprite: AnimatedSprite2D
-var _camara: Camera2D
-var _preparada: bool = false
+var _camara_original: Camera2D
+var _camara_cine: Camera2D
+
 var _iniciada: bool = false
 var _caminando: bool = false
+var _finalizada: bool = false
 var _direccion: String = "down"
-var _ultima_animacion: String = ""
-var _capa: int = 0
-var _mascara: int = 0
-var _atascado: float = 0.0
+var _inicio: Vector2
+var _meta: Vector2
+var _scripts_hijos: Array[Dictionary] = []
 
 
-func _ready() -> void:
-	if diablo == null or destino_diablo == null:
-		push_error("CinematicaDiablo: arrastra Diablo y DestinoDiablo al Inspector.")
-		return
-
-	var sprites := diablo.find_children("*", "AnimatedSprite2D", true, false)
-
-	if sprites.is_empty():
-		push_error("La escena del Diablo necesita un AnimatedSprite2D.")
-		return
-
-	_sprite = sprites[0] as AnimatedSprite2D
-
-	if _sprite.sprite_frames == null:
-		push_error("El AnimatedSprite2D del Diablo no tiene SpriteFrames.")
-		return
-
-	# Detener su control propio y conservar sus animaciones.
-	diablo.set_process(false)
-	diablo.set_physics_process(false)
-	diablo.set_process_input(false)
-	diablo.set_process_unhandled_input(false)
-	diablo.set_process_unhandled_key_input(false)
-	diablo.velocity = Vector2.ZERO
-
-	for nodo in diablo.find_children("*", "Camera2D", true, false):
-		(nodo as Camera2D).enabled = false
-
-	_capa = diablo.collision_layer
-	_mascara = diablo.collision_mask
-
-	diablo.collision_layer = 0
-	diablo.collision_mask = 0
-	diablo.hide()
-
-	_sprite.show()
-	_sprite.speed_scale = 1.0
-	_preparada = true
-
-
-func iniciar(jugador: CharacterBody2D = null) -> void:
-	if not _preparada:
-		push_error("No se pudo preparar al Diablo. Revisa los errores y el Inspector.")
-		return
-
+func iniciar(jugador: CharacterBody2D) -> void:
 	if _iniciada:
 		return
 
+	if escena_diablo == null or not is_instance_valid(jugador):
+		push_error("Asigna diablo.tscn en Escena Diablo de CinematicaFinal.")
+		return
+
+	_camara_original = get_viewport().get_camera_2d()
+
+	if _camara_original == null:
+		push_error("Activa la Camera2D de Cantuna.")
+		return
+
+	var instancia: Node = escena_diablo.instantiate()
+
+	if not instancia is Node2D:
+		instancia.free()
+		push_error("Escena Diablo debe ser una escena 2D.")
+		return
+
 	_iniciada = true
+	_jugador = jugador
+	_apagar_controles(_jugador)
 
-	var modo_anterior: int = Node.PROCESS_MODE_INHERIT
-	var colision_anterior: int = CollisionObject2D.DISABLE_MODE_REMOVE
+	var centro_inicial: Vector2 = _camara_original.get_screen_center_position()
 
-	if jugador != null:
-		modo_anterior = jugador.process_mode
-		colision_anterior = jugador.disable_mode
+	_meta = (
+		destino_diablo.global_position
+		if is_instance_valid(destino_diablo)
+		else _jugador.global_position + Vector2(0, -64)
+	)
 
-		jugador.velocity = Vector2.ZERO
-		jugador.disable_mode = CollisionObject2D.DISABLE_MODE_KEEP_ACTIVE
-		jugador.process_mode = Node.PROCESS_MODE_DISABLED
+	_inicio = (
+		aparicion_diablo.global_position
+		if is_instance_valid(aparicion_diablo)
+		else _meta + Vector2(0, -96)
+	)
 
-	var original: Camera2D = get_viewport().get_camera_2d()
-	var centro: Vector2 = Vector2.ZERO
+	# Evita que aparezca directamente encima de su destino.
+	if _inicio.distance_to(_meta) <= 2.0:
+		_inicio = _meta + Vector2(0, -96)
 
-	if original != null:
-		centro = original.get_screen_center_position()
+	_diablo = instancia as Node2D
+	add_child(_diablo)
 
-		_camara = Camera2D.new()
-		_camara.zoom = original.zoom
-		add_child(_camara)
+	_apagar_controles(_diablo)
+	_diablo.remove_from_group("jugador")
 
-		_camara.global_position = centro
-		_camara.make_current()
+	_diablo.process_mode = Node.PROCESS_MODE_INHERIT
+	_diablo.global_position = _inicio
+	_diablo.reset_physics_interpolation()
+	_diablo.z_as_relative = false
+	_diablo.z_index = 100
 
-		await _enfocar(diablo.global_position)
+	for nodo: Node in _diablo.find_children("*", "", true, false):
+		if nodo is Camera2D:
+			(nodo as Camera2D).enabled = false
+			_apagar_controles(nodo)
+			continue
 
-	_fuego()
+		if nodo is AnimationPlayer:
+			(nodo as AnimationPlayer).stop(true)
+		elif nodo is AnimationTree:
+			(nodo as AnimationTree).active = false
 
-	await get_tree().create_timer(0.2).timeout
+		if nodo.get_script() != null:
+			_scripts_hijos.append({
+				"nodo": nodo,
+				"estados": [
+					nodo.is_physics_processing(),
+					nodo.is_processing(),
+					nodo.is_processing_input(),
+					nodo.is_processing_unhandled_input(),
+					nodo.is_processing_unhandled_key_input()
+				]
+			})
 
-	diablo.show()
-	diablo.collision_layer = _capa
-	diablo.collision_mask = _mascara
-	_animar("idle_")
+			_apagar_controles(nodo)
 
-	await get_tree().create_timer(0.8).timeout
+	_sprite = _buscar_sprite(_diablo)
+
+	var actual: Node = _sprite if _sprite != null else _diablo
+
+	while actual is CanvasItem:
+		var dibujo: CanvasItem = actual as CanvasItem
+		dibujo.show()
+		dibujo.modulate.a = 1.0
+		dibujo.self_modulate.a = 1.0
+		dibujo.process_mode = Node.PROCESS_MODE_INHERIT
+
+		if actual == _diablo:
+			break
+
+		actual = actual.get_parent()
+
+	if _sprite != null and _sprite.sprite_frames != null:
+		_sprite.sprite_frames = _sprite.sprite_frames.duplicate() as SpriteFrames
+
+		for nombre: StringName in _sprite.sprite_frames.get_animation_names():
+			if str(nombre).to_lower().begins_with("walk") or str(nombre).to_lower().begins_with("idle"):
+				_sprite.sprite_frames.set_animation_loop(nombre, true)
+
+	_diablo.modulate.a = 0.0
+
+	_actualizar_direccion(_meta - _inicio)
+	_animar_diablo(false)
+
+	_camara_cine = Camera2D.new()
+	_camara_cine.zoom = _camara_original.zoom
+	_camara_cine.limit_enabled = false
+	_camara_cine.position_smoothing_enabled = false
+	add_child(_camara_cine)
+
+	_camara_cine.global_position = centro_inicial
+	_camara_cine.make_current()
+	_camara_cine.force_update_scroll()
+
+	await _mover_camara(_inicio)
+
+	_crear_fuego(_inicio)
+	await get_tree().create_timer(0.25).timeout
+
+	var entrada := create_tween()
+	entrada.tween_property(_diablo, "modulate:a", 1.0, 0.35)
+	await entrada.finished
+
+	await get_tree().create_timer(maxf(tiempo_enfoque, 0.1)).timeout
+
+	var ruta: PackedVector2Array = _ruta_entrada()
+	var paseo := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 
 	_caminando = true
 
-	await caminata_terminada
-	await get_tree().create_timer(0.3).timeout
+	for indice in range(1, ruta.size()):
+		var diferencia: Vector2 = ruta[indice] - ruta[indice - 1]
 
-	if is_instance_valid(original):
-		await _enfocar(centro)
-		original.make_current()
-		original.reset_smoothing()
+		paseo.tween_callback(_actualizar_direccion.bind(diferencia))
+		paseo.tween_callback(_animar_diablo.bind(true))
 
-	if is_instance_valid(_camara):
-		_camara.queue_free()
-		_camara = null
+		paseo.tween_property(
+			_diablo,
+			"global_position",
+			ruta[indice],
+			diferencia.length() / maxf(velocidad_diablo, 1.0)
+		)
 
-	if is_instance_valid(jugador):
-		jugador.process_mode = modo_anterior
-		jugador.disable_mode = colision_anterior
+	await paseo.finished
 
+	_caminando = false
+	_animar_diablo(false)
+	_camara_cine.global_position = _diablo.global_position
+
+	await get_tree().create_timer(0.35).timeout
+	await _mover_camara(centro_inicial)
+
+	_camara_original.make_current()
+	_camara_original.reset_smoothing()
+	_camara_original.force_update_scroll()
+	_camara_cine.queue_free()
+
+	for datos: Dictionary in _scripts_hijos:
+		var nodo: Node = datos.nodo
+
+		if not is_instance_valid(nodo):
+			continue
+
+		nodo.set_physics_process(datos.estados[0])
+		nodo.set_process(datos.estados[1])
+		nodo.set_process_input(datos.estados[2])
+		nodo.set_process_unhandled_input(datos.estados[3])
+		nodo.set_process_unhandled_key_input(datos.estados[4])
+
+	_scripts_hijos.clear()
+
+	# Cantuña queda libre. Este script no maneja diálogos.
+	_jugador.set_physics_process(true)
+	_jugador.set_process(true)
+	_jugador.set_process_input(true)
+	_jugador.set_process_unhandled_input(true)
+	_jugador.set_process_unhandled_key_input(true)
+
+	_finalizada = true
 	terminada.emit()
 
 
-func _physics_process(delta: float) -> void:
-	if not _caminando:
-		return
+func _ruta_entrada() -> PackedVector2Array:
+	for nodo: Node in get_tree().current_scene.find_children("*", "CharacterBody2D", true, false):
+		if not nodo.has_method("_preparar_mapa_compartido"):
+			continue
 
-	var diferencia: Vector2 = destino_diablo.global_position - diablo.global_position
+		var compartido: Node = nodo.get("_mapa") as Node
 
-	if diferencia.length() <= 0.5:
-		_detener()
-		return
+		if not is_instance_valid(compartido) or not compartido.get("listo"):
+			continue
 
-	var direccion: Vector2 = diferencia.normalized()
+		var mapa: RID = compartido.call("get_navigation_map")
+		var ruta: PackedVector2Array = NavigationServer2D.map_get_path(
+			mapa, _inicio, _meta, true
+		)
 
-	if absf(direccion.x) < absf(direccion.y) * 0.4:
-		_direccion = "up" if direccion.y < 0.0 else "down"
-	else:
-		_direccion = "left_" if direccion.x < 0.0 else "right_"
-		_direccion += "up" if direccion.y < -0.1 else "down"
+		if ruta.size() >= 2 and ruta[0].distance_to(_inicio) <= 4.0 and ruta[-1].distance_to(_meta) <= 4.0:
+			ruta[0] = _inicio
+			ruta[-1] = _meta
+			return ruta
 
-	_animar("walk_")
-
-	var anterior: Vector2 = diablo.global_position
-
-	diablo.velocity = direccion * minf(
-		maxf(velocidad, 1.0),
-		diferencia.length() / delta
-	)
-
-	diablo.move_and_slide()
-
-	if is_instance_valid(_camara):
-		_camara.global_position = diablo.global_position
-
-	if diablo.global_position.distance_to(anterior) < 0.001:
-		_atascado += delta
-	else:
-		_atascado = 0.0
-
-	if _atascado >= 1.2:
-		push_warning("El camino del Diablo esta bloqueado. Coloca el destino en un camino despejado.")
-		_detener()
+	return PackedVector2Array([_inicio, _meta])
 
 
-func _detener() -> void:
-	_caminando = false
-	diablo.velocity = Vector2.ZERO
-	_animar("idle_")
-	caminata_terminada.emit()
+func _physics_process(_delta: float) -> void:
+	if _caminando and is_instance_valid(_diablo) and is_instance_valid(_camara_cine):
+		_camara_cine.global_position = _diablo.global_position
 
 
-func _animar(prefijo: String) -> void:
-	var nombre: String = prefijo + _direccion
-
-	if nombre == _ultima_animacion:
-		return
-
-	_ultima_animacion = nombre
-
-	if not _sprite.sprite_frames.has_animation(nombre):
-		if nombre == "walk_right_down":
-			nombre = "wal_right_down"
-		elif nombre == "walk_left_up":
-			nombre = "walk_left_up_1"
-		elif prefijo == "idle_":
-			nombre = "idle_down"
-
-	if _sprite.sprite_frames.has_animation(nombre):
-		_sprite.play(nombre)
-	else:
-		push_warning("Falta la animacion del Diablo: " + nombre)
-
-
-func _enfocar(punto: Vector2) -> void:
-	if not is_instance_valid(_camara):
-		return
-
+func _mover_camara(destino: Vector2) -> void:
 	var movimiento := create_tween()
-	movimiento.set_trans(Tween.TRANS_SINE)
-	movimiento.set_ease(Tween.EASE_IN_OUT)
+	movimiento.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
 	movimiento.tween_property(
-		_camara,
+		_camara_cine,
 		"global_position",
-		punto,
-		0.8
+		destino,
+		maxf(duracion_camara, 0.01)
 	)
 
 	await movimiento.finished
+	_camara_cine.force_update_scroll()
 
 
-func _fuego() -> void:
+func _apagar_controles(nodo: Node) -> void:
+	nodo.set_physics_process(false)
+	nodo.set_process(false)
+	nodo.set_process_input(false)
+	nodo.set_process_unhandled_input(false)
+	nodo.set_process_unhandled_key_input(false)
+
+	if nodo is CharacterBody2D:
+		(nodo as CharacterBody2D).velocity = Vector2.ZERO
+
+
+func _buscar_sprite(nodo: Node) -> AnimatedSprite2D:
+	if nodo is AnimatedSprite2D:
+		return nodo as AnimatedSprite2D
+
+	var sprites: Array[Node] = nodo.find_children(
+		"*", "AnimatedSprite2D", true, false
+	)
+
+	return null if sprites.is_empty() else sprites[0] as AnimatedSprite2D
+
+
+func _actualizar_direccion(diferencia: Vector2) -> void:
+	if absf(diferencia.x) < 0.1:
+		_direccion = "up" if diferencia.y < 0.0 else "down"
+	else:
+		_direccion = "left_" if diferencia.x < 0.0 else "right_"
+		_direccion += "up" if diferencia.y < 0.0 else "down"
+
+
+func _animar_diablo(camina: bool) -> void:
+	if _sprite == null or _sprite.sprite_frames == null:
+		return
+
+	var base: String = "walk" if camina else "idle"
+	var candidatos: Array[String] = [base + "_" + _direccion, base]
+
+	if camina and _direccion == "right_down":
+		candidatos.append("wal_right_down")
+
+	if camina and _direccion == "left_up":
+		candidatos.append("walk_left_up_1")
+
+	for candidato: String in candidatos:
+		for nombre: StringName in _sprite.sprite_frames.get_animation_names():
+			var clave: String = str(nombre).to_lower().replace("_", "").replace(" ", "")
+
+			if clave == candidato.replace("_", "") and _sprite.sprite_frames.get_frame_count(nombre) > 0:
+				_sprite.play(nombre)
+				return
+
+	for nombre: StringName in _sprite.sprite_frames.get_animation_names():
+		if str(nombre).to_lower().begins_with(base) and _sprite.sprite_frames.get_frame_count(nombre) > 0:
+			_sprite.play(nombre)
+			return
+
+	for nombre: StringName in _sprite.sprite_frames.get_animation_names():
+		if _sprite.sprite_frames.get_frame_count(nombre) > 0:
+			_sprite.play(nombre)
+			return
+
+
+func _crear_fuego(posicion: Vector2) -> void:
 	var fuego := CPUParticles2D.new()
-
 	fuego.emitting = false
 	fuego.one_shot = true
-	fuego.amount = 64
-	fuego.lifetime = 1.0
+	fuego.amount = 60
+	fuego.lifetime = 1.2
 	fuego.explosiveness = 1.0
-
 	fuego.direction = Vector2.UP
-	fuego.gravity = Vector2(0, -60)
-	fuego.initial_velocity_min = 30.0
-	fuego.initial_velocity_max = 70.0
+	fuego.spread = 45.0
+	fuego.gravity = Vector2(0, -65)
+	fuego.initial_velocity_min = 35.0
+	fuego.initial_velocity_max = 75.0
 	fuego.scale_amount_min = 3.0
 	fuego.scale_amount_max = 6.0
-
 	fuego.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	fuego.emission_rect_extents = Vector2(12, 3)
-	fuego.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fuego.emission_rect_extents = Vector2(18, 5)
 
 	var colores := Gradient.new()
 	colores.set_color(0, Color(1.0, 0.9, 0.2, 1.0))
-	colores.add_point(0.4, Color(1.0, 0.35, 0.0, 1.0))
-	colores.set_color(2, Color(1.0, 0.05, 0.0, 0.0))
+	colores.set_color(1, Color(0.6, 0.05, 0.0, 0.0))
+	colores.add_point(0.4, Color(1.0, 0.25, 0.0, 1.0))
 
 	fuego.color_ramp = colores
-	fuego.z_index = diablo.z_index + 1
-
+	fuego.z_index = 101
 	add_child(fuego)
-	fuego.global_position = diablo.global_position
+	fuego.global_position = posicion
+
 	fuego.finished.connect(fuego.queue_free)
+	fuego.restart()
 	fuego.emitting = true

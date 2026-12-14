@@ -942,6 +942,7 @@ texture = ExtResource("6_dp72x")
 script = ExtResource("7_ayoow")
 escena_destino = "uid://b4vk6tybp7lin"
 marker_destino = "EntradaIglesia1"
+activar_historia_al_salir = true
 
 [node name="Cantuna" parent="." unique_id=778103780 instance=ExtResource("8_6p46u")]
 position = Vector2(178, 74)
