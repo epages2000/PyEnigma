@@ -24,7 +24,7 @@ func _ready() -> void:
 	text_obj.op1.connect(answers)
 
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
-	if body == self or accepted:
+	if body == self or accepted or fixed == true:
 		return
 	if canvas.get_parent() == null:
 		if Presionar_ != null:
@@ -35,9 +35,12 @@ func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 		# Call open() AFTER add_child(canvas) so @onready nodes (%Speaker, %Text, %Button1) are ready
 		text_obj.open(npc_name, dialog_text, answer_text)
 
+var fixed = false
+
 func answers() -> void:
 	match count:
 		1:
+			fixed = true
 			dialog_text = "Alguien capaz de terminar esta obra antes del amanecer"
 			answer_text = "¿Con cuántos trabajadores?"
 		2:
