@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://d3sqoshah3ni8"]
+
+[ext_resource type="Texture2D" uid="uid://bepgryy3ylmsy" path="res://assets/brillo/brillo_dorado_32.png" id="1_1wg0e"]
+[ext_resource type="Script" uid="uid://q3iblcewatkr" path="res://Scripts/diablitos_vigilantes.gd" id="1_vqeqt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vida6"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8iga4"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctcmy"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tinpq"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeutn"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kchr"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wt8ky"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7fap"]
+atlas = ExtResource("1_1wg0e")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vqeqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vida6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8iga4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctcmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tinpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oeutn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kchr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wt8ky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7fap")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jefxf"]
+
+[node name="Brillo" type="Node2D" unique_id=212888313]
+
+[node name="Brillo" type="CharacterBody2D" parent="." unique_id=1877722637]
+script = ExtResource("1_vqeqt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Brillo" unique_id=1988551614]
+sprite_frames = SubResource("SpriteFrames_vqeqt")
+autoplay = "default"
+frame_progress = 0.345456
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Brillo" unique_id=881232313]
+shape = SubResource("RectangleShape2D_jefxf")
