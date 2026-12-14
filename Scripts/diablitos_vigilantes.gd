@@ -12,23 +12,42 @@ enum Direccion { ABAJO, IZQUIERDA, ARRIBA, DERECHA }
 @export var marker_inicio: String = "InteriorIglesia"
 @export var reiniciar_ladrillo_al_perder: bool = true
 
-@onready var cono_vision: Area2D = $ConoVision
+@export_group("Cono de Vision")
+@export var cantidad_rayos: int = 30
+@export_flags_2d_physics var mascara_paredes: int = 1
+@export var distancia_fallback: float = 90.0
+@export var angulo_fallback_grados: float = 35.0
 
+var cono_vision: Area2D = null
 var sprite: AnimatedSprite2D = null
+var poly_visual: Polygon2D = null
+var poly_colision: CollisionPolygon2D = null
+
 var activo := false
 var indice_giro := 0
 var temporizador := 0.0
 var atrapando := false
 
+var _min_angulo: float = 0.0
+var _max_angulo: float = 0.0
+var _distancia: float = 90.0
+var _rids_propios: Array[RID] = []
+
 
 func _ready() -> void:
 	add_to_group("diablos")
+	cono_vision = get_node_or_null("ConoVision") as Area2D
 	sprite = find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
 
-	var poly_visual := cono_vision.get_node_or_null("Polygon2D") as Polygon2D
-	var poly_colision := cono_vision.get_node_or_null("CollisionPolygon2D") as CollisionPolygon2D
-	if poly_visual != null and poly_colision != null:
-		poly_colision.polygon = poly_visual.polygon
+	if cono_vision == null:
+		push_error("Falta el nodo hijo ConoVision en " + name)
+		return
+
+	poly_visual = cono_vision.get_node_or_null("Polygon2D") as Polygon2D
+	poly_colision = cono_vision.get_node_or_null("CollisionPolygon2D") as CollisionPolygon2D
+
+	_leer_dimensiones_cono()
+	_guardar_rids_propios()
 
 	cono_vision.collision_mask = 0xFFFFFFFF
 	cono_vision.body_entered.connect(_on_cono_vision_body_entered)
@@ -39,7 +58,43 @@ func _ready() -> void:
 		desactivar()
 
 
+func _leer_dimensiones_cono() -> void:
+	var primero := true
+	if poly_visual != null:
+		for p in poly_visual.polygon:
+			if p.length() > 2.0:
+				var ang := p.angle()
+				var dist := p.length()
+				if primero:
+					_min_angulo = ang
+					_max_angulo = ang
+					_distancia = dist
+					primero = false
+				else:
+					_min_angulo = minf(_min_angulo, ang)
+					_max_angulo = maxf(_max_angulo, ang)
+					_distancia = maxf(_distancia, dist)
+
+	if primero or is_equal_approx(_min_angulo, _max_angulo):
+		var medio := deg_to_rad(angulo_fallback_grados * 0.5)
+		_min_angulo = -medio
+		_max_angulo = medio
+		_distancia = distancia_fallback
+
+
+func _guardar_rids_propios() -> void:
+	_rids_propios.clear()
+	var yo: Object = self
+	if yo is CollisionObject2D:
+		_rids_propios.append(yo.get_rid())
+	for nodo in find_children("*", "CollisionObject2D", true, false):
+		if nodo is CollisionObject2D:
+			_rids_propios.append(nodo.get_rid())
+
+
 func activar() -> void:
+	if cono_vision == null:
+		return
 	activo = true
 	atrapando = false
 	visible = true
@@ -54,9 +109,14 @@ func activar() -> void:
 func desactivar() -> void:
 	activo = false
 	visible = false
-	cono_vision.set_deferred("monitoring", false)
-	cono_vision.set_deferred("monitorable", false)
+	if cono_vision != null:
+		cono_vision.set_deferred("monitoring", false)
+		cono_vision.set_deferred("monitorable", false)
 	_set_colisiones_desactivadas(true)
+	if poly_visual != null:
+		poly_visual.polygon = PackedVector2Array()
+	if poly_colision != null:
+		poly_colision.polygon = PackedVector2Array()
 
 
 func _set_colisiones_desactivadas(estado: bool) -> void:
@@ -77,7 +137,62 @@ func _process(delta: float) -> void:
 		_aplicar_direccion()
 
 
+func _physics_process(_delta: float) -> void:
+	if not activo or cono_vision == null or poly_visual == null or poly_colision == null:
+		return
+
+	_actualizar_cono_recortado()
+
+
+func _actualizar_cono_recortado() -> void:
+	var espacio := get_world_2d().direct_space_state
+	if espacio == null:
+		return
+
+	var excluidos: Array[RID] = []
+	excluidos.append_array(_rids_propios)
+	for j in get_tree().get_nodes_in_group("jugador"):
+		if j is CollisionObject2D:
+			excluidos.append(j.get_rid())
+	for d in get_tree().get_nodes_in_group("diablos"):
+		if d is CollisionObject2D:
+			excluidos.append(d.get_rid())
+
+	var puntos := PackedVector2Array()
+	puntos.append(Vector2.ZERO)
+
+	var origen_global := cono_vision.global_position
+	var total_rayos: int = maxi(cantidad_rayos, 4)
+
+	for i in range(total_rayos + 1):
+		var t: float = (1.0 * i) / total_rayos
+		var angulo_local: float = lerpf(_min_angulo, _max_angulo, t)
+		var punto_local_max: Vector2 = Vector2.from_angle(angulo_local) * _distancia
+		var destino_global: Vector2 = cono_vision.to_global(punto_local_max)
+
+		var consulta := PhysicsRayQueryParameters2D.create(
+			origen_global,
+			destino_global,
+			mascara_paredes,
+			excluidos
+		)
+		consulta.collide_with_areas = false
+		consulta.collide_with_bodies = true
+
+		var impacto := espacio.intersect_ray(consulta)
+		if impacto.is_empty():
+			puntos.append(punto_local_max)
+		else:
+			puntos.append(cono_vision.to_local(impacto.position))
+
+	if puntos.size() >= 3:
+		poly_visual.polygon = puntos
+		poly_colision.polygon = puntos
+
+
 func _aplicar_direccion() -> void:
+	if cono_vision == null:
+		return
 	var dir := secuencia_giro[indice_giro]
 	match dir:
 		Direccion.DERECHA:

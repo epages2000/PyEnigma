@@ -55,6 +55,9 @@ func _ready() -> void:
 	diablo.collision_mask = 0
 	diablo.hide()
 
+	for nodo in diablo.find_children("*", "Area2D", true, false):
+		(nodo as Area2D).set_deferred("monitoring", false)
+
 	_sprite.show()
 	_sprite.speed_scale = 1.0
 	_preparada = true
@@ -124,6 +127,9 @@ func iniciar(jugador: CharacterBody2D = null) -> void:
 	if is_instance_valid(jugador):
 		jugador.process_mode = modo_anterior
 		jugador.disable_mode = colision_anterior
+
+	for nodo in diablo.find_children("*", "Area2D", true, false):
+		(nodo as Area2D).set_deferred("monitoring", true)
 
 	terminada.emit()
 
