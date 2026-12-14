@@ -1,0 +1,95 @@
+[gd_resource type="Theme" format=3 uid="uid://cmepgb72lr8ke"]
+
+[ext_resource type="FontFile" uid="uid://cfd2uwrljtnx7" path="res://pantalla_muerte/fuentes/PyEnigmaPixel.ttf" id="1_fuente"]
+
+[sub_resource type="StyleBoxFlat" id="Deshabilitado"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.3, 0.25, 0.2, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Foco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.29, 0.12, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.98, 0.94, 0.79, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.72, 0.36, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Boton"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.95686, 0.90196, 0.73333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.70588, 0.57647, 0.39608, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Pulsado"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.85, 0.75, 0.5, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.72, 0.36, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.95686, 0.90196, 0.73333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.70588, 0.57647, 0.39608, 1)
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+anti_aliasing = false
+
+[resource]
+default_font = ExtResource("1_fuente")
+default_font_size = 16
+Button/colors/font_color = Color(0.08627, 0.07059, 0.03137, 1)
+Button/colors/font_focus_color = Color(0.08627, 0.07059, 0.03137, 1)
+Button/colors/font_hover_color = Color(0.08627, 0.07059, 0.03137, 1)
+Button/colors/font_pressed_color = Color(0.08627, 0.07059, 0.03137, 1)
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("Deshabilitado")
+Button/styles/focus = SubResource("Foco")
+Button/styles/hover = SubResource("Hover")
+Button/styles/normal = SubResource("Boton")
+Button/styles/pressed = SubResource("Pulsado")
+Label/colors/font_color = Color(0.08627, 0.07059, 0.03137, 1)
+PanelContainer/styles/panel = SubResource("Panel")

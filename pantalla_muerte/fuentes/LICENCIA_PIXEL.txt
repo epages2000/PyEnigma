@@ -1,0 +1,3 @@
+PyEnigma Pixel
+Glifos originales dibujados sobre cuadricula.
+Se permite usar, modificar y redistribuir esta fuente libremente (CC0 1.0).

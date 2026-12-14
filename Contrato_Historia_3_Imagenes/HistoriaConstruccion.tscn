@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dk74dku0wi63j"]
+
+[ext_resource type="Script" uid="uid://c7kfo773mvaww" path="res://Contrato_Historia_3_Imagenes/historia_construccion.gd" id="1_historia"]
+
+[node name="HistoriaConstruccion" type="CanvasLayer" unique_id=2083155516]
+process_mode = 3
+layer = 100
+script = ExtResource("1_historia")

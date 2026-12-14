@@ -1,0 +1,26 @@
+ENTRADA A LA BATALLA FINAL
+
+1. Copia la carpeta entrada_batalla_final dentro de tu proyecto de Godot.
+2. Abre la escena original diablo.tscn que asignaste en CinematicaFinal.
+3. Arrastra EntradaBatallaFinal.tscn desde Sistema de Archivos sobre el nodo
+   principal del Diablo, en el árbol de la escena. Así queda como hijo suyo.
+4. Selecciona EntradaBatallaFinal y comprueba Transform > Posicion = (0, 0).
+5. Guarda diablo.tscn con Ctrl+S.
+
+Dentro del Diablo quedará el nodo EntradaBatallaFinal (Area2D), con un hijo
+CollisionShape2D. El círculo solo detecta cercanía, no empuja al personaje.
+
+En el Inspector de EntradaBatallaFinal verás Escena Batalla. Por ahora déjalo
+vacío. Cuando tengas la batalla final, arrastra su archivo .tscn a ese campo
+y vuelve a guardar diablo.tscn.
+
+Cuando termine la cinemática y puedas mover a Cantuña, acercarte al Diablo
+hará que toda la pantalla parpadee en negro dos veces y abra esa escena.
+Si Escena Batalla está vacío, no habrá transición ni se bloqueará a Cantuña.
+
+Para cambiar la distancia, selecciona CollisionShape2D > Shape > Radius.
+El radio inicial es 36. Si cambiaste la capa de colisión del jugador,
+activa esa misma capa en Collision > Mask de EntradaBatallaFinal.
+
+No necesitas modificar el reloj, los diablitos ni los scripts de la cinemática.
+Este componente no muestra diálogos.
