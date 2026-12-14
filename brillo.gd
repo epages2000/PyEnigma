@@ -10,13 +10,16 @@ var recogido := false
 func _ready() -> void:
 	add_to_group("ladrillo")
 
+	if get_tree().root.get_meta("ladrillo_obtenido", false):
+		recogido = true
+		visible = false
+
 	var area := Area2D.new()
 	area.collision_mask = 0xFFFFFFFF
 
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = tamano_deteccion
-
 	shape.shape = rect
 	shape.position = desplazamiento_deteccion
 
@@ -24,7 +27,6 @@ func _ready() -> void:
 	add_child(area)
 	area.body_entered.connect(_on_body_entered)
 	area.body_exited.connect(_on_body_exited)
-
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("jugador"):

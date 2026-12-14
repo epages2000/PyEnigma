@@ -32,7 +32,11 @@ func _ready() -> void:
 
 	cono_vision.collision_mask = 0xFFFFFFFF
 	cono_vision.body_entered.connect(_on_cono_vision_body_entered)
-	desactivar()
+
+	if get_tree().root.get_meta("ladrillo_obtenido", false):
+		activar()
+	else:
+		desactivar()
 
 
 func activar() -> void:
