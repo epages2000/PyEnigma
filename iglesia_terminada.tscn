@@ -13,6 +13,12 @@
 [ext_resource type="PackedScene" uid="uid://cbcxo28eh3t06" path="res://Char/cant.tscn" id="12_4d3gf"]
 [ext_resource type="Script" uid="uid://chs27vmtuaopb" path="res://Scripts/zona_transicion.gd" id="12_ou21c"]
 [ext_resource type="Script" uid="uid://cnu0yvdt3ibc6" path="res://historia_salida.gd" id="13_ou21c"]
+[ext_resource type="Texture2D" uid="uid://cy28kxfkr10fb" path="res://assets/Zonahistoriaconstruccion/05_diablito_descubre.png" id="14_rdwto"]
+[ext_resource type="Texture2D" uid="uid://bogfhlhgu4ltw" path="res://assets/Zonahistoriaconstruccion/06_avisa_al_diablo.png" id="15_kpgqw"]
+[ext_resource type="Texture2D" uid="uid://dc2ewjdgw1vt7" path="res://assets/Zonahistoriaconstruccion/07_diablo_descubre.png" id="16_ai8ex"]
+[ext_resource type="Texture2D" uid="uid://x0rerq3svpcn" path="res://assets/Zonahistoriaconstruccion/08_orden_persecucion.png" id="17_6io2t"]
+[ext_resource type="Texture2D" uid="uid://4xfutfiflec0" path="res://assets/Zonahistoriaconstruccion/01_cantuna_sale.png" id="18_df1xm"]
+[ext_resource type="Texture2D" uid="uid://b6u6fq6gwu1iv" path="res://assets/Zonahistoriaconstruccion/02_esconde_bloque.png" id="19_da87b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kpgqw"]
 texture = ExtResource("2_p057k")
@@ -1921,7 +1927,7 @@ sources/0 = SubResource("TileSetAtlasSource_5cw45")
 size = Vector2(42, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4d3gf"]
-size = Vector2(95, 20)
+size = Vector2(95, 44)
 
 [node name="Node2D" type="Node2D" unique_id=1332765900]
 
@@ -1997,8 +2003,11 @@ position_smoothing_speed = 8.0
 position = Vector2(-36, 147)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaPersecucion" unique_id=1363724513]
-position = Vector2(37.5, 0)
+position = Vector2(37.5, -12)
 shape = SubResource("RectangleShape2D_4d3gf")
 
 [node name="HistoriaSalida" type="CanvasLayer" parent="." unique_id=2108126266]
 script = ExtResource("13_ou21c")
+imagenes = Array[Texture2D]([ExtResource("18_df1xm"), ExtResource("19_da87b"), ExtResource("14_rdwto"), ExtResource("15_kpgqw"), ExtResource("16_ai8ex"), ExtResource("17_6io2t")])
+segundos_antes_de_imagenes = 0.165
+escena_persecucion = "uid://c0ugss3a4gxbp"

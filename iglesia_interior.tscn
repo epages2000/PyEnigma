@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://caflapy0yx07g" path="res://assets/Muebles extra/alfombra_chakana_pequena.png" id="6_dp72x"]
 [ext_resource type="Texture2D" uid="uid://bie1xoceoiesx" path="res://assets/muebles_atlas_32.png" id="7_0ys62"]
 [ext_resource type="PackedScene" uid="uid://cbcxo28eh3t06" path="res://Char/cant.tscn" id="8_6p46u"]
-[ext_resource type="Script" uid="uid://b337xq33g0oc7" path="res://alfombra_scene.gd" id="10_vjnll"]
+[ext_resource type="Script" uid="uid://bgkqvkfkh04li" path="res://alfombra_persecucion.gd" id="10_vjnll"]
 [ext_resource type="Script" uid="uid://ci05xtg7fbllq" path="res://Scripts/Puertas y Alfombras/Casa y Exterior/puerta_scene.gd" id="12_qiiti"]
 [ext_resource type="Texture2D" uid="uid://crflo56y0cfso" path="res://assets/Muebles extra/puerta_abierta.png" id="13_ajeaa"]
 [ext_resource type="Texture2D" uid="uid://lxyenngf58xb" path="res://assets/Muebles extra/puerta_cerrada.png" id="14_vida6"]
@@ -940,6 +940,9 @@ tile_set = SubResource("TileSet_xo8ga")
 position = Vector2(192, 281)
 texture = ExtResource("6_dp72x")
 script = ExtResource("10_vjnll")
+escena_destino = "uid://b4vk6tybp7lin"
+marker_destino = "EntradaIglesia1"
+activar_historia_al_salir = true
 
 [node name="Cantuna" parent="." unique_id=778103780 instance=ExtResource("8_6p46u")]
 position = Vector2(178, 74)
