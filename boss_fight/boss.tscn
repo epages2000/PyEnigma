@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://bu08d3r1lebtx"]
-
-[node name="BOSS" type="Node2D" unique_id=1999238660]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1314897562]
